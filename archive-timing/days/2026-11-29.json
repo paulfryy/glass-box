@@ -138,6 +138,10 @@
       "first_seen_utc": "2026-11-30T07:41:07+00:00",
       "last_modified_utc": "2026-11-30T07:35:59+00:00"
     },
+    "ORDIUSDT": {
+      "first_seen_utc": "2026-11-30T07:51:04+00:00",
+      "last_modified_utc": "2026-11-30T07:49:49+00:00"
+    },
     "PENGUUSDT": {
       "first_seen_utc": "2026-11-30T07:41:07+00:00",
       "last_modified_utc": "2026-11-30T07:36:03+00:00"
@@ -149,6 +153,10 @@
     "PIPPINUSDT": {
       "first_seen_utc": "2026-11-30T07:41:06+00:00",
       "last_modified_utc": "2026-11-30T07:36:04+00:00"
+    },
+    "PONKEUSDT": {
+      "first_seen_utc": "2026-11-30T07:51:04+00:00",
+      "last_modified_utc": "2026-11-30T07:49:53+00:00"
     },
     "POPCATUSDT": {
       "first_seen_utc": "2026-11-30T07:41:06+00:00",
@@ -181,9 +189,25 @@
     "VINEUSDT": {
       "first_seen_utc": "2026-11-30T07:41:07+00:00",
       "last_modified_utc": "2026-11-30T07:36:20+00:00"
+    },
+    "WENUSDT": {
+      "first_seen_utc": "2026-11-30T07:51:04+00:00",
+      "last_modified_utc": "2026-11-30T07:50:15+00:00"
+    },
+    "WIFUSDT": {
+      "first_seen_utc": "2026-11-30T07:51:04+00:00",
+      "last_modified_utc": "2026-11-30T07:50:15+00:00"
+    },
+    "WLFIUSDT": {
+      "first_seen_utc": "2026-11-30T07:51:04+00:00",
+      "last_modified_utc": "2026-11-30T07:50:15+00:00"
+    },
+    "ZEREBROUSDT": {
+      "first_seen_utc": "2026-11-30T07:51:04+00:00",
+      "last_modified_utc": "2026-11-30T07:50:17+00:00"
     }
   },
-  "last_poll_utc": "2026-11-30T07:41:05+00:00",
+  "last_poll_utc": "2026-11-30T07:51:03+00:00",
   "reference_day": "2026-11-28",
   "required": [
     "1000000MOGUSDT",
