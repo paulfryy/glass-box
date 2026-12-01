@@ -202,12 +202,20 @@
       "first_seen_utc": "2026-12-01T07:30:22+00:00",
       "last_modified_utc": "2026-12-01T07:26:22+00:00"
     },
+    "WIFUSDT": {
+      "first_seen_utc": "2026-12-01T07:50:18+00:00",
+      "last_modified_utc": "2026-12-01T07:49:24+00:00"
+    },
+    "WLFIUSDT": {
+      "first_seen_utc": "2026-12-01T07:50:18+00:00",
+      "last_modified_utc": "2026-12-01T07:49:25+00:00"
+    },
     "ZEREBROUSDT": {
       "first_seen_utc": "2026-12-01T07:30:22+00:00",
       "last_modified_utc": "2026-12-01T07:26:24+00:00"
     }
   },
-  "last_poll_utc": "2026-12-01T07:40:17+00:00",
+  "last_poll_utc": "2026-12-01T07:50:18+00:00",
   "reference_day": "2026-11-29",
   "required": [
     "1000000MOGUSDT",
