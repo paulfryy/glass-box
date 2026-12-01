@@ -50,7 +50,10 @@ details.hold summary{cursor:pointer;font-family:var(--display);font-weight:600;f
     return `<div class="label">At the last daily close</div>
       <div class="big mono">${usd(c.value)}</div>
       <div class="row"><span class="mono ${cls(c.ret)}"><b>${pct(c.ret, 2)}</b> since ${fmtDate(START)}</span>
-        <span class="muted">Worst drop ${c.worst < 0 ? pct(c.worst, 1) : '0%'}</span></div>${bridge(c)}`;
+        <span class="muted">Worst drop ${c.worst < 0 ? pct(c.worst, 1) : '0%'}</span></div>
+      ${c.liveMark ? `<div class="live-mark" data-live-mark="${esc(JSON.stringify(c.liveMark))}">Loading live estimate…</div>
+        <div class="muted">Indicative futures quotes. Partial estimates hold unquoted positions at their last close.</div>` : ''}
+      ${bridge(c)}`;
   }
   // positions' P&L (before costs) + trading costs = the account's change this week
   function bridge(c){
@@ -126,3 +129,4 @@ details.hold summary{cursor:pointer;font-family:var(--display);font-weight:600;f
   </footer>`;
 })();
 </script>
+<script type="module" src="/live-marks.js?v=2"></script>

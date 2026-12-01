@@ -20,7 +20,9 @@ __CSS__
   function results(accounts) {
     return `<div class="tbl"><table class="exposure-table"><thead><tr><th scope="col">Account</th><th scope="col" class="r">Value</th><th scope="col" class="r">Net return</th><th scope="col" class="r">Max drawdown</th><th scope="col" class="r">Sharpe</th></tr></thead><tbody>
       ${accounts.map(a => `<tr><td><b>${esc(a.name)}</b><span class="muted">${esc(a.what)}</span>${Number(a.status.funding_missing_contract_days) > 0 ? '<span class="muted">Provisional funding</span>' : ''}</td>
-        <td class="num">${a.equity.length ? usd(a.value) : '—'}</td><td class="num">${a.equity.length ? pct(a.ret) : '—'}</td>
+        <td class="num">${a.equity.length ? usd(a.value) : '—'}
+          ${a.liveMark ? `<span class="live-mark" data-live-mark="${esc(JSON.stringify(a.liveMark))}">Loading live estimate…</span>` : ''}</td>
+        <td class="num">${a.equity.length ? pct(a.ret) : '—'}</td>
         <td class="num">${a.equity.length ? pct(a.worst) : '—'}</td><td class="num">${a.sharpe == null ? '—' : a.sharpe.toFixed(2)}</td></tr>`).join('')}
       </tbody></table></div>`;
   }
@@ -34,6 +36,7 @@ __CSS__
     <section class="panel" aria-label="Paper account results">
       <h2>Paper account results</h2>
       ${results(D.accounts)}
+      <p class="muted">Live estimates apply each account’s published sizing to cross-exchange quotes. Partial estimates hold unquoted positions at their last close.</p>
       <p class="normal">Sharpe is annualized from daily net returns and appears after 28 closes. <a href="/#comparison">Compare the account histories</a>.</p>
     </section>
     <section class="panel" id="replay" aria-label="Historical replay">
@@ -51,3 +54,4 @@ __CSS__
     </section>`;
 })();
 </script>
+<script type="module" src="/live-marks.js?v=2"></script>

@@ -91,7 +91,11 @@ __CSS__
     <div class="hero-grid">
       <div class="hero"><div class="label">Official value · daily close</div>
         <div class="big mono">${usd(value)}</div><div class="delta ${cls(ret)}">${pct(ret, 2)} since ${fmtDate(S.start)}</div>
-        <div class="s">Data through ${esc(D.status.data_through ? fmtDate(D.status.data_through) : '–')} (UTC). ${esc(S.update_note)}</div></div>
+        <div class="s">Data through ${esc(D.status.data_through ? fmtDate(D.status.data_through) : '–')} (UTC). ${esc(S.update_note)}</div>
+        ${D.liveMark ? `<div class="live-mark" data-live-mark="${esc(JSON.stringify(D.liveMark))}">Loading live estimate…</div>
+          <div class="s">${S.id === 'carry'
+            ? 'Uses OKX spot and perpetual quotes for both legs and excludes intraday funding and fees.'
+            : 'Uses the last published hourly holdings and futures quotes. Partial estimates hold unquoted positions at their last close.'}</div>` : ''}</div>
       <div class="stats">
         <div class="stat"><div class="label">Holding BTC instead</div><div class="v">${usd(last ? last.b : D.bankroll)}</div><div class="s ${cls(btcRet)}">${last ? pct(btcRet, 2) : '–'}</div></div>
         <div class="stat"><div class="label">Worst drop</div><div class="v">${dd < 0 ? pct(dd, 1) : '0%'}</div><div class="s">from a previous high</div></div>
@@ -141,3 +145,4 @@ __CSS__
   </footer>`;
 })();
 </script>
+<script type="module" src="/live-marks.js?v=2"></script>

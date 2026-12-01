@@ -13,6 +13,7 @@ import os
 import shutil
 from collections import defaultdict
 from datetime import date, timedelta
+from math import isfinite
 from statistics import mean, stdev
 
 import m1_exposure as exposure
@@ -142,21 +143,27 @@ def equity_points(eq):
     return [{"d": r["date"], "e": float(r["equity"]), "b": float(r["btc_equity"])} for r in eq]
 
 
-def live_marks(equity, positions):
-    if not equity:
-        return {}
-    last = equity[-1]
-    closes = next((r for r in rows("data/closes.csv") if r["time"][:10] == last["d"]), {})
-    week = max((p["week"] for p in positions if p["week"] <= last["d"]), default=None)
-    book = [(p["symbol"], float(p["weight"])) for p in positions if p["week"] == week]
-    marks = {}
-    for name, balance, holdings in (("momentum", last["e"], book), ("btc", last["b"], [("BTCUSDT", 1)])):
-        if holdings:
-            marks[name] = {"balance": balance, "day": last["d"], "holdings": [
-                [symbol, weight, float(closes[symbol]) if closes.get(symbol) else None]
-                for symbol, weight in holdings
-            ]}
-    return marks
+def close_on(closes, day):
+    return next((r for r in closes if r["time"][:10] == day), {})
+
+
+def weekly_book(positions, day):
+    week = max((p["week"] for p in positions if p["week"] <= day), default=None)
+    return [p for p in positions if p["week"] == week]
+
+
+def reference_price(value):
+    price = float(value or 0)
+    return price if isfinite(price) and price > 0 else None
+
+
+def futures_holdings(positions, closes, size=1):
+    return [[p["symbol"], float(p["weight"]) * size, reference_price(closes.get(p["symbol"]))]
+            for p in positions if float(p["weight"]) * size]
+
+
+def live_mark(point, holdings):
+    return {"balance": point["e"], "day": point["d"], "holdings": holdings}
 
 
 def weekly_history(eq):
@@ -208,11 +215,22 @@ def exposure_accounts(folder, start):
     return accounts
 
 
-def exposure_comparisons():
+def exposure_comparisons(positions, closes):
     log = rows(exposure.LOG)
     start = log[0]["week"] if log else exposure.START
     accounts = exposure_accounts(exposure.FOLDER, start)
     replay = exposure_accounts(exposure.REPLAY, M1_START)
+    scales = {row["week"]: float(row["scale"]) for row in log}
+    for account in accounts:
+        if not account["equity"]:
+            continue
+        last = account["equity"][-1]
+        day = date.fromisoformat(last["d"])
+        monday = (day - timedelta(days=day.weekday())).isoformat()
+        sizes = dict(zip(exposure.ACCOUNTS, (1, exposure.FIXED, scales.get(monday, 0))))
+        size = sizes[account["id"]] if monday in scales else 0
+        holdings = futures_holdings(weekly_book(positions, last["d"]), close_on(closes, last["d"]), size)
+        account["liveMark"] = live_mark(last, holdings)
     write("exposure.html", {"accounts": accounts, "start": start, "schedule": exposure.START, "bankroll": BANKROLL,
                             "scales": log[::-1], "replay": replay, "nav": NAV, "repo": REPO}, exposure.FOLDER)
     return accounts, replay
@@ -263,7 +281,13 @@ def main():
     readiness_path = os.path.join(HERE, readiness.REPORT)
     signal = json.load(open(readiness_path, encoding="utf-8")) if os.path.exists(readiness_path) else None
     m1_points = equity_points(eq)
-    marks = live_marks(m1_points, positions)
+    m1_closes = rows("data/closes.csv")
+    marks = {}
+    if m1_points:
+        last = m1_points[-1]
+        closes = close_on(m1_closes, last["d"])
+        marks["momentum"] = live_mark(last, futures_holdings(weekly_book(positions, last["d"]), closes))
+        marks["btc"] = live_mark({**last, "e": last["b"]}, [["BTCUSDT", 1, reference_price(closes.get("BTCUSDT"))]])
     write("template.html", {
         "status": st, "bankroll": BANKROLL, "weeks": weeks, "book": book, "history": weekly_history(eq),
         "equity": m1_points, "review_weeks": REVIEW_WEEKS, "repo": REPO, "proofs": proofs, "band": band,
@@ -274,9 +298,16 @@ def main():
     controls = []
     for c in CONTROLS:
         ceq = rows(os.path.join("controls", c["id"], "equity.csv"))
-        cweeks, cbook = book_of(rows(os.path.join("controls", c["id"], "positions.csv")), latest)
+        cpositions = rows(os.path.join("controls", c["id"], "positions.csv"))
+        cweeks, cbook = book_of(cpositions, latest)
         pts = equity_points(ceq)
-        controls.append({**c, "equity": pts, "book": cbook, "weeks": cweeks, "history": weekly_history(ceq), **summary(pts)})
+        mark = None
+        if pts:
+            day = pts[-1]["d"]
+            holdings = futures_holdings(weekly_book(cpositions, day), close_on(m1_closes, day))
+            marks[c["id"]] = mark = live_mark(pts[-1], holdings)
+        controls.append({**c, "equity": pts, "book": cbook, "weeks": cweeks, "liveMark": mark,
+                         "history": weekly_history(ceq), **summary(pts)})
     write("controls.html", {"status": st, "bankroll": BANKROLL, "repo": REPO, "controls": controls,
                             "m1": m1_points}, "controls")
 
@@ -289,7 +320,8 @@ def main():
               "bar": "Positive net return at week 26", **summary(m1_points)}]
     board += [{"id": c["id"], "name": c["name"], "kind": "control", "href": "/controls/", "what": c["what"],
                "equity": c["equity"], "status": st, **summary(c["equity"])} for c in controls]
-    accounts, exposure_replay = exposure_comparisons()
+    accounts, exposure_replay = exposure_comparisons(positions, m1_closes)
+    marks.update({a["id"]: a["liveMark"] for a in accounts if a.get("liveMark")})
     board += accounts
     board.append({"id": "btc", "name": "Hold BTC", "kind": "benchmark", "href": None,
                   "what": "Reference return using BTC perpetual closes.", "equity": btc, "status": st, **summary(btc)})
@@ -299,21 +331,31 @@ def main():
         fst = status(os.path.join(fid, "status.txt"))
         feq = rows(os.path.join(fid, "equity.csv"))
         pts = equity_points(feq)
-        fl = {r["symbol"]: float(r["close"]) for r in rows(os.path.join(fid, "latest.csv")) if "close" in r}
+        day = pts[-1]["d"] if pts else ""
         if fid == "carry":
             pos = rows(os.path.join(fid, "positions.csv"))
             wk = sorted({p["week"] for p in pos})
             fbook = [{"coin": p["symbol"].replace("USDT", ""), "leg": p["leg"], "weight": float(p["weight"]),
                       "ref": float(p["entry_close"])} for p in pos if wk and p["week"] == wk[-1]]
+            closes = close_on(rows("carry/data.csv"), day)
+            holdings = [[p["symbol"], float(p["weight"]),
+                         reference_price(closes.get(f"{p['symbol'].removesuffix('USDT')}_{p['leg']}")), p["leg"]]
+                        for p in weekly_book(pos, day)]
         else:
+            held = rows(os.path.join(fid, "latest.csv"))
             fbook = [{"coin": r["symbol"].replace("USDT", ""), "weight": float(r["held_weight"]), "ref": float(r["close"])}
-                     for r in rows(os.path.join(fid, "latest.csv"))]
+                     for r in held]
+            closes = close_on(rows("seesaw/daily_close.csv"), day)
+            holdings = futures_holdings([dict(p, weight=p["held_weight"]) for p in held], closes)
+        mark = None
+        if pts:
+            marks[fid] = mark = live_mark(pts[-1], holdings)
         pst = json.load(open(os.path.join(HERE, "proofs", fid, "status.json"))) \
             if os.path.exists(os.path.join(HERE, "proofs", fid, "status.json")) else {}
         fproofs = [{**r, "bitcoin_block": (pst.get(r["week"]) or {}).get("bitcoin_block")}
                    for r in rows(os.path.join("proofs", fid, "index.csv"))]
         write("forward.html", {"status": fst, "bankroll": BANKROLL, "repo": REPO, "strategy": f, "nav": NAV,
-                               "equity": pts, "history": weekly_history(feq), "book": fbook, "proofs": fproofs},
+                               "equity": pts, "history": weekly_history(feq), "book": fbook, "proofs": fproofs, "liveMark": mark},
               fid, title=f["name"])
         bar = "Beat the +1.96% cash hurdle at week 26" if f["cash_line"] else "Positive net return and daily Sharpe ≥ 0.5 at week 26"
         board.insert(1 + FORWARD.index(f), {"id": fid, "name": f["name"], "kind": "candidate", "href": f"/{fid}/",

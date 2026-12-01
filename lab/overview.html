@@ -143,7 +143,7 @@ __CSS__
   function metrics(s) {
     const mark = D.liveMarks[s.id];
     return `<td class="num">${usd(s.value)}${s.equity.length ? '' : '<span class="what">Starting balance</span>'}
-      ${mark ? `<span class="live-mark" data-live-mark="${esc(JSON.stringify(mark))}" title="Indicative futures quotes from other exchanges">Loading live estimate…</span>` : ''}</td>
+      ${mark ? `<span class="live-mark" data-live-mark="${esc(JSON.stringify(mark))}">Loading live estimate…</span>` : ''}</td>
       <td class="num ${cls(s.ret)}">${s.equity.length ? pct(s.ret, 2) : '—'}
       <span class="what">${s.equity.length ? 'Since' : s.start > today ? 'Scheduled' : 'Starts'} ${fmtDate(s.start || START)}</span></td>
       <td class="num">${s.equity.length ? pct(s.worst, 1) : '—'}</td>`;
@@ -162,7 +162,7 @@ __CSS__
   document.getElementById('lab').innerHTML = `
   <section class="intro">
     <h1>Strategy Lab</h1>
-    <p>Trading rules tested in public with ${usd0(D.bankroll)} paper accounts. Published balances use the latest daily close. M1 and BTC also show live estimates from other exchanges’ futures quotes.</p>
+    <p>Trading rules tested in public with ${usd0(D.bankroll)} paper accounts. Published balances use the latest daily close. Live estimates use quotes from other exchanges and refresh every minute.</p>
   </section>
   <section class="panel" aria-label="Forward tests">
     <h2>Forward tests</h2>
@@ -172,6 +172,7 @@ __CSS__
         ${metrics(s)}<td><b>${checkpoint(s)}</b><span class="what">${esc(s.bar)}</span></td><td>${coverage(s)}</td></tr>`).join('')}
     </tbody></table></div>
     <p class="normal">Provisional results omit funding for missing contract-days. Equity updates when those funding records arrive.</p>
+    <p class="muted">Live estimates use the last published holdings and exclude intraday fees and funding. Partial estimates hold unquoted positions at their last close. Coverage is measured by position size.</p>
   </section>
   <section class="panel" id="comparison" aria-label="Daily account history">
     <h2>Daily account history</h2>
@@ -224,4 +225,4 @@ __CSS__
   drawComparison();
 })();
 </script>
-<script type="module" src="/live-marks.js"></script>
+<script type="module" src="/live-marks.js?v=2"></script>
