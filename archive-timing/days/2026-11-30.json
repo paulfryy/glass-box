@@ -166,6 +166,10 @@
       "first_seen_utc": "2026-12-01T07:30:22+00:00",
       "last_modified_utc": "2026-12-01T07:26:06+00:00"
     },
+    "PUMPUSDT": {
+      "first_seen_utc": "2026-12-01T07:40:18+00:00",
+      "last_modified_utc": "2026-12-01T07:37:39+00:00"
+    },
     "SLERFUSDT": {
       "first_seen_utc": "2026-12-01T07:30:22+00:00",
       "last_modified_utc": "2026-12-01T07:26:13+00:00"
@@ -186,6 +190,10 @@
       "first_seen_utc": "2026-12-01T07:30:22+00:00",
       "last_modified_utc": "2026-12-01T07:26:20+00:00"
     },
+    "TURBOUSDT": {
+      "first_seen_utc": "2026-12-01T07:40:18+00:00",
+      "last_modified_utc": "2026-12-01T07:38:02+00:00"
+    },
     "USELESSUSDT": {
       "first_seen_utc": "2026-12-01T07:30:22+00:00",
       "last_modified_utc": "2026-12-01T07:26:21+00:00"
@@ -199,7 +207,7 @@
       "last_modified_utc": "2026-12-01T07:26:24+00:00"
     }
   },
-  "last_poll_utc": "2026-12-01T07:30:20+00:00",
+  "last_poll_utc": "2026-12-01T07:40:17+00:00",
   "reference_day": "2026-11-29",
   "required": [
     "1000000MOGUSDT",
