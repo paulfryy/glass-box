@@ -1,0 +1,77 @@
+{
+  "commit": "aba5fa6fea5861e44080d2d36fbe59e107559484",
+  "orders": {
+    "1000PEPEUSDT": {
+      "quantity": 92641.9499180123,
+      "reference_close": 0.0035981,
+      "weight_change": 0.066667
+    },
+    "ACTUSDT": {
+      "quantity": -65691.55797620754,
+      "reference_close": 0.006977,
+      "weight_change": -0.091666
+    },
+    "DOGEUSDT": {
+      "quantity": 2108.28132906055,
+      "reference_close": 0.05929,
+      "weight_change": 0.025
+    },
+    "FARTCOINUSDT": {
+      "quantity": 1498.8009592326139,
+      "reference_close": 0.0834,
+      "weight_change": 0.025
+    },
+    "HMSTRUSDT": {
+      "quantity": -7648601.398601399,
+      "reference_close": 0.0001144,
+      "weight_change": -0.175
+    },
+    "MOODENGUSDT": {
+      "quantity": 23012.25405591992,
+      "reference_close": 0.02897,
+      "weight_change": 0.133333
+    },
+    "MUBARAKUSDT": {
+      "quantity": 8838.778107764107,
+      "reference_close": 0.02357,
+      "weight_change": 0.041666
+    },
+    "PEOPLEUSDT": {
+      "quantity": -24925.224327018943,
+      "reference_close": 0.005015,
+      "weight_change": -0.025
+    },
+    "PUMPUSDT": {
+      "quantity": 133737.51783166904,
+      "reference_close": 0.002804,
+      "weight_change": 0.075
+    },
+    "SPXUSDT": {
+      "quantity": -454.3802253725918,
+      "reference_close": 0.2751,
+      "weight_change": -0.025
+    },
+    "TRUMPUSDT": {
+      "quantity": -446.82305630026815,
+      "reference_close": 0.746,
+      "weight_change": -0.066666
+    },
+    "USELESSUSDT": {
+      "quantity": 6490.115025161753,
+      "reference_close": 0.08346,
+      "weight_change": 0.108333
+    },
+    "WIFUSDT": {
+      "quantity": 3264.494301994302,
+      "reference_close": 0.1404,
+      "weight_change": 0.091667
+    },
+    "WLFIUSDT": {
+      "quantity": -70350.34535686877,
+      "reference_close": 0.01303,
+      "weight_change": -0.183333
+    }
+  },
+  "public_by_utc": "2026-12-01T08:03:49.631+00:00",
+  "week": "2026-11-30"
+}
