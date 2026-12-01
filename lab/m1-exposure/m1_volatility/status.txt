@@ -1,3 +1,3 @@
 data_through=2026-11-30
-funding_through=-
-funding_missing_contract_days=42
+funding_through=2026-11-30
+funding_missing_contract_days=0
