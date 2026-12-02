@@ -1,44 +1,100 @@
 {
   "1000PEPEUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": 7.077845,
+    "state": "matched",
+    "trade_id": "1180774947",
+    "trade_price": 0.0036745,
+    "trade_utc": "2026-12-01T08:03:49.739+00:00"
   },
   "ACTUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": -15.17475,
+    "state": "matched",
+    "trade_id": "145213919",
+    "trade_price": 0.007208,
+    "trade_utc": "2026-12-01T08:03:50.417+00:00"
   },
   "DOGEUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": -0.042166,
+    "state": "matched",
+    "trade_id": "1046502707",
+    "trade_price": 0.05927,
+    "trade_utc": "2026-12-01T08:03:49.747+00:00"
   },
   "FARTCOINUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": 2.997602,
+    "state": "matched",
+    "trade_id": "178940421",
+    "trade_price": 0.0854,
+    "trade_utc": "2026-12-01T08:03:54.041+00:00"
   },
   "HMSTRUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": -5.354021,
+    "state": "matched",
+    "trade_id": "46897419",
+    "trade_price": 0.0001151,
+    "trade_utc": "2026-12-01T08:03:53.818+00:00"
   },
   "MOODENGUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": 15.41821,
+    "state": "matched",
+    "trade_id": "206730996",
+    "trade_price": 0.02964,
+    "trade_utc": "2026-12-01T08:03:51.675+00:00"
   },
   "MUBARAKUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": 0.0,
+    "state": "matched",
+    "trade_id": "49168179",
+    "trade_price": 0.02357,
+    "trade_utc": "2026-12-01T08:03:50.625+00:00"
   },
   "PEOPLEUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": -0.797607,
+    "state": "matched",
+    "trade_id": "203756260",
+    "trade_price": 0.005047,
+    "trade_utc": "2026-12-01T08:04:00.159+00:00"
   },
   "PUMPUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": 16.850927,
+    "state": "matched",
+    "trade_id": "73529083",
+    "trade_price": 0.00293,
+    "trade_utc": "2026-12-01T08:03:49.889+00:00"
   },
   "SPXUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": -2.953471,
+    "state": "matched",
+    "trade_id": "88151565",
+    "trade_price": 0.2816,
+    "trade_utc": "2026-12-01T08:03:49.938+00:00"
   },
   "TRUMPUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": -15.191984,
+    "state": "matched",
+    "trade_id": "204778398",
+    "trade_price": 0.78,
+    "trade_utc": "2026-12-01T08:03:51.392+00:00"
   },
   "USELESSUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": 34.39761,
+    "state": "matched",
+    "trade_id": "98261515",
+    "trade_price": 0.08876,
+    "trade_utc": "2026-12-01T08:03:50.481+00:00"
   },
   "WIFUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": -2.285146,
+    "state": "matched",
+    "trade_id": "381054119",
+    "trade_price": 0.1397,
+    "trade_utc": "2026-12-01T08:03:50.765+00:00"
   },
   "WLFIUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": -29.547145,
+    "state": "matched",
+    "trade_id": "44854985",
+    "trade_price": 0.01345,
+    "trade_utc": "2026-12-01T08:03:49.828+00:00"
   }
 }
