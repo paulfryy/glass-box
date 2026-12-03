@@ -21,7 +21,7 @@ Times below are Eastern. First seen means the first successful poll. The server 
 | 2026-11-29 | 54/54 | Nov 30, 2:41 AM | Nov 30, 3:31 AM | Nov 30, 3:27 AM |
 | 2026-11-30 | 54/54 | Dec 01, 2:30 AM | Dec 01, 3:00 AM | Dec 01, 2:59 AM |
 | 2026-12-01 | 54/54 | Dec 02, 2:50 AM | Dec 02, 6:00 AM | Dec 02, 5:56 AM |
-| 2026-12-02 | 43/54 | Dec 03, 3:20 AM | — | Dec 03, 4:44 AM |
+| 2026-12-02 | 51/54 | Dec 03, 3:20 AM | — | Dec 03, 5:26 AM |
 
 **13 of 14** observed days have a complete set.
 1 set(s) were already visible when checked. They provide upper bounds and are excluded from the timing median.

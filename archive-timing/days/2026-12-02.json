@@ -114,9 +114,21 @@
       "first_seen_utc": "2026-12-03T08:20:59+00:00",
       "last_modified_utc": "2026-12-03T08:13:33+00:00"
     },
+    "MEWUSDT": {
+      "first_seen_utc": "2026-12-03T10:30:56+00:00",
+      "last_modified_utc": "2026-12-03T10:25:52+00:00"
+    },
+    "MOODENGUSDT": {
+      "first_seen_utc": "2026-12-03T10:30:56+00:00",
+      "last_modified_utc": "2026-12-03T10:25:53+00:00"
+    },
     "MUBARAKUSDT": {
       "first_seen_utc": "2026-12-03T09:20:55+00:00",
       "last_modified_utc": "2026-12-03T09:13:27+00:00"
+    },
+    "MYROUSDT": {
+      "first_seen_utc": "2026-12-03T10:30:57+00:00",
+      "last_modified_utc": "2026-12-03T10:25:56+00:00"
     },
     "NOTUSDT": {
       "first_seen_utc": "2026-12-03T09:20:55+00:00",
@@ -133,6 +145,14 @@
     "PEOPLEUSDT": {
       "first_seen_utc": "2026-12-03T08:21:00+00:00",
       "last_modified_utc": "2026-12-03T08:13:40+00:00"
+    },
+    "PIPPINUSDT": {
+      "first_seen_utc": "2026-12-03T10:30:56+00:00",
+      "last_modified_utc": "2026-12-03T10:26:06+00:00"
+    },
+    "PNUTUSDT": {
+      "first_seen_utc": "2026-12-03T10:30:56+00:00",
+      "last_modified_utc": "2026-12-03T10:26:07+00:00"
     },
     "PONKEUSDT": {
       "first_seen_utc": "2026-12-03T08:21:00+00:00",
@@ -166,6 +186,18 @@
       "first_seen_utc": "2026-12-03T09:20:55+00:00",
       "last_modified_utc": "2026-12-03T09:13:52+00:00"
     },
+    "TURBOUSDT": {
+      "first_seen_utc": "2026-12-03T10:30:56+00:00",
+      "last_modified_utc": "2026-12-03T10:26:32+00:00"
+    },
+    "USELESSUSDT": {
+      "first_seen_utc": "2026-12-03T10:30:56+00:00",
+      "last_modified_utc": "2026-12-03T10:26:34+00:00"
+    },
+    "WENUSDT": {
+      "first_seen_utc": "2026-12-03T10:30:57+00:00",
+      "last_modified_utc": "2026-12-03T10:26:37+00:00"
+    },
     "WLFIUSDT": {
       "first_seen_utc": "2026-12-03T08:21:00+00:00",
       "last_modified_utc": "2026-12-03T08:13:52+00:00"
@@ -175,7 +207,7 @@
       "last_modified_utc": "2026-12-03T09:13:57+00:00"
     }
   },
-  "last_poll_utc": "2026-12-03T10:20:55+00:00",
+  "last_poll_utc": "2026-12-03T10:30:56+00:00",
   "reference_day": "2026-12-01",
   "required": [
     "1000000MOGUSDT",
