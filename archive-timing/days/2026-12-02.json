@@ -110,6 +110,14 @@
       "first_seen_utc": "2026-12-03T08:20:59+00:00",
       "last_modified_utc": "2026-12-03T08:13:33+00:00"
     },
+    "MUBARAKUSDT": {
+      "first_seen_utc": "2026-12-03T09:20:55+00:00",
+      "last_modified_utc": "2026-12-03T09:13:27+00:00"
+    },
+    "NOTUSDT": {
+      "first_seen_utc": "2026-12-03T09:20:55+00:00",
+      "last_modified_utc": "2026-12-03T09:13:29+00:00"
+    },
     "ORDIUSDT": {
       "first_seen_utc": "2026-12-03T08:31:03+00:00",
       "last_modified_utc": "2026-12-03T08:26:51+00:00"
@@ -138,12 +146,28 @@
       "first_seen_utc": "2026-12-03T08:21:00+00:00",
       "last_modified_utc": "2026-12-03T08:13:47+00:00"
     },
+    "SWARMSUSDT": {
+      "first_seen_utc": "2026-12-03T09:20:55+00:00",
+      "last_modified_utc": "2026-12-03T09:13:48+00:00"
+    },
+    "TRUMPUSDT": {
+      "first_seen_utc": "2026-12-03T09:20:55+00:00",
+      "last_modified_utc": "2026-12-03T09:13:51+00:00"
+    },
+    "TSTUSDT": {
+      "first_seen_utc": "2026-12-03T09:20:55+00:00",
+      "last_modified_utc": "2026-12-03T09:13:52+00:00"
+    },
     "WLFIUSDT": {
       "first_seen_utc": "2026-12-03T08:21:00+00:00",
       "last_modified_utc": "2026-12-03T08:13:52+00:00"
+    },
+    "ZEREBROUSDT": {
+      "first_seen_utc": "2026-12-03T09:20:56+00:00",
+      "last_modified_utc": "2026-12-03T09:13:57+00:00"
     }
   },
-  "last_poll_utc": "2026-12-03T09:10:52+00:00",
+  "last_poll_utc": "2026-12-03T09:20:55+00:00",
   "reference_day": "2026-12-01",
   "required": [
     "1000000MOGUSDT",
