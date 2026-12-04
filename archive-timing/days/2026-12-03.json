@@ -94,6 +94,10 @@
       "first_seen_utc": "2026-12-04T10:50:49+00:00",
       "last_modified_utc": "2026-12-04T10:49:46+00:00"
     },
+    "GOATUSDT": {
+      "first_seen_utc": "2026-12-04T11:00:52+00:00",
+      "last_modified_utc": "2026-12-04T10:59:34+00:00"
+    },
     "GRIFFAINUSDT": {
       "first_seen_utc": "2026-12-04T10:50:49+00:00",
       "last_modified_utc": "2026-12-04T10:49:51+00:00"
@@ -146,6 +150,10 @@
       "first_seen_utc": "2026-12-04T10:50:50+00:00",
       "last_modified_utc": "2026-12-04T10:50:17+00:00"
     },
+    "VINEUSDT": {
+      "first_seen_utc": "2026-12-04T11:00:52+00:00",
+      "last_modified_utc": "2026-12-04T11:00:17+00:00"
+    },
     "WENUSDT": {
       "first_seen_utc": "2026-12-04T10:50:50+00:00",
       "last_modified_utc": "2026-12-04T10:50:29+00:00"
@@ -155,7 +163,7 @@
       "last_modified_utc": "2026-12-04T10:50:30+00:00"
     }
   },
-  "last_poll_utc": "2026-12-04T10:50:49+00:00",
+  "last_poll_utc": "2026-12-04T11:00:51+00:00",
   "reference_day": "2026-12-02",
   "required": [
     "1000000MOGUSDT",
