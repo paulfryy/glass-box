@@ -24,11 +24,11 @@ Times below are Eastern. First seen means the first successful poll. The server 
 | 2026-12-02 | 54/54 | Dec 03, 3:20 AM | Dec 03, 7:20 AM | Dec 03, 7:19 AM |
 | 2026-12-03 | 54/54 | Dec 04, 5:50 AM | Dec 04, 8:30 AM | Dec 04, 8:22 AM |
 | 2026-12-04 | 54/54 | Dec 05, 4:50 AM | Dec 05, 6:50 AM | Dec 05, 6:49 AM |
-| 2026-12-05 | 53/54 | Dec 06, 3:20 AM | — | Dec 06, 3:58 AM |
+| 2026-12-05 | 54/54 | Dec 06, 3:20 AM | Dec 06, 4:10 AM | Dec 06, 4:09 AM |
 
-**16 of 17** observed days have a complete set.
+**17 of 17** observed days have a complete set.
 1 set(s) were already visible when checked. They provide upper bounds and are excluded from the timing median.
-For 15 day(s) observed going from incomplete to complete, the median was **9.4 hours** after close (range 8.0–13.5 hours).
+For 16 day(s) observed going from incomplete to complete, the median was **9.3 hours** after close (range 8.0–13.5 hours).
 For the 2 observed Monday candle day(s), the median was **9.2 hours**.
 
 [Daily observation records](days/)
