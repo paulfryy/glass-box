@@ -1,0 +1,44 @@
+{
+  "1000PEPEUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "ACTUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "DOGEUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "FARTCOINUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "HMSTRUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "MOODENGUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "MUBARAKUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "PENGUUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "PIPPINUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "PUMPUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "SWARMSUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "TRUMPUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "USELESSUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "WIFUSDT": {
+    "state": "waiting_for_archive"
+  }
+}
