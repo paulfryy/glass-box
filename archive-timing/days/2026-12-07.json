@@ -198,12 +198,16 @@
       "first_seen_utc": "2026-12-08T07:51:02+00:00",
       "last_modified_utc": "2026-12-08T07:50:14+00:00"
     },
+    "VINEUSDT": {
+      "first_seen_utc": "2026-12-08T08:00:57+00:00",
+      "last_modified_utc": "2026-12-08T08:00:52+00:00"
+    },
     "ZEREBROUSDT": {
       "first_seen_utc": "2026-12-08T07:51:02+00:00",
       "last_modified_utc": "2026-12-08T07:50:17+00:00"
     }
   },
-  "last_poll_utc": "2026-12-08T07:51:01+00:00",
+  "last_poll_utc": "2026-12-08T08:00:57+00:00",
   "reference_day": "2026-12-06",
   "required": [
     "1000000MOGUSDT",
