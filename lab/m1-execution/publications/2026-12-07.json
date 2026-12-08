@@ -1,0 +1,77 @@
+{
+  "commit": "2fff79e68f55b137de9cb270cb41c811c79b50de",
+  "orders": {
+    "1000PEPEUSDT": {
+      "quantity": 92809.61131529124,
+      "reference_close": 0.0035916,
+      "weight_change": 0.066667
+    },
+    "ACTUSDT": {
+      "quantity": 45709.584122868255,
+      "reference_close": 0.010027,
+      "weight_change": 0.091666
+    },
+    "DOGEUSDT": {
+      "quantity": -2575.1957148743304,
+      "reference_close": 0.04854,
+      "weight_change": -0.025
+    },
+    "FARTCOINUSDT": {
+      "quantity": -7613.538205980067,
+      "reference_close": 0.0602,
+      "weight_change": -0.091667
+    },
+    "HMSTRUSDT": {
+      "quantity": -1295336.7875647668,
+      "reference_close": 9.65e-05,
+      "weight_change": -0.025
+    },
+    "MOODENGUSDT": {
+      "quantity": -7951.526717557252,
+      "reference_close": 0.0262,
+      "weight_change": -0.041666
+    },
+    "MUBARAKUSDT": {
+      "quantity": 21565.06469500924,
+      "reference_close": 0.02705,
+      "weight_change": 0.116667
+    },
+    "PENGUUSDT": {
+      "quantity": -98010.87915319025,
+      "reference_close": 0.003401,
+      "weight_change": -0.066667
+    },
+    "PIPPINUSDT": {
+      "quantity": -85616.43835616438,
+      "reference_close": 0.01022,
+      "weight_change": -0.175
+    },
+    "PUMPUSDT": {
+      "quantity": -107526.88172043012,
+      "reference_close": 0.002325,
+      "weight_change": -0.05
+    },
+    "SWARMSUSDT": {
+      "quantity": 55657.87276673903,
+      "reference_close": 0.005989,
+      "weight_change": 0.066667
+    },
+    "TRUMPUSDT": {
+      "quantity": 890.0734312416556,
+      "reference_close": 0.749,
+      "weight_change": 0.133333
+    },
+    "USELESSUSDT": {
+      "quantity": 4172.946920380571,
+      "reference_close": 0.07988,
+      "weight_change": 0.066667
+    },
+    "WIFUSDT": {
+      "quantity": -2686.0193392425467,
+      "reference_close": 0.1241,
+      "weight_change": -0.066667
+    }
+  },
+  "public_by_utc": "2026-12-08T08:33:10.386+00:00",
+  "week": "2026-12-07"
+}
