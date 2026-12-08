@@ -206,12 +206,16 @@
       "first_seen_utc": "2026-12-08T08:10:57+00:00",
       "last_modified_utc": "2026-12-08T08:09:08+00:00"
     },
+    "WLFIUSDT": {
+      "first_seen_utc": "2026-12-08T08:20:54+00:00",
+      "last_modified_utc": "2026-12-08T08:17:07+00:00"
+    },
     "ZEREBROUSDT": {
       "first_seen_utc": "2026-12-08T07:51:02+00:00",
       "last_modified_utc": "2026-12-08T07:50:17+00:00"
     }
   },
-  "last_poll_utc": "2026-12-08T08:10:57+00:00",
+  "last_poll_utc": "2026-12-08T08:20:54+00:00",
   "reference_day": "2026-12-06",
   "required": [
     "1000000MOGUSDT",
