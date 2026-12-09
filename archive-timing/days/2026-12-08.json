@@ -122,6 +122,10 @@
       "first_seen_utc": "2026-12-09T09:30:54+00:00",
       "last_modified_utc": "2026-12-09T09:25:27+00:00"
     },
+    "MUBARAKUSDT": {
+      "first_seen_utc": "2026-12-09T10:00:56+00:00",
+      "last_modified_utc": "2026-12-09T09:58:46+00:00"
+    },
     "MYROUSDT": {
       "first_seen_utc": "2026-12-09T08:20:59+00:00",
       "last_modified_utc": "2026-12-09T08:15:09+00:00"
@@ -129,6 +133,10 @@
     "NEIROUSDT": {
       "first_seen_utc": "2026-12-09T08:20:59+00:00",
       "last_modified_utc": "2026-12-09T08:15:10+00:00"
+    },
+    "NOTUSDT": {
+      "first_seen_utc": "2026-12-09T10:00:56+00:00",
+      "last_modified_utc": "2026-12-09T09:58:51+00:00"
     },
     "ORDIUSDT": {
       "first_seen_utc": "2026-12-09T08:20:59+00:00",
@@ -138,6 +146,10 @@
       "first_seen_utc": "2026-12-09T08:50:55+00:00",
       "last_modified_utc": "2026-12-09T08:47:07+00:00"
     },
+    "PEOPLEUSDT": {
+      "first_seen_utc": "2026-12-09T10:00:56+00:00",
+      "last_modified_utc": "2026-12-09T09:58:58+00:00"
+    },
     "PIPPINUSDT": {
       "first_seen_utc": "2026-12-09T08:50:56+00:00",
       "last_modified_utc": "2026-12-09T08:47:08+00:00"
@@ -145,6 +157,10 @@
     "PNUTUSDT": {
       "first_seen_utc": "2026-12-09T08:20:59+00:00",
       "last_modified_utc": "2026-12-09T08:15:16+00:00"
+    },
+    "PONKEUSDT": {
+      "first_seen_utc": "2026-12-09T10:00:56+00:00",
+      "last_modified_utc": "2026-12-09T09:59:00+00:00"
     },
     "POPCATUSDT": {
       "first_seen_utc": "2026-12-09T08:50:56+00:00",
@@ -190,12 +206,16 @@
       "first_seen_utc": "2026-12-09T08:21:00+00:00",
       "last_modified_utc": "2026-12-09T08:15:27+00:00"
     },
+    "WIFUSDT": {
+      "first_seen_utc": "2026-12-09T10:00:56+00:00",
+      "last_modified_utc": "2026-12-09T09:59:27+00:00"
+    },
     "ZEREBROUSDT": {
       "first_seen_utc": "2026-12-09T09:30:54+00:00",
       "last_modified_utc": "2026-12-09T09:26:10+00:00"
     }
   },
-  "last_poll_utc": "2026-12-09T09:50:56+00:00",
+  "last_poll_utc": "2026-12-09T10:00:55+00:00",
   "reference_day": "2026-12-07",
   "required": [
     "1000000MOGUSDT",
