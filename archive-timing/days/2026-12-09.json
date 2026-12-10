@@ -138,6 +138,10 @@
       "first_seen_utc": "2026-12-10T08:10:58+00:00",
       "last_modified_utc": "2026-12-10T08:08:41+00:00"
     },
+    "ORDIUSDT": {
+      "first_seen_utc": "2026-12-10T09:10:57+00:00",
+      "last_modified_utc": "2026-12-10T09:09:10+00:00"
+    },
     "PENGUUSDT": {
       "first_seen_utc": "2026-12-10T08:10:59+00:00",
       "last_modified_utc": "2026-12-10T08:08:45+00:00"
@@ -203,7 +207,7 @@
       "last_modified_utc": "2026-12-10T08:20:23+00:00"
     }
   },
-  "last_poll_utc": "2026-12-10T09:01:02+00:00",
+  "last_poll_utc": "2026-12-10T09:10:57+00:00",
   "reference_day": "2026-12-08",
   "required": [
     "1000000MOGUSDT",
