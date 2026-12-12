@@ -150,6 +150,10 @@
       "first_seen_utc": "2026-12-12T08:20:32+00:00",
       "last_modified_utc": "2026-12-12T08:17:47+00:00"
     },
+    "PIPPINUSDT": {
+      "first_seen_utc": "2026-12-12T09:20:33+00:00",
+      "last_modified_utc": "2026-12-12T09:15:59+00:00"
+    },
     "PNUTUSDT": {
       "first_seen_utc": "2026-12-12T09:10:32+00:00",
       "last_modified_utc": "2026-12-12T09:08:54+00:00"
@@ -157,6 +161,10 @@
     "PONKEUSDT": {
       "first_seen_utc": "2026-12-12T08:20:32+00:00",
       "last_modified_utc": "2026-12-12T08:17:48+00:00"
+    },
+    "POPCATUSDT": {
+      "first_seen_utc": "2026-12-12T09:20:33+00:00",
+      "last_modified_utc": "2026-12-12T09:16:01+00:00"
     },
     "PUMPUSDT": {
       "first_seen_utc": "2026-12-12T08:20:32+00:00",
@@ -187,7 +195,7 @@
       "last_modified_utc": "2026-12-12T09:09:22+00:00"
     }
   },
-  "last_poll_utc": "2026-12-12T09:10:31+00:00",
+  "last_poll_utc": "2026-12-12T09:20:32+00:00",
   "reference_day": "2026-12-10",
   "required": [
     "1000000MOGUSDT",
