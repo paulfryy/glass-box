@@ -213,9 +213,13 @@
     "WLFIUSDT": {
       "first_seen_utc": "2026-12-12T09:10:32+00:00",
       "last_modified_utc": "2026-12-12T09:09:22+00:00"
+    },
+    "ZEREBROUSDT": {
+      "first_seen_utc": "2026-12-12T10:00:34+00:00",
+      "last_modified_utc": "2026-12-12T09:57:44+00:00"
     }
   },
-  "last_poll_utc": "2026-12-12T09:50:33+00:00",
+  "last_poll_utc": "2026-12-12T10:00:34+00:00",
   "reference_day": "2026-12-10",
   "required": [
     "1000000MOGUSDT",
