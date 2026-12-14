@@ -122,6 +122,10 @@
       "first_seen_utc": "2026-12-14T08:01:19+00:00",
       "last_modified_utc": "2026-12-14T07:54:42+00:00"
     },
+    "MUBARAKUSDT": {
+      "first_seen_utc": "2026-12-14T08:21:17+00:00",
+      "last_modified_utc": "2026-12-14T08:19:04+00:00"
+    },
     "MYROUSDT": {
       "first_seen_utc": "2026-12-14T08:01:19+00:00",
       "last_modified_utc": "2026-12-14T07:54:44+00:00"
@@ -130,28 +134,56 @@
       "first_seen_utc": "2026-12-14T08:01:19+00:00",
       "last_modified_utc": "2026-12-14T07:54:44+00:00"
     },
+    "NOTUSDT": {
+      "first_seen_utc": "2026-12-14T08:21:17+00:00",
+      "last_modified_utc": "2026-12-14T08:19:07+00:00"
+    },
     "ORDIUSDT": {
       "first_seen_utc": "2026-12-14T08:01:19+00:00",
       "last_modified_utc": "2026-12-14T07:54:48+00:00"
+    },
+    "PENGUUSDT": {
+      "first_seen_utc": "2026-12-14T08:21:17+00:00",
+      "last_modified_utc": "2026-12-14T08:19:13+00:00"
+    },
+    "PEOPLEUSDT": {
+      "first_seen_utc": "2026-12-14T08:21:17+00:00",
+      "last_modified_utc": "2026-12-14T08:19:14+00:00"
     },
     "PIPPINUSDT": {
       "first_seen_utc": "2026-12-14T08:01:19+00:00",
       "last_modified_utc": "2026-12-14T07:54:49+00:00"
     },
+    "PNUTUSDT": {
+      "first_seen_utc": "2026-12-14T08:21:17+00:00",
+      "last_modified_utc": "2026-12-14T08:19:15+00:00"
+    },
     "PONKEUSDT": {
       "first_seen_utc": "2026-12-14T08:01:19+00:00",
       "last_modified_utc": "2026-12-14T07:54:50+00:00"
     },
+    "POPCATUSDT": {
+      "first_seen_utc": "2026-12-14T08:21:17+00:00",
+      "last_modified_utc": "2026-12-14T08:19:16+00:00"
+    },
     "PUMPUSDT": {
       "first_seen_utc": "2026-12-14T08:01:19+00:00",
       "last_modified_utc": "2026-12-14T07:54:51+00:00"
+    },
+    "TURBOUSDT": {
+      "first_seen_utc": "2026-12-14T08:21:17+00:00",
+      "last_modified_utc": "2026-12-14T08:19:32+00:00"
+    },
+    "VINEUSDT": {
+      "first_seen_utc": "2026-12-14T08:21:17+00:00",
+      "last_modified_utc": "2026-12-14T08:19:34+00:00"
     },
     "WENUSDT": {
       "first_seen_utc": "2026-12-14T08:01:19+00:00",
       "last_modified_utc": "2026-12-14T07:54:58+00:00"
     }
   },
-  "last_poll_utc": "2026-12-14T08:11:17+00:00",
+  "last_poll_utc": "2026-12-14T08:21:16+00:00",
   "reference_day": "2026-12-12",
   "required": [
     "1000000MOGUSDT",
