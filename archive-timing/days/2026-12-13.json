@@ -1,8 +1,157 @@
 {
   "candle_day": "2026-12-13",
   "errors": {},
-  "files": {},
-  "last_poll_utc": "2026-12-14T07:51:16+00:00",
+  "files": {
+    "1000000MOGUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:25+00:00"
+    },
+    "1000BONKUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:25+00:00"
+    },
+    "1000CATUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:25+00:00"
+    },
+    "1000FLOKIUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:26+00:00"
+    },
+    "1000PEPEUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:26+00:00"
+    },
+    "1000RATSUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:26+00:00"
+    },
+    "1000SATSUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:27+00:00"
+    },
+    "1000SHIBUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:27+00:00"
+    },
+    "1000XUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:27+00:00"
+    },
+    "1MBABYDOGEUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:27+00:00"
+    },
+    "ACTUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:29+00:00"
+    },
+    "AI16ZUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:31+00:00"
+    },
+    "ARCUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:37+00:00"
+    },
+    "BANUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:44+00:00"
+    },
+    "BOMEUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:49+00:00"
+    },
+    "BRETTUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:49+00:00"
+    },
+    "BTCUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:51+00:00"
+    },
+    "CATUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:53+00:00"
+    },
+    "CHILLGUYUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:53:55+00:00"
+    },
+    "DEGENUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:54:03+00:00"
+    },
+    "DOGEUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:54:05+00:00"
+    },
+    "DOGSUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:54:06+00:00"
+    },
+    "FARTCOINUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:18+00:00",
+      "last_modified_utc": "2026-12-14T07:54:12+00:00"
+    },
+    "GOATUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:19+00:00"
+    },
+    "GRIFFAINUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:20+00:00"
+    },
+    "HMSTRUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:24+00:00"
+    },
+    "KOMAUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:34+00:00"
+    },
+    "MEMEUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:41+00:00"
+    },
+    "MEWUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:41+00:00"
+    },
+    "MOODENGUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:42+00:00"
+    },
+    "MYROUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:44+00:00"
+    },
+    "NEIROUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:44+00:00"
+    },
+    "ORDIUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:48+00:00"
+    },
+    "PIPPINUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:49+00:00"
+    },
+    "PONKEUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:50+00:00"
+    },
+    "PUMPUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:51+00:00"
+    },
+    "WENUSDT": {
+      "first_seen_utc": "2026-12-14T08:01:19+00:00",
+      "last_modified_utc": "2026-12-14T07:54:58+00:00"
+    }
+  },
+  "last_poll_utc": "2026-12-14T08:01:18+00:00",
   "reference_day": "2026-12-12",
   "required": [
     "1000000MOGUSDT",
