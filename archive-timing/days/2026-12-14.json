@@ -102,9 +102,17 @@
       "first_seen_utc": "2026-12-15T08:31:19+00:00",
       "last_modified_utc": "2026-12-15T08:25:48+00:00"
     },
+    "HMSTRUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:44:18+00:00"
+    },
     "KOMAUSDT": {
       "first_seen_utc": "2026-12-15T08:31:19+00:00",
       "last_modified_utc": "2026-12-15T08:26:01+00:00"
+    },
+    "MEMEUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:44:36+00:00"
     },
     "MEWUSDT": {
       "first_seen_utc": "2026-12-15T08:31:19+00:00",
@@ -118,16 +126,68 @@
       "first_seen_utc": "2026-12-15T08:31:19+00:00",
       "last_modified_utc": "2026-12-15T08:26:08+00:00"
     },
+    "MYROUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:44:42+00:00"
+    },
+    "NEIROUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:44:43+00:00"
+    },
+    "NOTUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:44:45+00:00"
+    },
+    "ORDIUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:44:50+00:00"
+    },
+    "PENGUUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:44:52+00:00"
+    },
+    "PEOPLEUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:44:52+00:00"
+    },
+    "PNUTUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:44:54+00:00"
+    },
     "PONKEUSDT": {
       "first_seen_utc": "2026-12-15T08:31:20+00:00",
       "last_modified_utc": "2026-12-15T08:26:12+00:00"
     },
+    "POPCATUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:44:54+00:00"
+    },
+    "PUMPUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:44:56+00:00"
+    },
+    "SLERFUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:45:05+00:00"
+    },
+    "SPXUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:17+00:00",
+      "last_modified_utc": "2026-12-15T09:45:09+00:00"
+    },
+    "SWARMSUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:18+00:00",
+      "last_modified_utc": "2026-12-15T09:45:11+00:00"
+    },
     "TURBOUSDT": {
       "first_seen_utc": "2026-12-15T08:31:20+00:00",
       "last_modified_utc": "2026-12-15T08:26:15+00:00"
+    },
+    "USELESSUSDT": {
+      "first_seen_utc": "2026-12-15T09:51:18+00:00",
+      "last_modified_utc": "2026-12-15T09:45:16+00:00"
     }
   },
-  "last_poll_utc": "2026-12-15T09:41:14+00:00",
+  "last_poll_utc": "2026-12-15T09:51:17+00:00",
   "reference_day": "2026-12-13",
   "required": [
     "1000000MOGUSDT",
