@@ -1,6 +1,6 @@
 {
   "week": "2026-12-14",
-  "state": "waiting_for_candles",
+  "state": "published",
   "expected": [
     "1000000MOGUSDT",
     "1000BONKUSDT",
@@ -59,30 +59,6 @@
   ],
   "missing": {
     "2026-12-13": [],
-    "2026-12-14": [
-      "HMSTRUSDT",
-      "MEMEUSDT",
-      "MYROUSDT",
-      "NEIROUSDT",
-      "NOTUSDT",
-      "ORDIUSDT",
-      "PENGUUSDT",
-      "PEOPLEUSDT",
-      "PIPPINUSDT",
-      "PNUTUSDT",
-      "POPCATUSDT",
-      "PUMPUSDT",
-      "SLERFUSDT",
-      "SPXUSDT",
-      "SWARMSUSDT",
-      "TRUMPUSDT",
-      "TSTUSDT",
-      "USELESSUSDT",
-      "VINEUSDT",
-      "WENUSDT",
-      "WIFUSDT",
-      "WLFIUSDT",
-      "ZEREBROUSDT"
-    ]
+    "2026-12-14": []
   }
 }
