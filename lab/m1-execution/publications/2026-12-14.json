@@ -1,0 +1,92 @@
+{
+  "commit": "c0ffee2eeb2dafa40778859641eb0671ce62cafb",
+  "orders": {
+    "1000PEPEUSDT": {
+      "quantity": -95246.73543446582,
+      "reference_close": 0.0034997,
+      "weight_change": -0.066667
+    },
+    "1000RATSUSDT": {
+      "quantity": 11950.286806883365,
+      "reference_close": 0.01046,
+      "weight_change": 0.025
+    },
+    "ACTUSDT": {
+      "quantity": -45680.41660956558,
+      "reference_close": 0.007297,
+      "weight_change": -0.066666
+    },
+    "BANUSDT": {
+      "quantity": 9061.585606959272,
+      "reference_close": 0.05058,
+      "weight_change": 0.091667
+    },
+    "CHILLGUYUSDT": {
+      "quantity": 19242.610837438424,
+      "reference_close": 0.006496,
+      "weight_change": 0.025
+    },
+    "FARTCOINUSDT": {
+      "quantity": -3816.2667155156623,
+      "reference_close": 0.05459,
+      "weight_change": -0.041666
+    },
+    "HMSTRUSDT": {
+      "quantity": 3619272.5298588495,
+      "reference_close": 9.21e-05,
+      "weight_change": 0.066667
+    },
+    "MEMEUSDT": {
+      "quantity": 2124490.12109624,
+      "reference_close": 0.0003138,
+      "weight_change": 0.133333
+    },
+    "MOODENGUSDT": {
+      "quantity": -19832.75638251839,
+      "reference_close": 0.02311,
+      "weight_change": -0.091667
+    },
+    "MUBARAKUSDT": {
+      "quantity": 7912.457273072541,
+      "reference_close": 0.02633,
+      "weight_change": 0.041667
+    },
+    "NEIROUSDT": {
+      "quantity": -7008690.776562938,
+      "reference_close": 3.567e-05,
+      "weight_change": -0.05
+    },
+    "ORDIUSDT": {
+      "quantity": -63.54855109303507,
+      "reference_close": 1.967,
+      "weight_change": -0.025
+    },
+    "PIPPINUSDT": {
+      "quantity": -13751.37513751375,
+      "reference_close": 0.00909,
+      "weight_change": -0.025
+    },
+    "PUMPUSDT": {
+      "quantity": 53972.36614853195,
+      "reference_close": 0.002316,
+      "weight_change": 0.025
+    },
+    "TRUMPUSDT": {
+      "quantity": 171.46776406035667,
+      "reference_close": 0.729,
+      "weight_change": 0.025
+    },
+    "USELESSUSDT": {
+      "quantity": -2777.0594508131167,
+      "reference_close": 0.07502,
+      "weight_change": -0.041667
+    },
+    "WIFUSDT": {
+      "quantity": -1185.9582542694498,
+      "reference_close": 0.1054,
+      "weight_change": -0.025
+    }
+  },
+  "public_by_utc": "2026-12-15T10:53:16.643+00:00",
+  "week": "2026-12-14"
+}
