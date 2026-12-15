@@ -1,0 +1,5 @@
+week,symbol,leg,side,weight,entry_close,published_utc
+2026-12-14,BTCUSDT,spot,long,0.25,45740.22,2026-12-15 09:23
+2026-12-14,BTCUSDT,perp,short,-0.25,45716.6,2026-12-15 09:23
+2026-12-14,ETHUSDT,spot,long,0.25,1384.6,2026-12-15 09:23
+2026-12-14,ETHUSDT,perp,short,-0.25,1383.75,2026-12-15 09:23
