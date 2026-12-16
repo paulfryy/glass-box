@@ -8,7 +8,12 @@ class SizingTests(unittest.TestCase):
         self.assertEqual(k1.quantity(5000, .50, .02), 48)
         self.assertEqual(k1.quantity(5000, .48, .02), 50)
         self.assertEqual(k1.quantity(4999.99, .48, .02), 49)
-        self.assertEqual(k1.quantity(10000, .10, .01), 50)
+        self.assertEqual(k1.quantity(5099.99, .10, .01), 50)
+        self.assertEqual(k1.quantity(5100, .10, .01), 51)
+        self.assertEqual(k1.quantity(7500, .10, .01), 75)
+        self.assertEqual(k1.quantity(10000, .10, .01), 100)
+        self.assertEqual(k1.quantity(20000, .10, .01), 100)
+        self.assertEqual(k1.quantity(10000, .50, .02), 96)
         self.assertEqual(k1.quantity(100, .75, .02), 0)
 
     def test_compound_and_preserve_reference(self):

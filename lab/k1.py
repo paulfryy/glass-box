@@ -16,7 +16,8 @@ from urllib3.util.retry import Retry
 START = date(2026, 12, 17)
 END = date(2027, 1, 31)
 LEDGER = Path(__file__).parent / "k1"
-CONTRACT_CAP = 50
+CONTRACT_CAP = 100
+DOLLARS_PER_CONTRACT = 100
 RISK_DIVISOR = 200  # 0.5% of settled equity
 API = "https://external-api.kalshi.com/trade-api/v2/"
 http = requests.Session()
@@ -146,11 +147,15 @@ def accounts(bankroll):
     return {key: summary(book, bankroll) for key, book in books.items()}
 
 
+def contract_cap(balance):
+    return min(CONTRACT_CAP, round(balance * 10000) // (DOLLARS_PER_CONTRACT * 10000))
+
+
 def quantity(balance, price, unit_fee):
     # Use integer hundredths of a cent to avoid rounding up at the risk limit.
     budget = round(balance * 10000) // RISK_DIVISOR
     unit_cost = round((price + unit_fee) * 10000)
-    return min(CONTRACT_CAP, budget // unit_cost)
+    return min(contract_cap(balance), budget // unit_cost)
 
 
 def replay(trades, bankroll, hybrid):
@@ -161,7 +166,8 @@ def replay(trades, bankroll, hybrid):
         size = quantity(balance, trade["price"], trade["fee"]) if hybrid else 1
         if size == 0:
             continue
-        row = dict(trade, quantity=size, risk=round(size*(trade["price"]+trade["fee"]), 5))
+        row = dict(trade, quantity=size, cap=contract_cap(balance) if hybrid else 1,
+                   risk=round(size*(trade["price"]+trade["fee"]), 5))
         for field in ("fee", "net", "stress", "delayed"):
             if trade[field] is not None:
                 row[field] = round(size * trade[field], 5)
@@ -170,7 +176,7 @@ def replay(trades, bankroll, hybrid):
         ledger.append(row)
         peak = max(peak, balance)
         drawdown = min(drawdown, balance/peak-1)
-    return dict(balance=balance, drawdown=drawdown, trades=ledger,
+    return dict(balance=balance, drawdown=drawdown, trades=ledger, cap=contract_cap(balance) if hybrid else 1,
                 count=len(ledger), wins=sum(t["win"] for t in ledger))
 
 

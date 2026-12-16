@@ -22,7 +22,7 @@ __CSS__
 <h1 id="heading">BTC in 15 minutes</h1>
 <p id="rule"></p>
 <nav class="subnav" aria-label="Position sizing">
-<a id="hybrid" href="?size=hybrid">Hybrid · 0.5% up to 50</a>
+<a id="hybrid" href="?size=hybrid">Proportional · 0.5% up to 100</a>
 <a id="single" href="?size=single">One contract</a>
 </nav>
 <p id="sizing"></p>
@@ -58,7 +58,7 @@ const suffix = single ? '?size=single' : '';
 document.querySelector(single ? '#single' : '#hybrid').setAttribute('aria-current','page');
 document.querySelector('#sizing').textContent = single
   ? 'Each qualifying signal buys one contract to measure the edge per trade.'
-  : 'Each entry spends up to 0.5% of the current balance including fees, capped at 50 contracts. The simulation assumes the full quantity fills at the quoted ask.';
+  : 'Each entry spends up to 0.5% of the current balance including fees. The cap is one contract per full $100 of equity, up to 100 contracts. The simulation assumes the full quantity fills at the quoted ask.';
 if (single) {
   if (D.board) D.board = D.board.map(s => ({...s, ...s.single}));
   else Object.assign(D, D.single);
@@ -108,7 +108,8 @@ const metrics = [
   ['Net at +1¢',count ? money(sum('stress')) : '—'],
   ['Net at +1 min',delayed ? money(sum('delayed'))+' ('+delayed+')' : '—']
 ];
-if (!single) metrics.push(['Contracts',sum('quantity')],['At 50 contracts',D.trades.filter(t => t.quantity === 50).length],
+if (!single) metrics.push(['Contracts',sum('quantity')],['Current cap',D.cap],
+  ['Trades at cap',D.trades.filter(t => t.quantity === t.cap).length],
   ['One-contract P&L',money(D.single.balance-D.bankroll)]);
 if (single && D.lower != null) metrics.push(['98.33% lower bound', cents(D.lower)]);
 document.querySelector('#summary').innerHTML = metrics.map(([label,value]) =>
