@@ -16,6 +16,8 @@ from urllib3.util.retry import Retry
 START = date(2026, 12, 17)
 END = date(2027, 1, 31)
 LEDGER = Path(__file__).parent / "k1"
+CONTRACT_CAP = 50
+RISK_DIVISOR = 200  # 0.5% of settled equity
 API = "https://external-api.kalshi.com/trade-api/v2/"
 http = requests.Session()
 http.mount("https://", HTTPAdapter(max_retries=Retry(
@@ -144,14 +146,38 @@ def accounts(bankroll):
     return {key: summary(book, bankroll) for key, book in books.items()}
 
 
-def summary(days, bankroll):
-    trades = [t for day in days for t in day["trades"]]
+def quantity(balance, price, unit_fee):
+    # Use integer hundredths of a cent to avoid rounding up at the risk limit.
+    budget = round(balance * 10000) // RISK_DIVISOR
+    unit_cost = round((price + unit_fee) * 10000)
+    return min(CONTRACT_CAP, budget // unit_cost)
+
+
+def replay(trades, bankroll, hybrid):
     balance = peak = bankroll
     drawdown = 0
+    ledger = []
     for trade in trades:
-        balance += trade["net"]
+        size = quantity(balance, trade["price"], trade["fee"]) if hybrid else 1
+        if size == 0:
+            continue
+        row = dict(trade, quantity=size, risk=round(size*(trade["price"]+trade["fee"]), 5))
+        for field in ("fee", "net", "stress", "delayed"):
+            if trade[field] is not None:
+                row[field] = round(size * trade[field], 5)
+        balance = round(balance + row["net"], 5)
+        row["balance"] = balance
+        ledger.append(row)
         peak = max(peak, balance)
         drawdown = min(drawdown, balance/peak-1)
+    return dict(balance=balance, drawdown=drawdown, trades=ledger,
+                count=len(ledger), wins=sum(t["win"] for t in ledger))
+
+
+def summary(days, bankroll):
+    trades = sorted((t for day in days for t in day["trades"]), key=lambda t: t["entry_ts"])
+    hybrid = replay(trades, bankroll, True)
+    single = replay(trades, bankroll, False)
     lower = None
     if len(days) == (END-START).days+1 and trades:
         totals = np.array([sum(t["net"] for t in day["trades"]) for day in days])
@@ -159,7 +185,7 @@ def summary(days, bankroll):
         idx = np.random.default_rng(42).integers(len(days), size=(20000, len(days)))
         samples = totals[idx].sum(1) / counts[idx].sum(1).clip(min=1)
         lower = float(np.quantile(samples, .05/3))
-    return dict(balance=round(balance, 5), drawdown=drawdown, trades=trades, lower=lower,
+    return dict(**hybrid, single=single, lower=lower,
                 through=days[-1]["day"] if days else None, markets=sum(d["markets"] for d in days))
 
 

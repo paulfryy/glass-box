@@ -21,6 +21,11 @@ __CSS__
 <div class="label">Kalshi · Paper account · Dec 17, 2026 – Jan 31, 2027 UTC</div>
 <h1 id="heading">BTC in 15 minutes</h1>
 <p id="rule"></p>
+<nav class="subnav" aria-label="Position sizing">
+<a id="hybrid" href="?size=hybrid">Hybrid · 0.5% up to 50</a>
+<a id="single" href="?size=single">One contract</a>
+</nav>
+<p id="sizing"></p>
 </section>
 <section class="accounts" id="accounts" hidden></section>
 <section class="panel">
@@ -32,7 +37,7 @@ __CSS__
 <h2>Settled trades</h2>
 <p class="muted" id="note"></p>
 <div id="history" class="tbl" hidden>
-<table><thead><tr><th>Entry UTC</th><th>Side</th><th id="signal">Forecast</th><th>Ask</th><th>Fee</th><th>Result</th><th>Net</th><th>Balance</th></tr></thead><tbody></tbody></table>
+<table><thead><tr><th>Entry UTC</th><th>Side</th><th id="signal">Forecast</th><th>Ask</th><th>Contracts</th><th>Risk incl. fees</th><th>Fees</th><th>Result</th><th>Net</th><th>Balance</th></tr></thead><tbody></tbody></table>
 </div>
 </section>
 <section class="panel">
@@ -41,16 +46,26 @@ __CSS__
 <p id="rally">K4 compares Binance BTC/USDT at the market open with its price an hour earlier. A rise of at least 0.5% qualifies for a NO trade. K1+K4 requires both a K1 NO signal and this rally.</p>
 <p>At minutes 5 and 6 the spread must be positive and at most 5¢.</p>
 <p>The simulation pays the minute 6 ask and holds to Kalshi settlement. Binance prices approximate the reference index. The test rounds the standard taker fee up to a whole cent per contract for consistency with the original study.</p>
-<p>We also track the effect of paying 1¢ more and waiting one extra minute. The trial runs for 46 days. We look for a gain under worse pricing and a positive lower confidence bound using daily resampling.</p>
+<p>Stress tests hold quantity fixed and separately model paying 1¢ more or waiting another minute. The 46-day statistical check uses one-contract returns and daily resampling.</p>
 <a href="https://github.com/paulfryy/glass-box/blob/main/lab/k1.py">View calculation code</a>
 </section>
 </main>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const D = JSON.parse(document.getElementById('data').textContent);
+const single = new URLSearchParams(location.search).get('size') === 'single';
+const suffix = single ? '?size=single' : '';
+document.querySelector(single ? '#single' : '#hybrid').setAttribute('aria-current','page');
+document.querySelector('#sizing').textContent = single
+  ? 'Each qualifying signal buys one contract to measure the edge per trade.'
+  : 'Each entry spends up to 0.5% of the current balance including fees, capped at 50 contracts. The simulation assumes the full quantity fills at the quoted ask.';
+if (single) {
+  if (D.board) D.board = D.board.map(s => ({...s, ...s.single}));
+  else Object.assign(D, D.single);
+}
 for (const item of D.nav) {
   const a = document.createElement('a');
-  a.href = item.href;
+  a.href = item.href + suffix;
   a.textContent = item.label;
   if (item.id === D.id) a.setAttribute('aria-current','page');
   document.querySelector('#nav').append(a);
@@ -60,7 +75,7 @@ const cents = value => (100*value).toFixed(2)+'¢';
 const pct = value => (100*value).toFixed(2)+'%';
 document.querySelector('#status').textContent = D.through ? 'Settled through '+D.through+' UTC' : 'First settlement day · Dec 17 UTC';
 document.querySelector('#bankroll').textContent = money(D.bankroll);
-document.querySelector('#rule').textContent = D.rule || 'Four paper accounts test the same Bitcoin markets. Each strategy buys one contract per qualifying market. Shared trades can affect several accounts.';
+document.querySelector('#rule').textContent = D.rule || 'Four independent paper accounts test the same Bitcoin markets. Shared trades can affect several accounts.';
 document.querySelector('#model').hidden = D.id === 'k4';
 document.querySelector('#rally').hidden = ['k1','k1-n'].includes(D.id);
 if (D.board) {
@@ -68,13 +83,13 @@ if (D.board) {
   document.querySelector('#summary').hidden = true;
   const cards = document.querySelector('#accounts');
   cards.hidden = false;
-  cards.innerHTML = D.board.map(s => `<a class="panel" href="${s.href}">
+  cards.innerHTML = D.board.map(s => `<a class="panel" href="${s.href}${suffix}">
     <h2>${s.label} · ${s.title} ↗</h2>
     <p class="muted">${s.rule}</p>
     <div class="stats">${[
       ['Balance', money(s.balance)], ['Net P&L', money(s.balance-D.bankroll)], ['Trades', s.count],
       ['Win rate', s.count ? pct(s.wins/s.count) : '—'],
-      ['Avg net', s.count ? cents((s.balance-D.bankroll)/s.count) : '—'],
+      ['Avg net', s.count ? (single ? cents : money)((s.balance-D.bankroll)/s.count) : '—'],
       ['Drawdown', pct(s.drawdown)]
     ].map(([label,value]) => `<div class="stat"><div class="label">${label}</div><div class="v">${value}</div></div>`).join('')}</div></a>`).join('');
 } else {
@@ -87,23 +102,23 @@ const delayed = D.trades.filter(t => t.delayed != null).length;
 const metrics = [
   ['Balance',money(D.balance)], ['Net P&L',money(D.balance-D.bankroll)],
   ['Trades',count], ['Win rate',count ? pct(sum('win')/count) : '—'],
-  ['Average net',count ? cents(sum('net')/count) : '—'],
+  ['Average net',count ? (single ? cents : money)(sum('net')/count) : '—'],
   ['Fees',money(sum('fee'))], ['Max drawdown',pct(D.drawdown)],
   [rallyOnly ? 'Avg rally' : 'Avg forecast',count ? pct(sum(rallyOnly ? 'rally' : 'forecast')/count) : '—'],
   ['Net at +1¢',count ? money(sum('stress')) : '—'],
   ['Net at +1 min',delayed ? money(sum('delayed'))+' ('+delayed+')' : '—']
 ];
-if (D.lower != null) metrics.push(['98.33% lower bound', cents(D.lower)]);
+if (!single) metrics.push(['Contracts',sum('quantity')],['At 50 contracts',D.trades.filter(t => t.quantity === 50).length],
+  ['One-contract P&L',money(D.single.balance-D.bankroll)]);
+if (single && D.lower != null) metrics.push(['98.33% lower bound', cents(D.lower)]);
 document.querySelector('#summary').innerHTML = metrics.map(([label,value]) =>
   '<div class="stat"><div class="label">'+label+'</div><div class="v">'+value+'</div></div>').join('');
 document.querySelector('#note').textContent = D.through ? D.markets+' markets reviewed · '+(count ? 'newest trades first' : 'no qualifying trades yet') :
   'The first trades will appear after the Dec 17 archive arrives on Dec 18 or later.';
-let balance = D.bankroll;
 const rows = D.trades.map(t => {
-  balance += t.net;
   const date = new Date(t.entry_ts*1000).toISOString().slice(5,16).replace('T',' ');
   return '<tr><td>'+date+'</td><td>'+t.side+'</td><td>'+pct(rallyOnly ? t.rally : t.forecast)+'</td><td>'+cents(t.price)+'</td><td>'+
-    cents(t.fee)+'</td><td>'+(t.win?'Win':'Loss')+'</td><td class="'+(t.net>=0?'up':'down')+'">'+cents(t.net)+'</td><td>'+money(balance)+'</td></tr>';
+    t.quantity+'</td><td>'+money(t.risk)+'</td><td>'+money(t.fee)+'</td><td>'+(t.win?'Win':'Loss')+'</td><td class="'+(t.net>=0?'up':'down')+'">'+(single ? cents : money)(t.net)+'</td><td>'+money(t.balance)+'</td></tr>';
 });
 document.querySelector('#history tbody').innerHTML = rows.reverse().join('');
 document.querySelector('#history').hidden = !count;

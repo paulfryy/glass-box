@@ -47,7 +47,7 @@ KALSHI = [
     ("k1", "K1", "Model pricing", "Buy YES or NO when the same side clears the pricing threshold twice."),
     ("k1-n", "K1-N", "NO only", "Take only K1 signals that predict an overpriced YES contract."),
     ("k4", "K4", "After a rally", "Buy NO if BTC rose at least 0.5% in the hour before the market opened."),
-    ("k1-k4", "K1+K4", "Both signals", "Buy one NO contract when K1 selects NO and the K4 rally filter also passes."),
+    ("k1-k4", "K1+K4", "Both signals", "Buy NO when K1 selects NO and the K4 rally filter also passes."),
 ]
 FORWARD = [
     {"id": "carry", "name": "BTC + ETH cash-and-carry", "start": "2026-10-05", "cp13": "2027-01-04", "cp26": "2027-04-05",
@@ -381,9 +381,9 @@ def main():
         item = dict(id=key, label=label, href=f"/{key}/", title=title, rule=rule)
         categories.append(item)
         account = paper[key]
-        trades = account["trades"]
-        board_k.append(dict(**item, balance=account["balance"], drawdown=account["drawdown"],
-                            count=len(trades), wins=sum(t["win"] for t in trades)))
+        fields = ("balance", "drawdown", "count", "wins")
+        board_k.append(dict(**item, **{field: account[field] for field in fields},
+                            single={field: account["single"][field] for field in fields}))
     write("k1.html", dict(nav=categories, bankroll=BANKROLL, id="kalshi", board=board_k,
                           through=paper["k1"]["through"]), "kalshi", title="Kalshi")
     for item in categories[1:]:
