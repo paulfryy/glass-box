@@ -1,0 +1,79 @@
+<title>Kalshi BTC (K1) · Strategy Lab</title>
+<style>
+__CSS__
+#history{max-height:460px;overflow:auto}
+#history th{position:sticky;top:0;background:var(--surface)}
+#history td{white-space:nowrap;font-family:var(--mono)}
+#history td:not(:first-child),#history th:not(:first-child){text-align:right}
+#summary .v{font-size:21px}
+</style>
+<div class="wrap" style="padding-block:18px 0">
+<nav class="subnav" aria-label="Strategy lab pages" id="nav"></nav>
+</div>
+<main class="wrap">
+<section class="intro">
+<div class="label">Kalshi · Paper account · Dec 17, 2026 – Jan 31, 2027 UTC</div>
+<h1>BTC in 15 minutes <span class="muted">/ K1</span></h1>
+<p>K1 estimates the odds that Bitcoin finishes at or above its opening reference. It buys one simulated contract when the same side looks underpriced twice, a minute apart.</p>
+</section>
+<section class="panel">
+<h2 id="status"></h2>
+<div id="summary" class="stats"></div>
+<p class="muted">Starting balance $1,000. The ledger reconstructs entries after each UTC day from archived quotes and official outcomes. The lab checks twice daily. Actual fills could differ.</p>
+</section>
+<section class="panel">
+<h2>Settled trades</h2>
+<p class="muted" id="note"></p>
+<div id="history" class="tbl" hidden>
+<table><thead><tr><th>Entry UTC</th><th>Side</th><th>Forecast</th><th>Ask</th><th>Fee</th><th>Result</th><th>Net</th><th>Balance</th></tr></thead><tbody></tbody></table>
+</div>
+</section>
+<section class="panel">
+<h2>What qualifies</h2>
+<p>At minutes 5 and 6, K1 uses the last 15 one-minute BTC/USDT returns from Binance to estimate volatility. Both estimates must clear the ask and modeled fee by at least 5¢. The spread must be positive and at most 5¢.</p>
+<p>The simulation pays the minute 6 ask and holds to Kalshi settlement. Binance prices approximate the reference index. The test rounds the standard taker fee up to a whole cent per contract for consistency with the original study.</p>
+<p>We also track the effect of paying 1¢ more and waiting one extra minute. The trial runs for 46 days. We look for a gain under worse pricing and a positive lower confidence bound using daily resampling.</p>
+<a href="https://github.com/paulfryy/glass-box/blob/main/lab/k1.py">View calculation code</a>
+</section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+for (const item of D.nav) {
+  const a = document.createElement('a');
+  a.href = item.href;
+  a.textContent = item.label;
+  if (item.id === 'k1') a.setAttribute('aria-current','page');
+  document.querySelector('#nav').append(a);
+}
+const money = value => value.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const cents = value => (100*value).toFixed(2)+'¢';
+const pct = value => (100*value).toFixed(2)+'%';
+const sum = key => D.trades.reduce((total,t) => total+t[key],0);
+const count = D.trades.length;
+const delayed = D.trades.filter(t => t.delayed != null).length;
+const metrics = [
+  ['Balance',money(D.balance)], ['Net P&L',money(D.balance-1000)],
+  ['Trades',count], ['Win rate',count ? pct(sum('win')/count) : '—'],
+  ['Average net',count ? cents(sum('net')/count) : '—'],
+  ['Fees',money(sum('fee'))], ['Max drawdown',pct(D.drawdown)],
+  ['Avg forecast',count ? pct(sum('forecast')/count) : '—'],
+  ['Net at +1¢',count ? money(sum('stress')) : '—'],
+  ['Net at +1 min',delayed ? money(sum('delayed'))+' ('+delayed+')' : '—']
+];
+if (D.lower != null) metrics.push(['98.33% lower bound', cents(D.lower)]);
+document.querySelector('#summary').innerHTML = metrics.map(([label,value]) =>
+  '<div class="stat"><div class="label">'+label+'</div><div class="v">'+value+'</div></div>').join('');
+document.querySelector('#status').textContent = D.through ? 'Settled through '+D.through+' UTC' : 'First settlement day · Dec 17 UTC';
+document.querySelector('#note').textContent = D.through ? D.markets+' markets reviewed · newest trades first' :
+  'The first trades will appear after the Dec 17 archive arrives on Dec 18 or later.';
+let balance = 1000;
+const rows = D.trades.map(t => {
+  balance += t.net;
+  const date = new Date(t.entry_ts*1000).toISOString().slice(5,16).replace('T',' ');
+  return '<tr><td>'+date+'</td><td>'+t.side+'</td><td>'+pct(t.forecast)+'</td><td>'+cents(t.price)+'</td><td>'+
+    cents(t.fee)+'</td><td>'+(t.win?'Win':'Loss')+'</td><td class="'+(t.net>=0?'up':'down')+'">'+cents(t.net)+'</td><td>'+money(balance)+'</td></tr>';
+});
+document.querySelector('#history tbody').innerHTML = rows.reverse().join('');
+document.querySelector('#history').hidden = !count;
+</script>

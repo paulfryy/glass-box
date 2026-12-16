@@ -30,6 +30,9 @@ jobs:
         continue-on-error: true
         run: python lab/m1_execution.py
       - run: python lab/verify.py --base HEAD
+      - name: Settle K1 paper contracts from completed UTC days
+        continue-on-error: true
+        run: python lab/k1.py
       - run: python lab/proof.py
       - name: Commit updated lab records
         id: publish_records

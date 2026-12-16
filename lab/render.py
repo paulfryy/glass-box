@@ -19,6 +19,7 @@ from statistics import mean, stdev
 import m1_exposure as exposure
 import m1_execution as execution
 import m1_readiness as readiness
+import k1
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -41,6 +42,7 @@ NAV = [{"id": "overview", "label": "Overview", "href": "/"},
        {"id": "m1-exposure", "label": "M1 Exposure", "href": "/m1-exposure/"},
        {"id": "carry", "label": "Carry", "href": "/carry/"},
        {"id": "seesaw", "label": "Seesaw", "href": "/seesaw/"},
+       {"id": "k1", "label": "Kalshi (K1)", "href": "/k1/"},
        {"id": "controls", "label": "Controls", "href": "/controls/"}]
 FORWARD = [
     {"id": "carry", "name": "BTC + ETH cash-and-carry", "start": "2026-10-05", "cp13": "2027-01-04", "cp26": "2027-04-05",
@@ -361,7 +363,10 @@ def main():
         board.insert(1 + FORWARD.index(f), {"id": fid, "name": f["name"], "kind": "candidate", "href": f"/{fid}/",
                                            "what": f["short"], "start": f["start"], "equity": pts, "status": fst,
                                            "checkpoints": [f["cp13"], f["cp26"]], "bar": bar, **summary(pts)})
+    paper = k1.summary()
+    write("k1.html", {"nav": NAV, **paper}, "k1")
     write("overview.html", {"start": M1_START, "bankroll": BANKROLL, "repo": REPO, "board": board,
+                            "k1": {key: paper[key] for key in ("balance", "through", "drawdown")},
                             "replay": exposure_replay, "liveMarks": marks})
     shutil.copyfile(os.path.join(HERE, "live-marks.js"), os.path.join(ROOT, "public", "live-marks.js"))
     write_redirects()
