@@ -1,4 +1,4 @@
-"""Daily K1 paper settlements. Public market data only."""
+"""Daily Kalshi paper settlements. Public market data only."""
 import io
 import json
 import math
@@ -63,6 +63,25 @@ def evaluate(ticker, opened, outcome, quotes, bars, vol):
             return None
         probabilities.append(round(prob, 7))
         prices.append(price)
+    return trade_record(ticker, opened, outcome, quotes, yes, price,
+                        signal=probabilities[0], forecast=probabilities[1], signal_price=prices[0])
+
+
+def evaluate_k4(ticker, opened, outcome, quotes, bars):
+    move = bars.loc[opened, 4] / bars.loc[opened-3600, 4] - 1
+    if move < .005:
+        return None
+    for minute in (5, 6):
+        bid, ask = quotes[opened + minute*60]
+        if not .00001 <= ask-bid <= .050001:
+            return None
+    price = round(1-bid, 5)
+    if not (.001 <= price <= .999 and .001 <= ask <= .999):
+        return None
+    return trade_record(ticker, opened, outcome, quotes, False, price, rally=round(float(move), 8))
+
+
+def trade_record(ticker, opened, outcome, quotes, yes, price, **signal):
     win = int(outcome == ("yes" if yes else "no"))
     delayed = None
     if opened+420 in quotes:
@@ -70,10 +89,10 @@ def evaluate(ticker, opened, outcome, quotes, bars, vol):
         later = round(ask if yes else 1-bid, 5)
         if .001 <= later <= .999:
             delayed = round(win-later-fee(later), 5)
-    return dict(ticker=ticker, entry_ts=opened+360, side="YES" if yes else "NO",
-                signal=probabilities[0], forecast=probabilities[1], signal_price=prices[0],
+    stressed = min(1, price+.01)
+    return dict(ticker=ticker, entry_ts=opened+360, side="YES" if yes else "NO", **signal,
                 price=price, fee=fee(price), win=win, net=round(win-price-fee(price), 5),
-                stress=round(win-price-.01-fee(price+.01), 5), delayed=delayed)
+                stress=round(win-stressed-fee(stressed), 5), delayed=delayed)
 
 
 def settle(day, bars):
@@ -93,6 +112,7 @@ def settle(day, bars):
     vol = np.log(bars[4]).diff().rolling(15).std()
     keys = sorted(contracts, key=lambda k: contracts[k][0])
     trades = []
+    rallies = []
     for i in range(0, len(keys), 12):
         batch = keys[i:i+12]
         result = get("markets/candlesticks", market_tickers=",".join(batch), period_interval=1,
@@ -105,11 +125,26 @@ def settle(day, bars):
             trade = evaluate(key, *contracts[key], quotes, bars, vol)
             if trade:
                 trades.append(trade)
-    return dict(day=str(day), markets=len(keys), trades=trades)
+            rally = evaluate_k4(key, *contracts[key], quotes, bars)
+            if rally:
+                rallies.append(rally)
+    return dict(day=str(day), markets=len(keys), trades=trades, rallies=rallies)
 
 
-def summary():
+def accounts():
     days = [json.loads(path.read_text()) for path in sorted(LEDGER.glob("*.json"))]
+    books = {"k1": [], "k1-n": [], "k4": [], "k1-k4": []}
+    for day in days:
+        no = [t for t in day["trades"] if t["side"] == "NO"]
+        rallies = {t["ticker"]: t for t in day["rallies"]}
+        both = [dict(t, rally=rallies[t["ticker"]]["rally"]) for t in no if t["ticker"] in rallies]
+        selections = {"k1": day["trades"], "k1-n": no, "k4": day["rallies"], "k1-k4": both}
+        for key, selected in selections.items():
+            books[key].append(dict(day=day["day"], markets=day["markets"], trades=selected))
+    return {key: summary(book) for key, book in books.items()}
+
+
+def summary(days):
     trades = [t for day in days for t in day["trades"]]
     balance = peak = 1000
     drawdown = 0

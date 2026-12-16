@@ -35,7 +35,6 @@ __CSS__
     <a href="/m1-exposure/">M1 Exposure</a>
     <a href="/carry/">Carry</a>
     <a href="/seesaw/">Seesaw</a>
-    <a href="/k1/">Kalshi (K1)</a>
     <a href="/controls/">Controls</a>
   </nav>
 </div>
@@ -163,7 +162,7 @@ __CSS__
   document.getElementById('lab').innerHTML = `
   <section class="intro">
     <h1>Strategy Lab</h1>
-    <p>Futures strategies start with ${usd0(D.bankroll)} each. Live estimates refresh every minute. The Kalshi paper account starts with $1,000 and uses daily settlement records.</p>
+    <p>Crypto futures strategies start with ${usd0(D.bankroll)} each. Live estimates refresh every minute.</p>
   </section>
   <section class="panel" aria-label="Forward tests">
     <h2>Forward tests</h2>
@@ -171,10 +170,6 @@ __CSS__
       <th scope="col">Checkpoint</th><th scope="col">Data coverage</th></tr></thead><tbody>
       ${candidates.map(s => `<tr><td><a href="${s.href}">${esc(s.name)}</a><span class="what">${esc(s.what)}</span></td>
         ${metrics(s)}<td><b>${checkpoint(s)}</b><span class="what">${esc(s.bar)}</span></td><td>${coverage(s)}</td></tr>`).join('')}
-      <tr><td><a href="/k1/">Kalshi BTC (K1)</a><span class="what">One contract per qualifying 15-minute market</span></td>
-      <td class="r">${usd(D.k1.balance)}</td><td class="r">${pct(D.k1.balance/1000-1,2)}</td>
-      <td class="r">${pct(D.k1.drawdown,2)}</td><td>Jan 31, 2027</td>
-      <td>${D.k1.through ? 'Through '+D.k1.through : 'Starts Dec 17 UTC'}</td></tr>
     </tbody></table></div>
     <p class="normal">Provisional results omit funding for missing contract-days. Equity updates when those funding records arrive.</p>
     <p class="muted">Live estimates use the last published holdings and exclude intraday fees and funding. Partial estimates hold unquoted positions at their last close. Coverage is measured by position size.</p>

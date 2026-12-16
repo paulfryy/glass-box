@@ -42,8 +42,13 @@ NAV = [{"id": "overview", "label": "Overview", "href": "/"},
        {"id": "m1-exposure", "label": "M1 Exposure", "href": "/m1-exposure/"},
        {"id": "carry", "label": "Carry", "href": "/carry/"},
        {"id": "seesaw", "label": "Seesaw", "href": "/seesaw/"},
-       {"id": "k1", "label": "Kalshi (K1)", "href": "/k1/"},
        {"id": "controls", "label": "Controls", "href": "/controls/"}]
+KALSHI = [
+    ("k1", "K1", "Model pricing", "Buy YES or NO when the same side clears the pricing threshold twice."),
+    ("k1-n", "K1-N", "NO only", "Take only K1 signals that predict an overpriced YES contract."),
+    ("k4", "K4", "After a rally", "Buy NO if BTC rose at least 0.5% in the hour before the market opened."),
+    ("k1-k4", "K1+K4", "Both signals", "Buy one NO contract when K1 selects NO and the K4 rally filter also passes."),
+]
 FORWARD = [
     {"id": "carry", "name": "BTC + ETH cash-and-carry", "start": "2026-10-05", "cp13": "2027-01-04", "cp26": "2027-04-05",
      "cash_line": True,
@@ -244,6 +249,12 @@ def write(template, data, *out, title=None):
     if title:
         tpl = tpl.replace("__TITLE__", html.escape(title))
     head, body = tpl.split("</style>", 1)
+    active = "/kalshi/" if template == "k1.html" else "/"
+    tabs = '<nav class="wrap categories" aria-label="Strategy categories"><div class="tabs">'
+    for href, label in [("/", "Crypto"), ("/kalshi/", "Kalshi")]:
+        current = ' aria-current="page"' if href == active else ''
+        tabs += f'<a href="{href}"{current}>{label}</a>'
+    body = tabs + '</div></nav>' + body
     page = ("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">"
             "<style>body{margin:0}</style>" + head + "</style></head><body>"
@@ -363,10 +374,22 @@ def main():
         board.insert(1 + FORWARD.index(f), {"id": fid, "name": f["name"], "kind": "candidate", "href": f"/{fid}/",
                                            "what": f["short"], "start": f["start"], "equity": pts, "status": fst,
                                            "checkpoints": [f["cp13"], f["cp26"]], "bar": bar, **summary(pts)})
-    paper = k1.summary()
-    write("k1.html", {"nav": NAV, **paper}, "k1")
+    paper = k1.accounts()
+    categories = [{"id": "kalshi", "label": "Overview", "href": "/kalshi/"}]
+    board_k = []
+    for key, label, title, rule in KALSHI:
+        item = dict(id=key, label=label, href=f"/{key}/", title=title, rule=rule)
+        categories.append(item)
+        account = paper[key]
+        trades = account["trades"]
+        board_k.append(dict(**item, balance=account["balance"], drawdown=account["drawdown"],
+                            count=len(trades), wins=sum(t["win"] for t in trades)))
+    write("k1.html", dict(nav=categories, id="kalshi", board=board_k,
+                          through=paper["k1"]["through"]), "kalshi", title="Kalshi")
+    for item in categories[1:]:
+        key = item["id"]
+        write("k1.html", dict(nav=categories, **item, **paper[key]), key, title=item["label"])
     write("overview.html", {"start": M1_START, "bankroll": BANKROLL, "repo": REPO, "board": board,
-                            "k1": {key: paper[key] for key in ("balance", "through", "drawdown")},
                             "replay": exposure_replay, "liveMarks": marks})
     shutil.copyfile(os.path.join(HERE, "live-marks.js"), os.path.join(ROOT, "public", "live-marks.js"))
     write_redirects()

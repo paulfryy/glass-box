@@ -36,6 +36,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 
 .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);overflow-x:auto}
+.wrap.categories{padding-block:14px 0}
+.categories .tabs a{font-size:19px;padding:8px 20px}
 .tabs a{font-family:var(--display);font-weight:600;font-size:15px;text-decoration:none;color:var(--muted);padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
 
