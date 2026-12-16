@@ -131,7 +131,7 @@ def settle(day, bars):
     return dict(day=str(day), markets=len(keys), trades=trades, rallies=rallies)
 
 
-def accounts():
+def accounts(bankroll):
     days = [json.loads(path.read_text()) for path in sorted(LEDGER.glob("*.json"))]
     books = {"k1": [], "k1-n": [], "k4": [], "k1-k4": []}
     for day in days:
@@ -141,12 +141,12 @@ def accounts():
         selections = {"k1": day["trades"], "k1-n": no, "k4": day["rallies"], "k1-k4": both}
         for key, selected in selections.items():
             books[key].append(dict(day=day["day"], markets=day["markets"], trades=selected))
-    return {key: summary(book) for key, book in books.items()}
+    return {key: summary(book, bankroll) for key, book in books.items()}
 
 
-def summary(days):
+def summary(days, bankroll):
     trades = [t for day in days for t in day["trades"]]
-    balance = peak = 1000
+    balance = peak = bankroll
     drawdown = 0
     for trade in trades:
         balance += trade["net"]

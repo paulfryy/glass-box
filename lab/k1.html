@@ -26,7 +26,7 @@ __CSS__
 <section class="panel">
 <h2 id="status"></h2>
 <div id="summary" class="stats"></div>
-<p class="muted">Starting balance $1,000. The ledger reconstructs entries after each UTC day from archived quotes and official outcomes. The lab checks twice daily. Actual fills could differ.</p>
+<p class="muted">Starting balance <span id="bankroll"></span> per account. The ledger reconstructs entries after each UTC day from archived quotes and official outcomes. The lab checks twice daily. Actual fills could differ.</p>
 </section>
 <section class="panel" id="ledger">
 <h2>Settled trades</h2>
@@ -59,7 +59,8 @@ const money = value => value.toLocaleString('en-US',{style:'currency',currency:'
 const cents = value => (100*value).toFixed(2)+'¢';
 const pct = value => (100*value).toFixed(2)+'%';
 document.querySelector('#status').textContent = D.through ? 'Settled through '+D.through+' UTC' : 'First settlement day · Dec 17 UTC';
-document.querySelector('#rule').textContent = D.rule || 'Four $1,000 paper accounts test the same Bitcoin markets. Each strategy risks one contract per qualifying market. Shared trades can affect several accounts.';
+document.querySelector('#bankroll').textContent = money(D.bankroll);
+document.querySelector('#rule').textContent = D.rule || 'Four paper accounts test the same Bitcoin markets. Each strategy buys one contract per qualifying market. Shared trades can affect several accounts.';
 document.querySelector('#model').hidden = D.id === 'k4';
 document.querySelector('#rally').hidden = ['k1','k1-n'].includes(D.id);
 if (D.board) {
@@ -71,9 +72,9 @@ if (D.board) {
     <h2>${s.label} · ${s.title} ↗</h2>
     <p class="muted">${s.rule}</p>
     <div class="stats">${[
-      ['Balance', money(s.balance)], ['Net P&L', money(s.balance-1000)], ['Trades', s.count],
+      ['Balance', money(s.balance)], ['Net P&L', money(s.balance-D.bankroll)], ['Trades', s.count],
       ['Win rate', s.count ? pct(s.wins/s.count) : '—'],
-      ['Avg net', s.count ? cents((s.balance-1000)/s.count) : '—'],
+      ['Avg net', s.count ? cents((s.balance-D.bankroll)/s.count) : '—'],
       ['Drawdown', pct(s.drawdown)]
     ].map(([label,value]) => `<div class="stat"><div class="label">${label}</div><div class="v">${value}</div></div>`).join('')}</div></a>`).join('');
 } else {
@@ -84,7 +85,7 @@ const sum = key => D.trades.reduce((total,t) => total+t[key],0);
 const count = D.trades.length;
 const delayed = D.trades.filter(t => t.delayed != null).length;
 const metrics = [
-  ['Balance',money(D.balance)], ['Net P&L',money(D.balance-1000)],
+  ['Balance',money(D.balance)], ['Net P&L',money(D.balance-D.bankroll)],
   ['Trades',count], ['Win rate',count ? pct(sum('win')/count) : '—'],
   ['Average net',count ? cents(sum('net')/count) : '—'],
   ['Fees',money(sum('fee'))], ['Max drawdown',pct(D.drawdown)],
@@ -97,7 +98,7 @@ document.querySelector('#summary').innerHTML = metrics.map(([label,value]) =>
   '<div class="stat"><div class="label">'+label+'</div><div class="v">'+value+'</div></div>').join('');
 document.querySelector('#note').textContent = D.through ? D.markets+' markets reviewed · '+(count ? 'newest trades first' : 'no qualifying trades yet') :
   'The first trades will appear after the Dec 17 archive arrives on Dec 18 or later.';
-let balance = 1000;
+let balance = D.bankroll;
 const rows = D.trades.map(t => {
   balance += t.net;
   const date = new Date(t.entry_ts*1000).toISOString().slice(5,16).replace('T',' ');

@@ -374,7 +374,7 @@ def main():
         board.insert(1 + FORWARD.index(f), {"id": fid, "name": f["name"], "kind": "candidate", "href": f"/{fid}/",
                                            "what": f["short"], "start": f["start"], "equity": pts, "status": fst,
                                            "checkpoints": [f["cp13"], f["cp26"]], "bar": bar, **summary(pts)})
-    paper = k1.accounts()
+    paper = k1.accounts(BANKROLL)
     categories = [{"id": "kalshi", "label": "Overview", "href": "/kalshi/"}]
     board_k = []
     for key, label, title, rule in KALSHI:
@@ -384,11 +384,11 @@ def main():
         trades = account["trades"]
         board_k.append(dict(**item, balance=account["balance"], drawdown=account["drawdown"],
                             count=len(trades), wins=sum(t["win"] for t in trades)))
-    write("k1.html", dict(nav=categories, id="kalshi", board=board_k,
+    write("k1.html", dict(nav=categories, bankroll=BANKROLL, id="kalshi", board=board_k,
                           through=paper["k1"]["through"]), "kalshi", title="Kalshi")
     for item in categories[1:]:
         key = item["id"]
-        write("k1.html", dict(nav=categories, **item, **paper[key]), key, title=item["label"])
+        write("k1.html", dict(nav=categories, bankroll=BANKROLL, **item, **paper[key]), key, title=item["label"])
     write("overview.html", {"start": M1_START, "bankroll": BANKROLL, "repo": REPO, "board": board,
                             "replay": exposure_replay, "liveMarks": marks})
     shutil.copyfile(os.path.join(HERE, "live-marks.js"), os.path.join(ROOT, "public", "live-marks.js"))
