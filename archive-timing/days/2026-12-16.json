@@ -194,16 +194,24 @@
       "first_seen_utc": "2026-12-17T08:31:20+00:00",
       "last_modified_utc": "2026-12-17T08:26:51+00:00"
     },
+    "USELESSUSDT": {
+      "first_seen_utc": "2026-12-17T08:41:20+00:00",
+      "last_modified_utc": "2026-12-17T08:37:12+00:00"
+    },
     "VINEUSDT": {
       "first_seen_utc": "2026-12-17T08:31:20+00:00",
       "last_modified_utc": "2026-12-17T08:26:53+00:00"
+    },
+    "WLFIUSDT": {
+      "first_seen_utc": "2026-12-17T08:41:20+00:00",
+      "last_modified_utc": "2026-12-17T08:37:15+00:00"
     },
     "ZEREBROUSDT": {
       "first_seen_utc": "2026-12-17T08:12:23+00:00",
       "last_modified_utc": "2026-12-17T08:03:01+00:00"
     }
   },
-  "last_poll_utc": "2026-12-17T08:31:19+00:00",
+  "last_poll_utc": "2026-12-17T08:41:20+00:00",
   "reference_day": "2026-12-15",
   "required": [
     "1000000MOGUSDT",
