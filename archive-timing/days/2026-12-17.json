@@ -178,6 +178,14 @@
       "first_seen_utc": "2026-12-18T08:41:22+00:00",
       "last_modified_utc": "2026-12-18T08:41:20+00:00"
     },
+    "SWARMSUSDT": {
+      "first_seen_utc": "2026-12-18T09:31:32+00:00",
+      "last_modified_utc": "2026-12-18T09:27:49+00:00"
+    },
+    "TRUMPUSDT": {
+      "first_seen_utc": "2026-12-18T09:31:32+00:00",
+      "last_modified_utc": "2026-12-18T09:27:54+00:00"
+    },
     "TURBOUSDT": {
       "first_seen_utc": "2026-12-18T09:01:23+00:00",
       "last_modified_utc": "2026-12-18T08:52:45+00:00"
@@ -195,7 +203,7 @@
       "last_modified_utc": "2026-12-18T08:09:10+00:00"
     }
   },
-  "last_poll_utc": "2026-12-18T09:21:18+00:00",
+  "last_poll_utc": "2026-12-18T09:31:32+00:00",
   "reference_day": "2026-12-16",
   "required": [
     "1000000MOGUSDT",
