@@ -201,9 +201,13 @@
     "WIFUSDT": {
       "first_seen_utc": "2026-12-18T08:11:11+00:00",
       "last_modified_utc": "2026-12-18T08:09:10+00:00"
+    },
+    "WLFIUSDT": {
+      "first_seen_utc": "2026-12-18T09:41:34+00:00",
+      "last_modified_utc": "2026-12-18T09:35:23+00:00"
     }
   },
-  "last_poll_utc": "2026-12-18T09:31:32+00:00",
+  "last_poll_utc": "2026-12-18T09:41:34+00:00",
   "reference_day": "2026-12-16",
   "required": [
     "1000000MOGUSDT",
