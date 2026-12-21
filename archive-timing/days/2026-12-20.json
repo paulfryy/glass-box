@@ -130,6 +130,10 @@
       "first_seen_utc": "2026-12-21T08:51:34+00:00",
       "last_modified_utc": "2026-12-21T08:45:33+00:00"
     },
+    "PEOPLEUSDT": {
+      "first_seen_utc": "2026-12-21T09:01:23+00:00",
+      "last_modified_utc": "2026-12-21T08:54:07+00:00"
+    },
     "PIPPINUSDT": {
       "first_seen_utc": "2026-12-21T08:51:34+00:00",
       "last_modified_utc": "2026-12-21T08:45:34+00:00"
@@ -137,6 +141,10 @@
     "PONKEUSDT": {
       "first_seen_utc": "2026-12-21T08:51:34+00:00",
       "last_modified_utc": "2026-12-21T08:45:34+00:00"
+    },
+    "POPCATUSDT": {
+      "first_seen_utc": "2026-12-21T09:01:23+00:00",
+      "last_modified_utc": "2026-12-21T08:54:09+00:00"
     },
     "PUMPUSDT": {
       "first_seen_utc": "2026-12-21T08:51:34+00:00",
@@ -149,9 +157,13 @@
     "TRUMPUSDT": {
       "first_seen_utc": "2026-12-21T08:51:34+00:00",
       "last_modified_utc": "2026-12-21T08:45:46+00:00"
+    },
+    "WENUSDT": {
+      "first_seen_utc": "2026-12-21T09:01:23+00:00",
+      "last_modified_utc": "2026-12-21T08:54:24+00:00"
     }
   },
-  "last_poll_utc": "2026-12-21T08:51:32+00:00",
+  "last_poll_utc": "2026-12-21T09:01:23+00:00",
   "reference_day": "2026-12-19",
   "required": [
     "1000000MOGUSDT",
