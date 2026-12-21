@@ -58,15 +58,7 @@
     "ZEREBROUSDT"
   ],
   "missing": {
-    "2026-12-20": [
-      "ORDIUSDT",
-      "SLERFUSDT",
-      "SPXUSDT",
-      "TURBOUSDT",
-      "USELESSUSDT",
-      "WLFIUSDT",
-      "ZEREBROUSDT"
-    ],
+    "2026-12-20": [],
     "2026-12-21": [
       "1000000MOGUSDT",
       "1000BONKUSDT",
