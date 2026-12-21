@@ -28,6 +28,10 @@ __CSS__
 <p id="sizing"></p>
 </section>
 <section class="accounts" id="accounts" hidden></section>
+<a class="panel" href="/mkr2/" id="shadow" hidden style="text-decoration:none;color:inherit;border-left:4px solid var(--accent)">
+<div class="label">Separate paper portfolio · Fixed size · Dec 22 – Jan 15 UTC</div>
+<h2 style="color:var(--accent)">MKR2 · 50-contract shadow ↗</h2>
+<p id="shadowNote"></p></a>
 <section class="panel">
 <h2 id="status"></h2>
 <div id="summary" class="stats"></div>
@@ -65,7 +69,7 @@ if (single) {
 }
 for (const item of D.nav) {
   const a = document.createElement('a');
-  a.href = item.href + suffix;
+  a.href = item.href + (item.id === 'mkr2' ? '' : suffix);
   a.textContent = item.label;
   if (item.id === D.id) a.setAttribute('aria-current','page');
   document.querySelector('#nav').append(a);
@@ -79,6 +83,11 @@ document.querySelector('#rule').textContent = D.rule || 'Four independent paper 
 document.querySelector('#model').hidden = D.id === 'k4';
 document.querySelector('#rally').hidden = ['k1','k1-n'].includes(D.id);
 if (D.board) {
+  const shadow = D.shadow;
+  document.querySelector('#shadow').hidden = false;
+  document.querySelector('#shadowNote').textContent = shadow.released
+    ? money(shadow.balance)+' settled · '+shadow.fills+' orders filled · '+shadow.partial+' partial'
+    : '$5,000 starting balance · '+(shadow.expected ? shadow.captured+' of '+shadow.expected+' windows captured' : 'First capture day Dec 22')+' · Results held until final settlement.';
   document.querySelector('#ledger').hidden = true;
   document.querySelector('#summary').hidden = true;
   const cards = document.querySelector('#accounts');

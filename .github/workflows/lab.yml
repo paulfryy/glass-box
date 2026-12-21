@@ -8,6 +8,9 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/strategy-lab.yml
+    secrets:
+      MKR_KEY: ${{ secrets.MKR_KEY }}
+      MKR_HOST: ${{ secrets.MKR_HOST }}
     permissions:
       contents: write
       pages: write

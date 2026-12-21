@@ -1,0 +1,83 @@
+<title>MKR2 · Shadow portfolio · Strategy Lab</title>
+<style>
+__CSS__
+.hero{border-top:4px solid var(--accent);gap:18px}
+#value{font:600 clamp(32px,6vw,48px)/1.2 var(--mono);letter-spacing:-.04em}
+.line{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.badge{background:var(--accent-soft);color:var(--accent);padding:6px 12px;border-radius:18px;font-weight:600}
+progress{width:100%;accent-color:var(--accent);height:12px}
+td,th{text-align:right;white-space:nowrap}
+td{font-family:var(--mono)}
+td:first-child,th:first-child{text-align:left}
+.tbl{max-height:450px}
+th{position:sticky;top:0;background:var(--surface)}
+.wrap>*{min-width:0}
+</style>
+<main class="wrap">
+<nav class="subnav" id="nav" aria-label="Kalshi portfolios"></nav>
+<section class="intro">
+<div class="label">Kalshi · BTC 15-minute markets · Paper only</div>
+<h1>MKR2 · Shadow portfolio</h1>
+<p>Can we fill 50 contracts at the bid? For each K1 signal, this account waits up to 60 seconds. Only the quantity that clears the simulated queue counts.</p>
+</section>
+<section class="panel hero">
+<div class="line"><div><div class="label" id="caption">Starting balance</div><div id="value">$5,000.00</div></div>
+<span class="badge" id="phase">Starts Dec 22 UTC</span></div>
+<div class="stats" id="metrics"></div>
+<p id="notice" class="muted">Results stay hidden to protect the separate one-contract test. The balance and order history will appear after the Jan 15 UTC close and final settlements.</p>
+</section>
+<section class="panel">
+<div class="line"><h2>Data collection</h2><span class="muted">Dec 22, 2026 – Jan 15, 2027 UTC</span></div>
+<progress id="bar" max="2400" value="0" aria-label="Captured market windows"></progress>
+<p id="coverage"></p><p class="muted" id="asof"></p>
+</section>
+<section class="panel" id="ledger" hidden>
+<h2>Order history</h2>
+<div class="tbl"><table><thead><tr><th>Decision UTC</th><th>Side</th><th>Bid</th><th>Filled</th><th>Net</th><th>Balance</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="panel">
+<h2>How fills work</h2>
+<p>We use the bid just before minute six. We skip orders that would cross the ask or fall behind a better bid at arrival. At the best bid, displayed orders get priority. We count opposing trades that clear the queue or trade through our price, taking the larger quantity up to 50 whole contracts.</p>
+<p>Unfilled contracts earn zero. Fills settle at the official outcome. The base case assumes zero maker fees. We also show the effect of charging 1¢ per filled contract. A real order could change the book.</p>
+<p class="muted">The $5,000 portfolio uses fixed quantities and no compounding. It shares K1 signals with the one-contract study and does not provide independent evidence.</p>
+<a href="https://github.com/paulfryy/glass-box/blob/main/lab/shadow.py">View the calculation</a>
+</section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const $=s=>document.querySelector(s), d=JSON.parse($('#data').textContent);
+const usd=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+for(const item of d.nav){
+ const a=document.createElement('a'); a.href=item.href; a.textContent=item.label;
+ if(item.id==='mkr2')a.setAttribute('aria-current','page');
+ $('#nav').append(a);
+}
+function metric(name,value){
+ const box=document.createElement('div');box.className='stat';
+ for(const [cls,text] of [['label',name],['v',value]]){
+  const el=document.createElement('div');el.className=cls;el.textContent=text;box.append(el);
+ }
+ $('#metrics').append(box);
+}
+$('#bar').value=d.captured;
+$('#coverage').textContent=d.captured.toLocaleString('en-US')+' of 2,400 scheduled market windows captured';
+$('#asof').textContent=d.through?'Through '+d.through+' UTC · '+(d.expected-d.captured)+' missing from completed days. Captures may still have book gaps.':'Coverage updates after each completed UTC day.';
+if(d.released){
+ $('#caption').textContent='Settled balance';$('#value').textContent=usd(d.balance);$('#phase').textContent='Settled';
+ metric('Net P&L',usd(d.balance-d.bankroll));metric('Filled orders',d.fills);
+ metric('Partial fills',d.partial);metric('Contracts',d.contracts);metric('Max drawdown',usd(d.drawdown));
+ metric('Net at 1¢ fee',usd(d.balance-d.bankroll-d.contracts/100));
+ $('#notice').textContent='Started at '+usd(d.bankroll)+' · '+d.rows.length+' of '+d.signals+' recorded signals had usable data across '+d.markets+' settled markets.';
+ $('#ledger').hidden=false;
+ for(const r of [...d.rows].reverse()){
+  const tr=document.createElement('tr');
+  for(const text of [new Date(r.ts*1000).toISOString().slice(0,16).replace('T',' '),r.side,(100*r.price).toFixed(2)+'¢',r.posted?r.qty+' / 50':'Skipped',usd(r.net),usd(r.balance)]){
+   const td=document.createElement('td');td.textContent=text;tr.append(td);
+  }
+  $('tbody').append(tr);
+ }
+}else{
+ metric('Order size','50 contracts');metric('Time limit','60 seconds');metric('Test period','25 days');
+ if(Date.now()>=Date.parse('2026-12-22T00:00Z'))$('#phase').textContent=Date.now()>=Date.parse('2027-01-16T00:00Z')?'Awaiting results':'Collection period';
+}
+</script>

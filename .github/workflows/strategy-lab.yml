@@ -1,6 +1,11 @@
 name: Update Strategy Lab
 on:
   workflow_call:
+    secrets:
+      MKR_HOST:
+        required: false
+      MKR_KEY:
+        required: false
   workflow_dispatch:
 
 permissions: {}
@@ -33,6 +38,13 @@ jobs:
       - name: Settle K1 paper contracts from completed UTC days
         continue-on-error: true
         run: python lab/k1.py
+      - name: Update MKR2 shadow coverage and release only after settlement
+        continue-on-error: true
+        timeout-minutes: 35
+        env:
+          MKR_HOST: ${{ secrets.MKR_HOST }}
+          MKR_KEY: ${{ secrets.MKR_KEY }}
+        run: python lab/shadow.py
       - run: python lab/proof.py
       - name: Commit updated lab records
         id: publish_records

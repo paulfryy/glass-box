@@ -20,6 +20,7 @@ import m1_exposure as exposure
 import m1_execution as execution
 import m1_readiness as readiness
 import k1
+import shadow
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -249,7 +250,7 @@ def write(template, data, *out, title=None):
     if title:
         tpl = tpl.replace("__TITLE__", html.escape(title))
     head, body = tpl.split("</style>", 1)
-    active = "/kalshi/" if template == "k1.html" else "/"
+    active = "/kalshi/" if template in ("k1.html","shadow.html") else "/"
     tabs = '<nav class="wrap categories" aria-label="Strategy categories"><div class="tabs">'
     for href, label in [("/", "Crypto"), ("/kalshi/", "Kalshi")]:
         current = ' aria-current="page"' if href == active else ''
@@ -384,11 +385,16 @@ def main():
         fields = ("balance", "drawdown", "count", "wins")
         board_k.append(dict(**item, **{field: account[field] for field in fields},
                             single={field: account["single"][field] for field in fields}))
-    write("k1.html", dict(nav=categories, bankroll=BANKROLL, id="kalshi", board=board_k,
+    special = dict(id="mkr2", label="MKR2 · 50", href="/mkr2/")
+    kalshi_nav = categories + [special]
+    snapshot = shadow.read()
+    write("shadow.html",dict(nav=kalshi_nav, bankroll=shadow.INITIAL, size=shadow.SIZE,
+                             **snapshot), "mkr2", title="MKR2")
+    write("k1.html", dict(nav=kalshi_nav, bankroll=BANKROLL, id="kalshi", board=board_k, shadow=snapshot,
                           through=paper["k1"]["through"]), "kalshi", title="Kalshi")
     for item in categories[1:]:
         key = item["id"]
-        write("k1.html", dict(nav=categories, bankroll=BANKROLL, **item, **paper[key]), key, title=item["label"])
+        write("k1.html", dict(nav=kalshi_nav, bankroll=BANKROLL, **item, **paper[key]), key, title=item["label"])
     write("overview.html", {"start": M1_START, "bankroll": BANKROLL, "repo": REPO, "board": board,
                             "replay": exposure_replay, "liveMarks": marks})
     shutil.copyfile(os.path.join(HERE, "live-marks.js"), os.path.join(ROOT, "public", "live-marks.js"))

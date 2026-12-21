@@ -30,6 +30,9 @@ jobs:
     needs: observe
     if: needs.observe.outputs.ready == 'true'
     uses: ./.github/workflows/strategy-lab.yml
+    secrets:
+      MKR_KEY: ${{ secrets.MKR_KEY }}
+      MKR_HOST: ${{ secrets.MKR_HOST }}
     permissions:
       contents: write
       pages: write
