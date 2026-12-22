@@ -1,6 +1,6 @@
 {
   "week": "2026-12-21",
-  "state": "waiting_for_candles",
+  "state": "published",
   "expected": [
     "1000000MOGUSDT",
     "1000BONKUSDT",
@@ -59,9 +59,6 @@
   ],
   "missing": {
     "2026-12-20": [],
-    "2026-12-21": [
-      "TSTUSDT",
-      "WLFIUSDT"
-    ]
+    "2026-12-21": []
   }
 }
