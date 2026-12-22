@@ -1,0 +1,59 @@
+{
+  "1000000MOGUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "1000FLOKIUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "1000PEPEUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "1000RATSUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "ACTUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "BANUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "CHILLGUYUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "FARTCOINUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "MEMEUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "NEIROUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "ORDIUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "PENGUUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "PNUTUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "PUMPUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "SWARMSUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "TRUMPUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "USELESSUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "WIFUSDT": {
+    "state": "waiting_for_archive"
+  },
+  "WLFIUSDT": {
+    "state": "waiting_for_archive"
+  }
+}
