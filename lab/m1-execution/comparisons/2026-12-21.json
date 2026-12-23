@@ -115,7 +115,11 @@
     "trade_utc": "2026-12-22T10:13:23.029+00:00"
   },
   "WIFUSDT": {
-    "state": "waiting_for_archive"
+    "delay_cost_usd": 0.46729,
+    "state": "matched",
+    "trade_id": "381615830",
+    "trade_price": 0.1066,
+    "trade_utc": "2026-12-22T10:13:46.424+00:00"
   },
   "WLFIUSDT": {
     "delay_cost_usd": -4.919402,
