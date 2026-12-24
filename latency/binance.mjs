@@ -20,11 +20,24 @@ export function history(rows,end){
   }
   return bars
 }
-export async function capture(end){
-  await new Promise(resolve=>setTimeout(resolve,Math.max(0,end-Date.now()-14000)))
+export async function capture(end,connect=listen){
+  await new Promise(resolve=>setTimeout(resolve,Math.max(0,end-Date.now()-18000)))
   if(Date.now()>=end)return {end,error:'late start'}
-  const r=await fetch(url,{headers:{Upgrade:'websocket','User-Agent':'GlassboxResearch/1.0'},
-    redirect:'manual',signal:AbortSignal.timeout(8000)})
+  const attempt=()=>connect(end).catch(()=>({end,error:'connection failed'}))
+  const result=await attempt()
+  if(!['connection failed','stream error','disconnected'].includes(result.error)||
+     Date.now()>end-5000)return result
+  await new Promise(resolve=>setTimeout(resolve,500))
+  return {...await attempt(),retried:true}
+}
+async function listen(end){
+  const controller=new AbortController()
+  const timeout=setTimeout(()=>controller.abort(),7500)
+  let r
+  try{
+    r=await fetch(url,{headers:{Upgrade:'websocket','User-Agent':'GlassboxResearch/1.0'},
+      redirect:'manual',signal:controller.signal})
+  }finally{clearTimeout(timeout)}
   const ws=r.webSocket
   if(!ws)return {end,error:'HTTP '+r.status}
   return new Promise(resolve=>{

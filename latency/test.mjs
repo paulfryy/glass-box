@@ -51,7 +51,7 @@ globalThis.fetch=async(url,init)=>{
   return Response.json(body)
 }
 import {pilotStart,pilotEnd,status,observation} from './veto.mjs'
-import {closed,history as closedHistory} from './binance.mjs'
+import {capture,closed,history as closedHistory} from './binance.mjs'
 const packet=(t,[o,h,l,c])=>({e:'kline',k:{s:'BTCUSDT',i:'1m',t:t-60000,T:t-1,x:true,o,h,l,c}})
 const minuteRows=bars.map((b,i)=>{const t=end+(i-16)*60000;return closed(packet(t,b),t,t+80)})
 assert.deepEqual(closedHistory(minuteRows,end),bars)
@@ -117,4 +117,16 @@ const otherLimited=await probe(slot)
 assert.equal(otherLimited.krakenError,'HTTP 403')
 assert.ok(otherLimited.ready>0)
 assert.equal(otherLimited.krakenReady,undefined)
+now=end-19000
+let tries=0
+const recovered=await capture(end,async()=>{
+  if(++tries===1)throw Error('timeout')
+  return minuteRows.at(-1)
+})
+assert.equal(recovered.retried,true)
+assert.deepEqual(recovered.prices,bars.at(-1))
+const denied=await capture(end,async()=>({end,error:'HTTP 403'}))
+assert.equal(denied.retried,undefined)
+now=end
+assert.equal((await capture(end)).error,'late start')
 console.log('Probe and rate limit checks passed')
