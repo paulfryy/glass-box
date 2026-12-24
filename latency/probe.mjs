@@ -1,0 +1,110 @@
+const api='https://external-api.kalshi.com/trade-api/v2/markets'
+const btc='https://data-api.binance.vision/api/v3/klines'
+const sleep=until=>new Promise(resolve=>setTimeout(resolve,Math.max(0,until-Date.now())))
+async function get(url,params={}) {
+  const r=await fetch(url+'?'+new URLSearchParams(params),{
+    redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(1800)})
+  if(!r.ok) throw Error('HTTP '+r.status)
+  return r.json()
+}
+
+export function candles(rows,end){
+  if(!Array.isArray(rows))return null
+  const byTime=new Map(rows.map(b=>[Number(b[0]),b]))
+  // Seeing the next minute confirms rollover. Never read its prices.
+  if(!byTime.has(end))return null
+  const bars=[]
+  for(let i=17;i>0;i--){
+    const b=byTime.get(end-i*60000)
+    if(!b || +b[6]!==end-(i-1)*60000-1)return null
+    const values=b.slice(1,5).map(Number)
+    if(values.length!==4||!values.every(x=>x>0&&Number.isFinite(x)))return null
+    bars.push(values)
+  }
+  return bars
+}
+
+export function quotes(data,ticker,end){
+  const list=data.markets?.find(m=>m.market_ticker===ticker)?.candlesticks||[]
+  const out=[]
+  for(const ts of [end-60,end]){
+    const b=list.find(v=>v.end_period_ts===ts)
+    if(b?.yes_bid?.close_dollars==null||b?.yes_ask?.close_dollars==null)return null
+    const pair=[Number(b.yes_bid.close_dollars),Number(b.yes_ask.close_dollars)]
+    if(!pair.every(x=>x>=0&&x<=1))return null
+    out.push(pair)
+  }
+  return out
+}
+
+function cdf(z){
+  const x=Math.abs(z),t=1/(1+.2316419*x)
+  const tail=Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)*t*(.319381530+t*(-.356563782+
+    t*(1.781477937+t*(-1.821255978+t*1.330274429))))
+  return z<0?tail:1-tail
+}
+
+// Timing replica only. Ignore direction and never record a trading signal.
+export function evaluate(bars,q){
+  const ref=bars[10].reduce((a,b)=>a+b,0)/4
+  let yes
+  for(let j=0;j<2;j++){
+    const [bid,ask]=q[j]
+    const logs=bars.slice(j,j+16).map(b=>Math.log(b[3]))
+    const returns=logs.slice(1).map((x,i)=>x-logs[i])
+    const mean=returns.reduce((a,b)=>a+b,0)/15
+    const vol=Math.sqrt(returns.reduce((a,b)=>a+(b-mean)**2,0)/14)
+    if(!(vol>0&&ask>bid&&ask-bid<=.050001))return false
+    const p=cdf((logs[15]-Math.log(ref))/(vol*Math.sqrt(9-j+1/3)))
+    if(!j)yes=p>(bid+ask)/2
+    const cost=Math.round((yes?ask:1-bid)*1e5)/1e5
+    if(cost<.001||cost>.999||(yes?p:1-p)-cost-Math.ceil(7*cost*(1-cost)-1e-10)/100<.05)return false
+  }
+  return true
+}
+
+function bookOk(b){
+  return ['yes_dollars','no_dollars'].every(k=>b.orderbook_fp?.[k]?.length>0)
+}
+const reason=e=>/^HTTP \d+$/.test(e.message)?e.message:'request failed'
+export async function probe(slot){
+  const start=slot/1000, target=slot+360000
+  const row={slot,btc:null,kalshi:null,decision:null,ready:null,pre:false}
+  const ms=()=>Date.now()-target
+  await sleep(target-12000)
+  let ticker
+  try{
+    const list=await get(api,{series_ticker:'KXBTC15M',status:'open',min_close_ts:start+899,max_close_ts:start+901,limit:10})
+    ticker=list.markets.find(m=>Date.parse(m.open_time)===slot)?.ticker
+  }catch(e){row.error=reason(e)}
+  if(!ticker)return {...row,error:'market '+(row.error||'missing')}
+  const book=()=>get(api+'/'+encodeURIComponent(ticker)+'/orderbook',{depth:1})
+  await sleep(target-950)
+  const pre=book().then(b=>{row.pre=ms()>=-1000&&ms()<0&&bookOk(b)}).catch(()=>{})
+  await sleep(target)
+  row.wake=ms()
+  async function poll(name,read){
+    let error='not published'
+    for(let i=0;i<16&&ms()<15000;i++){
+      try{
+        const value=await read()
+        if(value && ms()<=15000){row[name]=ms();return value}
+        error='not published'
+      }catch(e){error=reason(e);if(/^HTTP (4|3)/.test(error))break}
+      await sleep(Date.now()+(i<7?250:900))
+    }
+    row[name+'Error']=error
+  }
+  const [bars,q]=await Promise.all([
+    poll('btc',async()=>candles(await get(btc,{symbol:'BTCUSDT',interval:'1m',startTime:target-17*60000,limit:18}),target)),
+    poll('kalshi',async()=>quotes(await get(api+'/candlesticks',{market_tickers:ticker,
+      start_ts:start+240,end_ts:start+360,period_interval:1}),ticker,start+360)),pre])
+  if(!bars||!q)return row
+  evaluate(bars,q)
+  row.decision=ms()
+  try{
+    if(bookOk(await book()))row.ready=ms()
+    else row.error='empty quote'
+  }catch(e){row.error='quote '+reason(e)}
+  return row
+}

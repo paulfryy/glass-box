@@ -1,0 +1,13 @@
+name = "glassbox-latency"
+main = "worker.mjs"
+compatibility_date = "2026-09-01"
+workers_dev = true
+preview_urls = false
+[triggers]
+crons = ["4,19,34,49 * * * *"]
+[[durable_objects.bindings]]
+name = "LOG"
+class_name = "Timing"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Timing"]

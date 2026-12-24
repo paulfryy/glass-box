@@ -1,0 +1,97 @@
+<title>Execution latency · Strategy Lab</title>
+<style>
+__CSS__
+.wrap>*{min-width:0}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.hero{border-top:4px solid var(--accent)}
+.hero strong{display:block;font:600 clamp(32px,6vw,46px)/1.25 var(--mono)}
+#state{background:var(--accent-soft);color:var(--accent);border-radius:16px;padding:5px 12px}
+#strip{display:flex;gap:2px;align-items:center;min-height:32px}
+#strip i{height:28px;flex:1;max-width:32px;border-radius:3px}
+.tbl{max-height:430px}
+th{position:sticky;top:0;background:var(--surface)}
+td,th{white-space:nowrap;text-align:right}
+td{font:13px var(--mono)}
+th:first-child,td:first-child{text-align:left}
+.good{background:var(--accent)}.slow{background:var(--warn)}.bad{background:var(--fail)}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;margin-right:5px;background:currentColor;border-radius:2px}
+.legend{display:flex;flex-wrap:wrap;gap:15px;font-size:13px}
+</style>
+<main class="wrap">
+<nav id="nav" class="subnav" aria-label="Kalshi portfolios"></nav>
+<section class="intro">
+<div class="label">MKR2 · Live timing · Read only</div>
+<h1>Can we get a fresh quote in three seconds?</h1>
+<p>At minute six of each 15-minute BTC market, Glassbox waits for both data feeds, runs the K1 calculation and requests a new Kalshi book. The clock starts at the minute boundary.</p>
+</section>
+<section class="panel hero">
+<div class="row"><div><div class="label">Within 3 seconds</div><strong id="rate">—</strong></div><span id="state" role="status">Connecting…</span></div>
+<p id="counts"></p>
+<div class="stats">
+<div class="stat"><div class="label">Median total</div><div class="v" id="med">—</div></div>
+<div class="stat"><div class="label">95th percentile</div><div class="v" id="p95">—</div></div>
+<div class="stat"><div class="label">BTC median</div><div class="v" id="btc">—</div></div>
+<div class="stat"><div class="label">Kalshi median</div><div class="v" id="kalshi">—</div></div>
+</div>
+<div id="strip" aria-hidden="true"></div>
+<div class="legend"><span style="color:var(--accent)">Within 3s</span><span style="color:var(--warn)">Over 3s</span><span style="color:var(--fail)">Incomplete</span></div>
+<p class="muted" id="fresh"></p>
+</section>
+<section class="panel"><h2>Recent checks</h2>
+<p class="muted">Times are cumulative from minute six. The two feeds run in parallel. Newest first.</p>
+<div class="tbl"><table><thead><tr><th>Decision UTC</th><th>BTC</th><th>Kalshi</th><th>K1 ready</th><th>Fresh book</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="panel">
+<h2>What the clock measures</h2>
+<p>Every market gets a timing check, even if K1 would skip it. The monitor looks for a two-sided book in second 359, a new Binance BTCUSDT minute confirming the last close, and Kalshi bid and ask candles ending at minutes five and six. It allows up to 15 seconds for the inputs.</p>
+<p>The three-second rate includes failed checks. Each percentile uses available measurements for that stage. The strip runs oldest to newest. Polling and network delay are included. The last request measures a book read, with no exchange order, acknowledgment or fill.</p>
+<p class="muted">Timing runs separately from the sealed portfolio. No signals or profit figures are collected here. Scheduled through Jan 15, 2027 UTC.</p>
+<a href="/mkr2/">View the 50-contract shadow portfolio ↗</a>
+</section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const $=s=>document.querySelector(s);
+for(const n of JSON.parse($('#data').textContent).nav){
+ const a=document.createElement('a');a.href=n.href;a.textContent=n.label;
+ if(n.id==='latency')a.setAttribute('aria-current','page');$('#nav').append(a);
+}
+const fmt=x=>Number.isFinite(x)?(x/1000).toFixed(3)+'s':'—';
+const stamp=t=>new Date(t+360000).toISOString().slice(5,16).replace('T',' ');
+function render(data){
+ const rows=[...data].sort((a,b)=>b.slot-a.slot);
+ const isComplete=r=>r.pre&&Number.isFinite(r.ready);
+ const fast=r=>isComplete(r)&&r.ready<=3000;
+ const n=rows.length,ok=rows.filter(fast).length;
+ const last=rows[0]?.slot;
+ const ended=Date.now()>=Date.UTC(2027,0,16);
+ $('#state').textContent=ended?'Finished':!n?'Waiting for first check':Date.now()-last>22*60000?'Update overdue':'Monitoring';
+ $('#rate').textContent=n?(100*ok/n).toFixed(1)+'%':'—';
+ $('#counts').textContent=n?ok+' of '+n+' recorded checks met the target · '+rows.filter(r=>!isComplete(r)).length+' incomplete':'First reading due after a minute-six check.';
+ $('#fresh').textContent=(n?'Latest check '+stamp(last)+' UTC · ':'')+'Last 96 recorded checks at most · Page refreshes every minute.';
+ function stat(key,p){
+  const xs=rows.map(r=>r[key]).filter(Number.isFinite).sort((a,b)=>a-b);
+  return fmt(xs[Math.ceil(p*xs.length)-1]);
+ }
+ $('#med').textContent=stat('ready',.5);$('#p95').textContent=n>=20?stat('ready',.95):'—';
+ for(const key of ['btc','kalshi'])$('#'+key).textContent=stat(key,.5);
+ $('tbody').replaceChildren();$('#strip').replaceChildren();
+ for(const r of rows){
+  const status=[r.error,r.btcError&&'BTC '+r.btcError,r.kalshiError&&'Kalshi '+r.kalshiError,!r.pre&&'No prior book'].filter(Boolean).join(' · ')||(fast(r)?'On time':'Slow');
+  const tick=document.createElement('i');tick.className=fast(r)?'good':isComplete(r)?'slow':'bad';
+  tick.title=stamp(r.slot)+' UTC · '+status+' · '+fmt(r.ready);$('#strip').prepend(tick);
+  const tr=document.createElement('tr');
+  for(const v of [stamp(r.slot),fmt(r.btc),fmt(r.kalshi),fmt(r.decision),fmt(r.ready),status]){
+   const td=document.createElement('td');td.textContent=v;tr.append(td);
+  }
+  $('tbody').append(tr);
+ }
+}
+async function refresh(){
+ try{
+  const r=await fetch('https://glassbox-latency.paulfrydryk.workers.dev/timings',{signal:AbortSignal.timeout(9000)});
+  if(!r.ok)throw Error();render(await r.json());
+ }catch{$('#state').textContent='Feed unavailable · retrying';}
+}
+refresh();setInterval(refresh,60000);
+</script>

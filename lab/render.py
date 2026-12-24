@@ -250,7 +250,7 @@ def write(template, data, *out, title=None):
     if title:
         tpl = tpl.replace("__TITLE__", html.escape(title))
     head, body = tpl.split("</style>", 1)
-    active = "/kalshi/" if template in ("k1.html","shadow.html") else "/"
+    active = "/kalshi/" if template in ("k1.html","shadow.html","latency.html") else "/"
     tabs = '<nav class="wrap categories" aria-label="Strategy categories"><div class="tabs">'
     for href, label in [("/", "Crypto"), ("/kalshi/", "Kalshi")]:
         current = ' aria-current="page"' if href == active else ''
@@ -386,7 +386,8 @@ def main():
         board_k.append(dict(**item, **{field: account[field] for field in fields},
                             single={field: account["single"][field] for field in fields}))
     special = dict(id="mkr2", label="MKR2 · 50", href="/mkr2/")
-    kalshi_nav = categories + [special]
+    kalshi_nav = categories + [special, dict(id="latency", label="Latency", href="/latency/")]
+    write("latency.html",dict(nav=kalshi_nav), "latency", title="Latency")
     snapshot = shadow.read()
     write("shadow.html",dict(nav=kalshi_nav, bankroll=shadow.INITIAL, size=shadow.SIZE,
                              **snapshot), "mkr2", title="MKR2")
