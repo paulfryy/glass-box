@@ -22,4 +22,8 @@ assert.equal(el['#state'].textContent,'Monitoring')
 apply(slot+2300000,[first,{slot:slot+900000,feed:first.feed,btcError:'timeout',kalshi:50}])
 assert.equal(el['#rate'].textContent,'33.3%')
 assert.equal(el['#state'].textContent,'Update overdue')
+const second=slot+3600000
+apply(second+400000,[{slot:second,feed:first.feed,pre:true,ready:null,btcError:'HTTP 429',krakenReady:1500}])
+assert.match(el['#comparison'].textContent,/1 of 1/)
+assert.equal(el['#rate'].textContent,'0.0%')
 console.log('Timing dashboard checks passed')

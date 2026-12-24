@@ -1,5 +1,6 @@
 const api='https://external-api.kalshi.com/trade-api/v2/markets'
 const btc='https://api.exchange.coinbase.com/products/BTC-USD/candles'
+const kraken='https://api.kraken.com/0/public/OHLC'
 const sleep=until=>new Promise(resolve=>setTimeout(resolve,Math.max(0,until-Date.now())))
 async function get(url,params={}) {
   const r=await fetch(url+'?'+new URLSearchParams(params),{
@@ -30,6 +31,13 @@ export function candles(rows,end){
     bars.push(values)
   }
   return bars
+}
+
+export function krakenBars(data,end){
+  if(data.error?.length)throw Error('Kraken error')
+  const rows=data.result?.XXBTZUSD
+  if(!Array.isArray(rows)||Number(rows.at(-1)?.[0])*1000!==end)return null
+  return candles(rows.map(([t,o,h,l,c])=>[t,l,h,o,c]),end)
 }
 
 export function quotes(data,ticker,end){
@@ -93,7 +101,8 @@ export async function probe(slot){
   row.wake=ms()
   async function poll(name,read){
     let error='not published',limits=0
-    for(let i=0;i<16&&ms()<15000;i++){
+    const attempts=name==='kraken'?10:16
+    for(let i=0;i<attempts&&ms()<15000;i++){
       try{
         const value=await read()
         if(value && ms()<=15000){row[name]=ms();return value}
@@ -109,21 +118,27 @@ export async function probe(slot){
         }
         if(/^HTTP (4|3)/.test(error))break
       }
-      await sleep(Date.now()+(i<7?(name==='btc'?500:250):900))
+      if(i+1<attempts)await sleep(Date.now()+(name==='kraken'?1100:i<7?(name==='btc'?500:250):900))
     }
     row[name+'Error']=error
   }
-  const [bars,q]=await Promise.all([
-    poll('btc',async()=>candles(await get(btc,{granularity:60,start:new Date(target-17*60000).toISOString(),
-      end:new Date(target+60000).toISOString()}),target)),
-    poll('kalshi',async()=>quotes(await get(api+'/candlesticks',{market_tickers:ticker,
-      start_ts:target/1000-120,end_ts:target/1000,period_interval:1}),ticker,target/1000)),pre])
-  if(!bars||!q)return row
-  evaluate(bars,q)
-  row.decision=ms()
-  try{
-    if(bookOk(await book()))row.ready=ms()
-    else row.error='empty quote'
-  }catch(e){row.error='quote '+reason(e)}
+  const quote=poll('kalshi',async()=>quotes(await get(api+'/candlesticks',{market_tickers:ticker,
+      start_ts:target/1000-120,end_ts:target/1000,period_interval:1}),ticker,target/1000))
+  async function measure(input,decision,ready,error){
+    const [bars,q]=await Promise.all([input,quote,pre])
+    if(!bars||!q)return
+    evaluate(bars,q)
+    row[decision]=ms()
+    try{
+      if(bookOk(await book()))row[ready]=ms()
+      else row[error]='empty quote'
+    }catch(e){row[error]='quote '+reason(e)}
+  }
+  await Promise.all([
+    measure(poll('btc',async()=>candles(await get(btc,{granularity:60,start:new Date(target-17*60000).toISOString(),
+      end:new Date(target+60000).toISOString()}),target)),'decision','ready','error'),
+    measure(poll('kraken',async()=>krakenBars(await get(kraken,{pair:'XBTUSD',interval:1,
+      since:target/1000-1080}),target)),'krakenDecision','krakenReady','krakenBookError')
+  ])
   return row
 }
