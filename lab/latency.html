@@ -23,7 +23,7 @@ th:first-child,td:first-child{text-align:left}
 <div class="label">MKR2 · Live timing proxy · Read only</div>
 <h1>Can we get a fresh quote in three seconds?</h1>
 <p>At minute six of each 15-minute BTC market, Glassbox waits for both feeds, runs a K1 timing replica and requests a new Kalshi book. The clock starts at the minute boundary.</p>
-<p><b>Coinbase BTC/USD timing proxy.</b> Binance rejected the Cloudflare request. The primary chart keeps its original Coinbase history. A separate comparison tests Kraken alongside it. K1 still uses Binance BTCUSDT.</p>
+<p><b>Coinbase BTC/USD timing proxy.</b> The chart tracks the original Coinbase REST feed. The table compares it with streamed trades and Kraken. K1 still uses Binance BTCUSDT.</p>
 </section>
 <section class="panel hero">
 <div class="row"><div><div class="label">Within 3 seconds</div><strong id="rate">—</strong></div><span id="state" role="status">Connecting…</span></div>
@@ -39,8 +39,9 @@ th:first-child,td:first-child{text-align:left}
 <p class="muted" id="fresh"></p>
 </section>
 <section class="panel">
-<h2>Coinbase vs Kraken</h2>
-<p>Both BTC/USD feeds start together and share the Kalshi candles. Each requests its own fresh book. The comparison counts incomplete checks against the three-second target.</p>
+<h2>Coinbase WebSocket vs REST</h2>
+<p>All three paths share the same minute-six clock and Kalshi candles. Each requests its own fresh book. Missing checks count against the three-second target.</p>
+<p id="stream" class="muted"></p>
 <div class="tbl"><table><thead><tr><th>Feed</th><th>Within 3s</th><th>Complete</th><th>Median total</th><th>Latest total</th></tr></thead>
 <tbody id="compare"></tbody></table></div>
 <p class="muted" id="comparison"></p>
@@ -88,23 +89,27 @@ function render(data){
  }
  $('#med').textContent=stat('ready',.5);$('#p95').textContent=rows.filter(r=>Number.isFinite(r.ready)).length>=20?stat('ready',.95):'—';
  for(const key of ['btc','kalshi'])$('#'+key).textContent=stat(key,.5);
- const paired=rows.filter(r=>r.slot>=Date.UTC(2026,11,24,1,30));
+ const paired=rows.filter(r=>r.slot>=Date.UTC(2026,11,24,2,0));
+ const current=paired[0];
+ const wsError=current?.wsError||current?.wsHistoryError||current?.wsBookError;
+ $('#stream').textContent='Coinbase WebSocket builds the final minute from live trades and loads 16 earlier candles in advance. '+
+   (current?'Latest stream input · '+(wsError||fmt(current.ws)):'First scheduled comparison · Dec 24 at 02:06 UTC.');
  $('#compare').replaceChildren();
- for(const [name,key] of [['Coinbase','ready'],['Kraken','krakenReady']]){
+ for(const [name,key] of [['Coinbase WebSocket','wsReady'],['Coinbase REST','ready'],['Kraken REST','krakenReady']]){
   const values=paired.filter(r=>r.pre&&Number.isFinite(r[key])).map(r=>r[key]).sort((a,b)=>a-b);
   const tr=document.createElement('tr');
   const latest=paired[0];
   const count=v=>paired.length?v+' / '+paired.length:'—';
-  const err=name==='Kraken'?latest?.krakenError||latest?.krakenBookError:latest?.btcError;
+  const err=key==='wsReady'?wsError:key==='krakenReady'?latest?.krakenError||latest?.krakenBookError:latest?.btcError;
   for(const value of [name,count(values.filter(x=>x<=3000).length),count(values.length),
     fmt(values[Math.ceil(values.length/2)-1]),err||fmt(latest?.[key])]){
     const cell=document.createElement('td');cell.textContent=value;tr.append(cell);
   }
   $('#compare').append(tr);
  }
- const either=paired.filter(r=>r.pre&&[r.ready,r.krakenReady].some(t=>Number.isFinite(t)&&t<=3000)).length;
+ const either=paired.filter(r=>r.pre&&[r.wsReady,r.ready,r.krakenReady].some(t=>Number.isFinite(t)&&t<=3000)).length;
  $('#comparison').textContent=paired.length?'At least one feed met the target in '+either+' of '+paired.length+
-   ' matched checks. Timing only. Prices and signals are never combined.':'Paired checks begin Dec 24 at 01:36 UTC.';
+   ' matched checks. Timing only. Prices and signals are never combined.':'Waiting for the first three-way check.';
  $('#history').replaceChildren();$('#strip').replaceChildren();
  for(const r of rows){
   const status=[r.error,r.btcError&&'BTC '+r.btcError,r.kalshiError&&'Kalshi '+r.kalshiError,r.pre===false&&'No prior book'].filter(Boolean).join(' · ')||(fast(r)?'On time':'Slow');

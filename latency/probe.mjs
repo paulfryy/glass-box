@@ -1,3 +1,4 @@
+import {stream} from './stream.mjs'
 const api='https://external-api.kalshi.com/trade-api/v2/markets'
 const btc='https://api.exchange.coinbase.com/products/BTC-USD/candles'
 const kraken='https://api.kraken.com/0/public/OHLC'
@@ -83,10 +84,11 @@ function bookOk(b){
   return ['yes_dollars','no_dollars'].every(k=>b.orderbook_fp?.[k]?.length>0)
 }
 const reason=e=>/^HTTP \d+$/.test(e.message)?e.message:'request failed'
-export async function probe(slot){
+export async function probe(slot,source=stream){
   const start=slot/1000, target=slot+360000
   const row={slot,feed:'Coinbase BTC/USD',btc:null,kalshi:null,decision:null,ready:null,pre:false}
   const ms=()=>Date.now()-target
+  const streamed=source(target,row,get).catch(()=>{row.wsError='stream unavailable'})
   await sleep(target-12000)
   let ticker
   try{
@@ -101,7 +103,7 @@ export async function probe(slot){
   row.wake=ms()
   async function poll(name,read){
     let error='not published',limits=0
-    const attempts=name==='kraken'?10:16
+    const attempts=name==='kraken'?10:14
     for(let i=0;i<attempts&&ms()<15000;i++){
       try{
         const value=await read()
@@ -135,6 +137,7 @@ export async function probe(slot){
     }catch(e){row[error]='quote '+reason(e)}
   }
   await Promise.all([
+    measure(streamed,'wsDecision','wsReady','wsBookError'),
     measure(poll('btc',async()=>candles(await get(btc,{granularity:60,start:new Date(target-17*60000).toISOString(),
       end:new Date(target+60000).toISOString()}),target)),'decision','ready','error'),
     measure(poll('kraken',async()=>krakenBars(await get(kraken,{pair:'XBTUSD',interval:1,

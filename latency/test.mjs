@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
-import {candles,quotes,evaluate,probe,krakenBars} from './probe.mjs'
+import {candles,quotes,evaluate,probe as liveProbe,krakenBars} from './probe.mjs'
+import {aggregator,priorBars} from './stream.mjs'
+const probe=slot=>liveProbe(slot,async()=>bars)
 const slot=Date.UTC(2026,11,24,0,15), end=slot+360000
 const rows=Array.from({length:18},(_,i)=>[end/1000+(i-17)*60,99,101,100,100+i%2,0])
 const data={markets:[{market_ticker:'T',candlesticks:[end/1000-60,end/1000].map(end_period_ts=>
@@ -9,6 +11,17 @@ assert.equal(candles(rows.slice(1),end),null)
 assert.equal(quotes(data,'wrong',end/1000),null)
 assert.equal(quotes(data,'T',end/1000+60),null)
 const bars=candles(rows,end)
+const history={candles:rows.map(([start,low,high,open,close])=>({start,low,high,open,close}))}
+assert.deepEqual(priorBars(history,end),bars.slice(0,16))
+assert.throws(()=>priorBars({candles:history.candles.slice(1)},end))
+const msg=(n,trades=[])=>({channel:'market_trades',sequence_num:n,events:[{type:n?'update':'snapshot',trades}]})
+const trade=(id,t,p)=>({product_id:'BTC-USD',time:new Date(end+t).toISOString(),trade_id:String(id),price:String(p)})
+const read=aggregator(end)
+read(msg(0),end-70000)
+read(msg(1,[trade(2,-60000,10),trade(1,-60001,50)]),end-59000)
+assert.deepEqual(read(msg(2,[trade(5,0,1000),trade(4,-1,8),trade(3,-40,15)]),end+150),[10,15,8,8])
+assert.throws(()=>read(msg(4),end+200),/sequence gap/)
+assert.throws(()=>aggregator(end)(msg(0),end-40000),/late subscription/)
 const krakenData={error:[],result:{XXBTZUSD:rows.map(([t,l,h,o,c])=>[t,o,h,l,c])}}
 assert.deepEqual(krakenBars(krakenData,end),bars)
 assert.equal(krakenBars(krakenData,end+60000),null)
@@ -51,6 +64,7 @@ const limited=await probe(slot)
 assert.equal(limited.btcError,'HTTP 429')
 assert.equal(limited.ready,null)
 assert.ok(limited.krakenReady>0)
+assert.ok(limited.wsReady>=limited.wsDecision)
 globalThis.fetch=(url,init)=>url.includes('kraken.com')?
   Promise.resolve(new Response(null,{status:403})):good(url,init)
 now=end-20000
