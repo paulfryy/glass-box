@@ -38,7 +38,8 @@ export function status(rows,now){
   for(const name of ['binance','coinbase','kraken']){
     feeds[name]=items.filter(r=>r[name]?.ms>=0&&r[name].ms<=3000).length
   }
-  return {start:pilotStart,end:pilotEnd,due,recorded:items.length,onTime,feeds,
+  const paired=items.filter(r=>[r.coinbase,r.kraken].every(v=>Number.isFinite(v?.ms)&&v.ms>=0&&v.ms<=3000)).length
+  return {start:pilotStart,end:pilotEnd,due,recorded:items.length,onTime,feeds,paired,
     latest:latest&&{slot:latest.slot,ready:latest.ready,binanceError:latest.binanceError,
       binanceMs:latest.binance?.ms,coinbaseMs:latest.coinbase?.ms,krakenMs:latest.kraken?.ms},
     ...(now>=pilotEnd+3600000?{records:items}:{})}

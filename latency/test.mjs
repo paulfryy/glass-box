@@ -73,6 +73,7 @@ assert.equal(observation(pilotStart,{...pilot,kraken:{...no,ms:3001}}).eligible,
 const sealed=status([pilot],pilotStart+1400000)
 assert.equal(sealed.due,2)
 assert.equal(sealed.onTime,1)
+assert.equal(status([{...pilot,binance:undefined,eligible:false}],pilotStart+400000).paired,1)
 assert.ok(!JSON.stringify(sealed).includes('YES'))
 assert.equal(status([pilot],pilotEnd+3600000).records.length,1)
 import {report,start,end as cutoff,timely} from './forward.mjs'

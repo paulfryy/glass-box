@@ -57,6 +57,7 @@ th:first-child,td:first-child{text-align:left}
 <div class="stat"><div class="label">Kraken</div><div class="v" id="krakenVote">—</div></div>
 </div>
 <p id="jointNote" aria-live="polite">Checking coverage…</p>
+<p id="pairNote"></p>
 <p class="muted">These times include Kalshi candles and end at the decision. Order book coverage is checked separately. This pilot overlaps Coinbase MKR2 and stays outside the registered 60-day test.</p>
 <a href="https://github.com/paulfryy/glass-box/blob/main/lab/coinbase_protocol.md">Read the MKR5 rules ↗</a>
 </section>
@@ -136,9 +137,11 @@ function render(data){
   $('#history').append(tr);
  }
 }
-function renderPilot({due,recorded,onTime,feeds,latest}){
+function renderPilot({due,recorded,onTime,feeds,latest,paired}){
  const rate=n=>due?(100*n/due).toFixed(1)+'%':'—';
  $('#joint').textContent=rate(onTime);
+ $('#pairNote').textContent=Number.isInteger(paired)?
+  paired+' markets had timely Coinbase and Kraken readings for a separate replay with daily Binance data. That replay cannot establish live Binance timing.':'';
  for(const name of ['binance','coinbase','kraken'])$('#'+name+'Vote').textContent=rate(feeds[name]);
  $('#jointNote').textContent=due===0?'First check due Dec 24 at 17:06 UTC.':
    onTime+' of '+due+' scheduled markets ready on time · '+(due-recorded)+' missing checks.'+

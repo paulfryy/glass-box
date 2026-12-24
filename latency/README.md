@@ -2,6 +2,8 @@
 
 ## MKR5 overlap pilot
 
+The first scheduled opening returned Binance HTTP 403 on the Worker. Track paired Kraken and Coinbase availability separately. After release, run `python lab/veto_replay.py` with the existing collector environment and daily K1 ledgers to compare daily Binance signals with and without the two timely vetoes. It uses the same one-contract execution model as the Coinbase pilot. Daily Binance uses archived candles and Kalshi closes which may differ from the original quotes. Never include this replay in live coverage or the formal sample.
+
 From the Dec 24 2026 17:00 UTC opening to Jan 16 2027 exclusive, the existing cron stores a separate veto record. First insert wins. Binance BTCUSDT uses the public market-data-only klines endpoint with rollover confirmation. Reuse Coinbase streaming and Kraken REST decision inputs and the same Kalshi candles. Decision offsets are measured against minute six. Require all three by 3,000 ms. Never interpret missing data as abstention. No extra Kalshi, Coinbase or Kraken requests.
 
 `/pilot` reports timing coverage only until Jan 16 at 01:00 UTC, then includes the pilot decisions for subsequent offline matching by slot and ticker against the private MKR1 books and tape. No automatic P&L scoring. Use the locked MKR5 execution rules and keep the overlapping sample separate from the formal 60-day registration. The pilot uses the timing replica's approximate Gaussian CDF. The Binance decision is unavailable if the public endpoint rejects the request. No alternate exchange is substituted.
