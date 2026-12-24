@@ -18,9 +18,10 @@ const msg=(n,trades=[])=>({channel:'market_trades',sequence_num:n,events:[{type:
 const trade=(id,t,p)=>({product_id:'BTC-USD',time:new Date(end+t).toISOString(),trade_id:String(id),price:String(p)})
 const read=aggregator(end)
 read(msg(0),end-70000)
-read(msg(1,[trade(2,-60000,10),trade(1,-60001,50)]),end-59000)
-assert.deepEqual(read(msg(2,[trade(5,0,1000),trade(4,-1,8),trade(3,-40,15)]),end+150),[10,15,8,8])
-assert.throws(()=>read(msg(4),end+200),/sequence gap/)
+read({channel:'subscriptions',sequence_num:1},end-70000)
+read(msg(2,[trade(2,-60000,10),trade(1,-60001,50)]),end-59000)
+assert.deepEqual(read(msg(3,[trade(5,0,1000),trade(4,-1,8),trade(3,-40,15)]),end+150),[10,15,8,8])
+assert.throws(()=>read(msg(5),end+200),/sequence gap/)
 assert.throws(()=>aggregator(end)(msg(0),end-40000),/late subscription/)
 const krakenData={error:[],result:{XXBTZUSD:rows.map(([t,l,h,o,c])=>[t,o,h,l,c])}}
 assert.deepEqual(krakenBars(krakenData,end),bars)

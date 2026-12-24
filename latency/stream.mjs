@@ -19,15 +19,18 @@ export function priorBars(data,end){
 }
 
 export function aggregator(end){
-  let seq,first,last,open,close,high=-Infinity,low=Infinity
+  let seq,snapshot=false,first,last,open,close,high=-Infinity,low=Infinity
   return (msg,now)=>{
     if(msg.type==='error'||msg.channel==='error')throw Error('subscription failed')
-    if(msg.channel!=='market_trades')return
+    // Coinbase numbers subscription acknowledgments in the same sequence.
     if(!Number.isSafeInteger(msg.sequence_num))throw Error('missing sequence')
-    if(seq===undefined){
-      if(now>=end-60000||!msg.events.some(e=>e.type==='snapshot'))throw Error('late subscription')
-    }else if(msg.sequence_num!==seq+1)throw Error('sequence gap')
+    if(seq!==undefined&&msg.sequence_num!==seq+1)throw Error('sequence gap')
     seq=msg.sequence_num
+    if(msg.channel!=='market_trades')return
+    if(!snapshot){
+      if(now>=end-60000||!msg.events.some(e=>e.type==='snapshot'))throw Error('late subscription')
+      snapshot=true
+    }
     let rollover=false
     for(const event of msg.events){
       if(event.type==='snapshot')continue
