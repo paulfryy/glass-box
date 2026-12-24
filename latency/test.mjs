@@ -16,6 +16,7 @@ Date.now=()=>now
 globalThis.setTimeout=(cb,n)=>setImmediate(()=>{now+=n;cb()})
 globalThis.fetch=async(url,init)=>{
   assert.equal(init.method,undefined)
+  assert.match(init.headers['User-Agent'],/^GlassboxResearch/)
   now+=50
   let body
   if(url.includes('coinbase.com'))body=rows

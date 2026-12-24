@@ -7,4 +7,3 @@ Cron wakes two minutes ahead. At the six-minute boundary, poll both candle feeds
 The public /timings endpoint serves 96 recent timing rows. The dashboard waits 30 seconds past each boundary before counting the slot. Missing checks and missing prior quotes fail the target. Percentiles use available stage data. Timing results do not change the original Binance-based strategy.
 
 From the repository root run `node latency/test.mjs`, `python lab/render.py` and `node latency/test-page.mjs`. Deploy separately from the latency folder with Wrangler. The Pages deployment handles HTML only. The Worker stops measuring at 2027-01-16 00:00 UTC.
-

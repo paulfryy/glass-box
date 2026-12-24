@@ -3,6 +3,7 @@ const btc='https://api.exchange.coinbase.com/products/BTC-USD/candles'
 const sleep=until=>new Promise(resolve=>setTimeout(resolve,Math.max(0,until-Date.now())))
 async function get(url,params={}) {
   const r=await fetch(url+'?'+new URLSearchParams(params),{
+    headers:{'User-Agent':'GlassboxResearch/1.0 (+https://glassbox.gripe/latency/)',Accept:'application/json'},
     redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(1800)})
   if(!r.ok) throw Error('HTTP '+r.status)
   return r.json()
