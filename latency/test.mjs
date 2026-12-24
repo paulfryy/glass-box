@@ -43,23 +43,29 @@ globalThis.fetch=async(url,init)=>{
   assert.match(init.headers['User-Agent'],/^GlassboxResearch/)
   now+=50
   let body
-  if(url.includes('data-api.binance.vision'))body=klines
-  else if(url.includes('coinbase.com'))body=rows
+  if(url.includes('coinbase.com'))body=rows
   else if(url.includes('kraken.com'))body=krakenData
   else if(url.includes('candlesticks'))body=data
   else if(url.includes('orderbook'))body={orderbook_fp:{yes_dollars:[[.1,1]],no_dollars:[[.89,2]]}}
   else body={markets:[{ticker:'T',open_time:new Date(slot).toISOString()}]}
   return Response.json(body)
 }
-import {binanceBars,pilotStart,pilotEnd,status,observation} from './veto.mjs'
-const klines=rows.map(([t,l,h,o,c])=>[t*1000,o,h,l,c,0,t*1000+59999])
-assert.deepEqual(binanceBars(klines,end),bars)
-assert.equal(binanceBars(klines.slice(1),end),null)
-assert.equal(binanceBars(klines.slice(0,-1),end),null)
+import {pilotStart,pilotEnd,status,observation} from './veto.mjs'
+import {closed,history as closedHistory} from './binance.mjs'
+const packet=(t,[o,h,l,c])=>({e:'kline',k:{s:'BTCUSDT',i:'1m',t:t-60000,T:t-1,x:true,o,h,l,c}})
+const minuteRows=bars.map((b,i)=>{const t=end+(i-16)*60000;return closed(packet(t,b),t,t+80)})
+assert.deepEqual(closedHistory(minuteRows,end),bars)
+assert.equal(closedHistory(minuteRows.slice(1),end),null)
+assert.equal(closedHistory([...minuteRows.slice(0,-1),{end,error:'gap'}],end),null)
+const partial=packet(end,bars[0])
+assert.equal(closed(partial,end,end-1),null)
+assert.equal(closed(partial,end+60000,end+60000),null)
+partial.k.x=false
+assert.equal(closed(partial,end,end+1),null)
 const result=await probe(slot)
 assert.equal(result.privatePilot,undefined)
 now=end-20000
-const check=await liveProbe(slot,async()=>bars,true)
+const check=await liveProbe(slot,async()=>bars,true,async t=>closedHistory(minuteRows,t))
 const pilot=observation(pilotStart,check.privatePilot)
 assert.equal(pilot.kept,'YES')
 const yes={side:'YES',ms:3000},no={side:'NO',ms:3000},neutral={side:null,ms:3000}

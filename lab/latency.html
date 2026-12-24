@@ -57,6 +57,7 @@ th:first-child,td:first-child{text-align:left}
 <div class="stat"><div class="label">Kraken</div><div class="v" id="krakenVote">—</div></div>
 </div>
 <p id="jointNote" aria-live="polite">Checking coverage…</p>
+<p><b>Binance spot stream</b> · <span id="spotHealth">Checking the latest close…</span></p>
 <p id="pairNote"></p>
 <p class="muted">These times include Kalshi candles and end at the decision. Order book coverage is checked separately. This pilot overlaps Coinbase MKR2 and stays outside the registered 60-day test.</p>
 <a href="https://github.com/paulfryy/glass-box/blob/main/lab/coinbase_protocol.md">Read the MKR5 rules ↗</a>
@@ -137,7 +138,18 @@ function render(data){
   $('#history').append(tr);
  }
 }
-function renderPilot({due,recorded,onTime,feeds,latest,paired}){
+function spotStatus(stream,end,now){
+ if(now>=end+10000)return 'Collection ended';
+ if(!stream?.end)return 'Waiting for the first closed minute';
+ const when=new Date(stream.end).toISOString().slice(11,16)+' UTC';
+ if(now-stream.end>100000)return 'Update overdue · last check '+when;
+ if(stream.error)return 'Missing close at '+when+' · '+stream.error;
+ const count=stream.consecutive;
+ return (count>=17?'Ready · '+count+' consecutive closes':'Warming up · '+count+' of 17 consecutive closes')+
+   ' · '+when+' close received in '+fmt(stream.ms);
+}
+function renderPilot({due,recorded,onTime,feeds,latest,paired,stream,end}){
+ $('#spotHealth').textContent=spotStatus(stream,end,Date.now());
  const rate=n=>due?(100*n/due).toFixed(1)+'%':'—';
  $('#joint').textContent=rate(onTime);
  $('#pairNote').textContent=Number.isInteger(paired)?
@@ -153,7 +165,10 @@ async function refreshPilot(){
   const r=await fetch('https://glassbox-latency.paulfrydryk.workers.dev/pilot',{signal:AbortSignal.timeout(9000)});
   if(!r.ok)throw Error();
   renderPilot(await r.json());
- }catch{$('#jointNote').textContent='Pilot coverage unavailable · retrying in one minute';}
+ }catch{
+  $('#jointNote').textContent='Pilot coverage unavailable · retrying in one minute';
+  $('#spotHealth').textContent='Status unavailable';
+ }
 }
 async function refresh(){
  try{

@@ -1,23 +1,6 @@
 // Operational pilot only. Slot and receipt offsets in milliseconds.
 export const pilotStart=Date.UTC(2026,11,24,17)
 export const pilotEnd=Date.UTC(2027,0,16)
-export const endpoint='https://data-api.binance.vision/api/v3/klines'
-export function binanceBars(rows,end){
-  if(!Array.isArray(rows))return null
-  const byTime=new Map(rows.map(b=>[b[0],b]))
-  if(!byTime.has(end))return null
-  const bars=[]
-  for(let i=17;i>0;i--){
-    const t=end-i*60000,b=byTime.get(t)
-    if(!b||b[6]!==t+59999)return null
-    const prices=b.slice(1,5).map(Number)
-    if(prices.length!==4||!prices.every(x=>x>0&&Number.isFinite(x))||
-       Math.max(...prices)!==prices[1]||Math.min(...prices)!==prices[2])return null
-    bars.push(prices)
-  }
-  return bars
-}
-
 export function observation(slot,p={}){
   const {binance,coinbase,kraken}=p
   const complete=!!p.ticker && [binance,coinbase,kraken].every(v=>v &&

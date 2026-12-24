@@ -36,4 +36,11 @@ vm.runInNewContext(code+'renderPilot(pilot)',{pilot,document:{
 assert.equal(el['#joint'].textContent,'50.0%')
 assert.equal(el['#coinbaseVote'].textContent,'75.0%')
 assert.match(el['#jointNote'].textContent,/Binance HTTP 403/)
+const spot=vm.runInNewContext(code+'spotStatus',{document:{
+ querySelector:s=>el[s]??=node(),createElement:node}})
+const feed={end:slot,consecutive:16,ms:109}
+assert.match(spot(feed,slot+999999,slot+1000),/Warming up/)
+assert.match(spot({...feed,consecutive:17},slot+999999,slot+1000),/Ready/)
+assert.match(spot(feed,slot+999999,slot+110000),/overdue/)
+assert.match(spot({...feed,error:'timeout'},slot+999999,slot+9000),/Missing close/)
 console.log('Timing dashboard checks passed')

@@ -1,5 +1,5 @@
 import {stream} from './stream.mjs'
-import {endpoint,binanceBars,pilotStart,pilotEnd} from './veto.mjs'
+import {pilotStart,pilotEnd} from './veto.mjs'
 const api='https://external-api.kalshi.com/trade-api/v2/markets'
 const btc='https://api.exchange.coinbase.com/products/BTC-USD/candles'
 const kraken='https://api.kraken.com/0/public/OHLC'
@@ -85,7 +85,7 @@ function bookOk(b){
   return ['yes_dollars','no_dollars'].every(k=>b.orderbook_fp?.[k]?.length>0)
 }
 const reason=e=>/^HTTP \d+$/.test(e.message)?e.message:'request failed'
-export async function probe(slot,source=stream,pilot=slot>=pilotStart&&slot<pilotEnd){
+export async function probe(slot,source=stream,pilot=slot>=pilotStart&&slot<pilotEnd,readBars){
   const start=slot/1000, target=slot+360000
   const row={slot,feed:'Coinbase BTC/USD',btc:null,kalshi:null,decision:null,ready:null,pre:false}
   const ms=()=>Date.now()-target
@@ -145,11 +145,12 @@ export async function probe(slot,source=stream,pilot=slot>=pilotStart&&slot<pilo
   async function binance(){
     if(!votes)return
     // Independent public-data check. Never wait on this in the original arms.
-    for(const offset of [100,850,1850]){
+    votes.binanceSource='public spot stream'
+    for(const offset of [150,500,1000,1750,2550]){
       await sleep(target+offset)
       if(ms()>3000)break
       try{
-        const bars=binanceBars(await get(endpoint,{symbol:'BTCUSDT',interval:'1m',limit:19}),target)
+        const bars=await readBars(target)
         if(!bars)continue
         const q=await quote
         if(!q)return
@@ -157,7 +158,7 @@ export async function probe(slot,source=stream,pilot=slot>=pilotStart&&slot<pilo
         return
       }catch(e){votes.binanceError=reason(e);return}
     }
-    votes.binanceError='rollover unavailable'
+    votes.binanceError='17 closed candles unavailable'
   }
   await Promise.all([
     measure(streamed,'wsDecision','wsReady','wsBookError'),

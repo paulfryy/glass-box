@@ -1,9 +1,19 @@
 import {DurableObject} from 'cloudflare:workers'
+import {capture,history} from './binance.mjs'
 import {probe} from './probe.mjs'
 import {report,start,end,review} from './forward.mjs'
 import {observation,status,pilotStart,pilotEnd} from './veto.mjs'
 
 export class Timing extends DurableObject {
+  async saveBar(bar){
+    const rows=await this.ctx.storage.get('btcMinutes')||[]
+    if(rows.some(r=>r.end===bar.end&&r.prices))return
+    await this.ctx.storage.put('btcMinutes',[...rows.filter(r=>r.end!==bar.end),bar]
+      .sort((a,b)=>a.end-b.end).slice(-60))
+  }
+  async bars(end){
+    return history(await this.ctx.storage.get('btcMinutes')||[],end)
+  }
   async record({privateDecision,privatePilot,...row}){
     const data=await this.ctx.storage.get('recent')||[]
     if(!data.some(r=>r.slot===row.slot)){
@@ -25,7 +35,16 @@ export class Timing extends DurableObject {
   async pilot(){
     this.initPilot()
     const rows=this.ctx.storage.sql.exec('SELECT body FROM veto ORDER BY slot')
-    return status(Array.from(rows,r=>JSON.parse(r.body)),Date.now())
+    const result=status(Array.from(rows,r=>JSON.parse(r.body)),Date.now())
+    const recent=await this.ctx.storage.get('btcMinutes')||[]
+    const latest=recent.at(-1)
+    let consecutive=0
+    for(let i=recent.length-1;i>=0;i--){
+      if(!recent[i].prices||latest.end-recent[i].end!==60000*consecutive)break
+      consecutive++
+    }
+    result.stream={end:latest?.end,ms:latest?.ms,error:latest?.error,consecutive}
+    return result
   }
   async recent(){return await this.ctx.storage.get('recent')||[]}
   async forward(){
@@ -38,7 +57,13 @@ export default {
   async scheduled(event,env){
     const slot=Math.floor(event.scheduledTime/900000)*900000
     if(slot>=Date.UTC(2027,0,16))return
-    const row=await probe(slot).catch(()=>({slot,error:'probe failed'}))
+    if(event.cron==='* * * * *'){
+      const end=Math.floor(event.scheduledTime/60000)*60000+60000
+      const bar=await capture(end).catch(()=>({end,error:'connection failed'}))
+      await log(env).saveBar(bar)
+      return
+    }
+    const row=await probe(slot,undefined,undefined,end=>log(env).bars(end)).catch(()=>({slot,error:'probe failed'}))
     await log(env).record(row)
   },
   async fetch(req,env){
