@@ -5,7 +5,14 @@ async function get(url,params={}) {
   const r=await fetch(url+'?'+new URLSearchParams(params),{
     headers:{'User-Agent':'GlassboxResearch/1.0 (+https://glassbox.gripe/latency/)',Accept:'application/json'},
     redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(1800)})
-  if(!r.ok) throw Error('HTTP '+r.status)
+  if(!r.ok){
+    const err=Error('HTTP '+r.status)
+    if(r.status===429){
+      const retry=r.headers.get('Retry-After')
+      err.wait=!retry?0:/^\d+(\.\d+)?$/.test(retry)?Number(retry)*1000:Date.parse(retry)-Date.now()
+    }
+    throw err
+  }
   return r.json()
 }
 
@@ -85,14 +92,24 @@ export async function probe(slot){
   await sleep(target)
   row.wake=ms()
   async function poll(name,read){
-    let error='not published'
+    let error='not published',limits=0
     for(let i=0;i<16&&ms()<15000;i++){
       try{
         const value=await read()
         if(value && ms()<=15000){row[name]=ms();return value}
         error='not published'
-      }catch(e){error=reason(e);if(/^HTTP (4|3)/.test(error))break}
-      await sleep(Date.now()+(i<7?250:900))
+      }catch(e){
+        error=reason(e)
+        if(error==='HTTP 429'){
+          row[name+'Limits']=++limits
+          const wait=Math.max(1000*2**(limits-1),e.wait)
+          if(!Number.isFinite(wait)||limits>3||ms()+wait>=15000)break
+          await sleep(Date.now()+wait)
+          continue
+        }
+        if(/^HTTP (4|3)/.test(error))break
+      }
+      await sleep(Date.now()+(i<7?(name==='btc'?500:250):900))
     }
     row[name+'Error']=error
   }

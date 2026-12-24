@@ -28,4 +28,22 @@ globalThis.fetch=async(url,init)=>{
 const result=await probe(slot)
 assert.ok(result.pre&&result.ready>result.decision&&result.decision>=result.kalshi)
 assert.deepEqual(Object.keys(result).sort(),['btc','decision','feed','kalshi','pre','ready','slot','wake'])
-console.log('Probe checks passed')
+const good=globalThis.fetch
+let blocked=true
+globalThis.fetch=async(url,init)=>{
+  if(blocked&&url.includes('coinbase.com')){
+    blocked=false
+    return new Response(null,{status:429,headers:{'Retry-After':'2'}})
+  }
+  return good(url,init)
+}
+now=end-20000
+const retried=await probe(slot)
+assert.ok(retried.btcLimits===1&&retried.ready>=2000)
+globalThis.fetch=(url,init)=>url.includes('coinbase.com')?
+  Promise.resolve(new Response(null,{status:429,headers:{'Retry-After':'60'}})):good(url,init)
+now=end-20000
+const limited=await probe(slot)
+assert.equal(limited.btcError,'HTTP 429')
+assert.equal(limited.ready,null)
+console.log('Probe and rate limit checks passed')
