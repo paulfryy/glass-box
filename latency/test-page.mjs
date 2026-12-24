@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import vm from 'node:vm'
+
+const html=readFileSync(new URL('../public/latency/index.html',import.meta.url),'utf8')
+const code=html.split('<script>').pop().split('</script>')[0].split('async function refresh')[0]
+const node=()=>({append(){},prepend(){},replaceChildren(){},setAttribute(){}})
+const el={'#data':{textContent:html.match(/<script id="data" type="application\/json">(.*)<\/script>/)[1]}}
+const slot=Date.UTC(2026,11,24,0,30)
+function apply(time,rows){
+  class Clock extends Date {static now(){return time}}
+  vm.runInNewContext(code+'render(rows)',{rows,Date:Clock,document:{
+    querySelector:s=>el[s]??=node(),createElement:node}})
+}
+apply(slot,[])
+assert.equal(el['#rate'].textContent,'—')
+const first={slot,feed:'Coinbase BTC/USD',pre:true,ready:1200,decision:1100,btc:900,kalshi:1100}
+apply(slot+1300000,[first])
+assert.equal(el['#rate'].textContent,'50.0%')
+assert.equal(el['#med'].textContent,'1.200s')
+assert.equal(el['#state'].textContent,'Monitoring')
+apply(slot+2300000,[first,{slot:slot+900000,feed:first.feed,btcError:'timeout',kalshi:50}])
+assert.equal(el['#rate'].textContent,'33.3%')
+assert.equal(el['#state'].textContent,'Update overdue')
+console.log('Timing dashboard checks passed')

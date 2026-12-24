@@ -1,0 +1,10 @@
+# Glassbox timing monitor
+
+Separate Worker and SQLite Durable Object. Public, read-only requests to Coinbase Exchange BTC-USD candles and Kalshi BTC15 candles and order books. No account access. No trading endpoints. No K1 signals, money, market prices or validation results are stored. Only elapsed times, slot, status and feed labels are retained. The calculation uses an approximate normal CDF for timing.
+
+Cron wakes two minutes ahead. At the six-minute boundary, poll both candle feeds concurrently with a 15-second limit. Require a new Coinbase minute as evidence of rollover and timestamps on both Kalshi candles. Never read a price from the new Coinbase minute. A candle appearing is not proof it will never be revised. Elapsed times include polling, scheduling and network delays. Worker clocks advance with I/O, so the model step is included without claiming submillisecond precision. Post-calculation quote retrieval is a read, not a simulation of exchange order acknowledgment.
+
+The public /timings endpoint serves 96 recent timing rows. The dashboard waits 30 seconds past each boundary before counting the slot. Missing checks and missing prior quotes fail the target. Percentiles use available stage data. Timing results do not change the original Binance-based strategy.
+
+From the repository root run `node latency/test.mjs`, `python lab/render.py` and `node latency/test-page.mjs`. Deploy separately from the latency folder with Wrangler. The Pages deployment handles HTML only. The Worker stops measuring at 2027-01-16 00:00 UTC.
+

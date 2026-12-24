@@ -1,5 +1,5 @@
 const api='https://external-api.kalshi.com/trade-api/v2/markets'
-const btc='https://data-api.binance.vision/api/v3/klines'
+const btc='https://api.exchange.coinbase.com/products/BTC-USD/candles'
 const sleep=until=>new Promise(resolve=>setTimeout(resolve,Math.max(0,until-Date.now())))
 async function get(url,params={}) {
   const r=await fetch(url+'?'+new URLSearchParams(params),{
@@ -10,14 +10,14 @@ async function get(url,params={}) {
 
 export function candles(rows,end){
   if(!Array.isArray(rows))return null
-  const byTime=new Map(rows.map(b=>[Number(b[0]),b]))
+  const byTime=new Map(rows.map(b=>[Number(b[0])*1000,b]))
   // Seeing the next minute confirms rollover. Never read its prices.
   if(!byTime.has(end))return null
   const bars=[]
   for(let i=17;i>0;i--){
     const b=byTime.get(end-i*60000)
-    if(!b || +b[6]!==end-(i-1)*60000-1)return null
-    const values=b.slice(1,5).map(Number)
+    if(!b)return null
+    const values=[b[3],b[2],b[1],b[4]].map(Number)
     if(values.length!==4||!values.every(x=>x>0&&Number.isFinite(x)))return null
     bars.push(values)
   }
@@ -69,7 +69,7 @@ function bookOk(b){
 const reason=e=>/^HTTP \d+$/.test(e.message)?e.message:'request failed'
 export async function probe(slot){
   const start=slot/1000, target=slot+360000
-  const row={slot,btc:null,kalshi:null,decision:null,ready:null,pre:false}
+  const row={slot,feed:'Coinbase BTC/USD',btc:null,kalshi:null,decision:null,ready:null,pre:false}
   const ms=()=>Date.now()-target
   await sleep(target-12000)
   let ticker
@@ -96,9 +96,10 @@ export async function probe(slot){
     row[name+'Error']=error
   }
   const [bars,q]=await Promise.all([
-    poll('btc',async()=>candles(await get(btc,{symbol:'BTCUSDT',interval:'1m',startTime:target-17*60000,limit:18}),target)),
+    poll('btc',async()=>candles(await get(btc,{granularity:60,start:new Date(target-17*60000).toISOString(),
+      end:new Date(target+60000).toISOString()}),target)),
     poll('kalshi',async()=>quotes(await get(api+'/candlesticks',{market_tickers:ticker,
-      start_ts:start+240,end_ts:start+360,period_interval:1}),ticker,start+360)),pre])
+      start_ts:target/1000-120,end_ts:target/1000,period_interval:1}),ticker,target/1000)),pre])
   if(!bars||!q)return row
   evaluate(bars,q)
   row.decision=ms()

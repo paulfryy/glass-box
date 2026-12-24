@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {candles,quotes,evaluate,probe} from './probe.mjs'
 const slot=Date.UTC(2026,11,24,0,15), end=slot+360000
-const rows=Array.from({length:18},(_,i)=>[end+(i-17)*60000,100,101,99,100+i%2,0,end+(i-16)*60000-1])
+const rows=Array.from({length:18},(_,i)=>[end/1000+(i-17)*60,99,101,100,100+i%2,0])
 const data={markets:[{market_ticker:'T',candlesticks:[end/1000-60,end/1000].map(end_period_ts=>
   ({end_period_ts,yes_bid:{close_dollars:'0.10'},yes_ask:{close_dollars:'0.11'}}))}]}
 assert.equal(candles(rows.slice(0,17),end),null)
@@ -18,7 +18,7 @@ globalThis.fetch=async(url,init)=>{
   assert.equal(init.method,undefined)
   now+=50
   let body
-  if(url.includes('klines'))body=rows
+  if(url.includes('coinbase.com'))body=rows
   else if(url.includes('candlesticks'))body=data
   else if(url.includes('orderbook'))body={orderbook_fp:{yes_dollars:[[.1,1]],no_dollars:[[.89,2]]}}
   else body={markets:[{ticker:'T',open_time:new Date(slot).toISOString()}]}
@@ -26,5 +26,5 @@ globalThis.fetch=async(url,init)=>{
 }
 const result=await probe(slot)
 assert.ok(result.pre&&result.ready>result.decision&&result.decision>=result.kalshi)
-assert.deepEqual(Object.keys(result).sort(),['btc','decision','kalshi','pre','ready','slot','wake'])
+assert.deepEqual(Object.keys(result).sort(),['btc','decision','feed','kalshi','pre','ready','slot','wake'])
 console.log('Probe checks passed')
