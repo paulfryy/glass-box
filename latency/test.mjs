@@ -51,6 +51,12 @@ globalThis.fetch=async(url,init)=>{
   return Response.json(body)
 }
 const result=await probe(slot)
+import {report,start,end as cutoff,timely} from './forward.mjs'
+assert.equal(result.privateDecision.side,'YES')
+const sample={...result,slot:start,wsReady:3000,wsDecision:100}
+assert.ok(timely(sample)&&!timely({...sample,wsReady:3001}))
+assert.ok(!JSON.stringify(report([sample],cutoff)).includes('YES'))
+assert.equal(report([sample],cutoff+3600000).decisions[0].side,'YES')
 assert.ok(result.pre&&result.ready>result.decision&&result.decision>=result.kalshi)
 assert.ok(result.krakenReady>result.krakenDecision&&result.krakenDecision>=result.kraken)
 const good=globalThis.fetch

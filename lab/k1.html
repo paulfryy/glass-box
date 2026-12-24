@@ -69,7 +69,7 @@ if (single) {
 }
 for (const item of D.nav) {
   const a = document.createElement('a');
-  a.href = item.href + (['mkr2','latency'].includes(item.id) ? '' : suffix);
+  a.href = item.href + (['mkr2','latency','coinbase'].includes(item.id) ? '' : suffix);
   a.textContent = item.label;
   if (item.id === D.id) a.setAttribute('aria-current','page');
   document.querySelector('#nav').append(a);

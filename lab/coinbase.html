@@ -1,0 +1,60 @@
+<title>Coinbase MKR2 · Strategy Lab</title>
+<style>
+__CSS__
+.hero{border-top:4px solid var(--accent)}
+.hero strong{display:block;font:600 clamp(26px,5vw,42px)/1.35 var(--mono)}
+progress{display:block;width:100%;height:12px;accent-color:var(--accent);margin:14px 0}
+</style>
+<main class="wrap">
+<nav id="nav" class="subnav" aria-label="Kalshi portfolios"></nav>
+<section class="intro">
+<div class="label">Coinbase MKR2 · Paper research</div>
+<h1>Can Coinbase data arrive in time for a profitable bid?</h1>
+<p>Every 15 minutes we check whether the BTC signal and a fresh Kalshi quote are ready within three seconds of minute six. A late check means we skip the market.</p>
+</section>
+<section class="panel hero">
+<div class="label">Dec 25, 2026 – Jan 15, 2027 · UTC</div>
+<strong id="count">Checking coverage…</strong>
+<progress id="bar" max="2112" value="0" aria-label="Recorded openings"></progress>
+<p id="detail"></p>
+<p class="muted">The 95% target counts all scheduled markets, including missing checks. An on-time check can still produce no trade.</p>
+</section>
+<section class="panel">
+<h2 id="title">Results sealed</h2>
+<p id="result">Decisions stay private until Jan 16 at 01:00 UTC. Paper results follow after settlement and the next successful update.</p>
+<p id="shadow">One contract is the main test. A separate $5,000 simulation allows up to 50 contracts per order and counts partial fills.</p>
+</section>
+<section class="panel">
+<h2>How we judge it</h2>
+<p>We simulate joining the bid behind twice the displayed quantity. We deduct 1¢ per filled contract and repeat with 2¢. No real orders are sent.</p>
+<p>We need at least 100 filled markets, sufficient data coverage, a positive lower bound on the 95% interval and a profit at the higher cost. The Binance study covers many of the same dates, so both tests can benefit from the same market conditions.</p>
+<a href="https://github.com/paulfryy/glass-box/blob/main/lab/coinbase_protocol.md">Read the registered rules ↗</a> · <a href="/latency/">Compare feed speeds</a>
+</section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const $=s=>document.querySelector(s), d=JSON.parse($('#data').textContent);
+for(const n of d.nav){
+ const a=document.createElement('a');a.href=n.href;a.textContent=n.label;
+ if(n.id==='coinbase')a.setAttribute('aria-current','page');
+ $('#nav').append(a);
+}
+const x=d.result, money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+if(x){
+ $('#title').textContent=x.verdict;
+ $('#result').textContent=`One contract · ${money(x.net)} net · ${money(x.stress)} at 2¢. ${x.cents}¢ per scheduled opening (95% interval ${x.interval.join(' to ')}¢). ${x.complete} complete windows, ${x.replayed} of ${x.signals} signals replayed, ${x.fills} fills and ${x.wins} wins.`;
+ $('#shadow').textContent=`50-contract cap · ${money(x.balance)} from $5,000 · ${x.contracts} contracts · ${money(x.drawdown)} worst drop.`;
+}
+async function refresh(){
+ try{
+  const r=await fetch('https://glassbox-latency.paulfrydryk.workers.dev/forward',{signal:AbortSignal.timeout(9000)});
+  if(!r.ok)throw Error();
+  const {observed,onTime}=await r.json();
+  const due=Math.min(2112,Math.max(0,Math.floor((Date.now()-Date.UTC(2026,11,25)-390000)/900000)+1));
+  $('#bar').value=observed;
+  $('#count').textContent=observed.toLocaleString('en-US')+' of 2,112 checks recorded';
+  $('#detail').textContent=due?`${onTime} on time · ${Math.max(0,due-observed)} missing · ${observed-onTime} late or incomplete`:'First scheduled opening Dec 25 at 00:00 UTC.';
+ }catch{$('#count').textContent='Coverage unavailable';$('#detail').textContent='Retrying in one minute.'}
+}
+refresh();setInterval(refresh,60000);
+</script>

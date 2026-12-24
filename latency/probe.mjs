@@ -61,8 +61,8 @@ function cdf(z){
   return z<0?tail:1-tail
 }
 
-// Timing replica only. Ignore direction and never record a trading signal.
-export function evaluate(bars,q){
+export const evaluate=(bars,q)=>Boolean(direction(bars,q))
+function direction(bars,q){
   const ref=bars[10].reduce((a,b)=>a+b,0)/4
   let yes
   for(let j=0;j<2;j++){
@@ -77,7 +77,7 @@ export function evaluate(bars,q){
     const cost=Math.round((yes?ask:1-bid)*1e5)/1e5
     if(cost<.001||cost>.999||(yes?p:1-p)-cost-Math.ceil(7*cost*(1-cost)-1e-10)/100<.05)return false
   }
-  return true
+  return yes?'YES':'NO'
 }
 
 function bookOk(b){
@@ -129,7 +129,8 @@ export async function probe(slot,source=stream){
   async function measure(input,decision,ready,error){
     const [bars,q]=await Promise.all([input,quote,pre])
     if(!bars||!q)return
-    evaluate(bars,q)
+    const side=direction(bars,q)
+    if(ready==='wsReady')row.privateDecision={ticker,side:side||null}
     row[decision]=ms()
     try{
       if(bookOk(await book()))row[ready]=ms()

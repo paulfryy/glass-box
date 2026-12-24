@@ -45,6 +45,13 @@ jobs:
           MKR_HOST: ${{ secrets.MKR_HOST }}
           MKR_KEY: ${{ secrets.MKR_KEY }}
         run: python lab/shadow.py
+      - name: Score Coinbase pilot only after release
+        continue-on-error: true
+        timeout-minutes: 35
+        env:
+          MKR_HOST: ${{ secrets.MKR_HOST }}
+          MKR_KEY: ${{ secrets.MKR_KEY }}
+        run: python lab/coinbase.py
       - run: python lab/proof.py
       - name: Commit updated lab records
         id: publish_records
