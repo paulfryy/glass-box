@@ -46,6 +46,20 @@ th:first-child,td:first-child{text-align:left}
 <tbody id="compare"></tbody></table></div>
 <p class="muted" id="comparison"></p>
 </section>
+<section class="panel" id="mkr5">
+<div class="label">MKR5 · Collection pilot · Dec 24 – Jan 15 UTC</div>
+<h2>Can all three exchanges report in time?</h2>
+<p>We keep the Binance direction unless Coinbase or Kraken disagrees. Both can abstain. A missing feed rules out the market.</p>
+<div class="stats">
+<div class="stat"><div class="label">All three within 3s</div><div class="v" id="joint">—</div></div>
+<div class="stat"><div class="label">Binance</div><div class="v" id="binanceVote">—</div></div>
+<div class="stat"><div class="label">Coinbase</div><div class="v" id="coinbaseVote">—</div></div>
+<div class="stat"><div class="label">Kraken</div><div class="v" id="krakenVote">—</div></div>
+</div>
+<p id="jointNote" aria-live="polite">Checking coverage…</p>
+<p class="muted">These times include Kalshi candles and end at the decision. Order book coverage is checked separately. This pilot overlaps Coinbase MKR2 and stays outside the registered 60-day test.</p>
+<a href="https://github.com/paulfryy/glass-box/blob/main/lab/coinbase_protocol.md">Read the MKR5 rules ↗</a>
+</section>
 <section class="panel"><h2>Recent Coinbase checks</h2>
 <p class="muted">Times are cumulative from minute six. The two feeds run in parallel. Newest first.</p>
 <div class="tbl"><table><thead><tr><th>Decision UTC</th><th>Coinbase</th><th>Kalshi</th><th>Model ready</th><th>Fresh book</th><th>Status</th></tr></thead><tbody id="history"></tbody></table></div>
@@ -122,6 +136,22 @@ function render(data){
   $('#history').append(tr);
  }
 }
+function renderPilot({due,recorded,onTime,feeds,latest}){
+ const rate=n=>due?(100*n/due).toFixed(1)+'%':'—';
+ $('#joint').textContent=rate(onTime);
+ for(const name of ['binance','coinbase','kraken'])$('#'+name+'Vote').textContent=rate(feeds[name]);
+ $('#jointNote').textContent=due===0?'First check due Dec 24 at 17:06 UTC.':
+   onTime+' of '+due+' scheduled markets ready on time · '+(due-recorded)+' missing checks.'+
+   (latest?' Latest check '+stamp(latest.slot)+' UTC · '+
+    (latest.ready!=null?fmt(latest.ready):latest.binanceError?'Binance '+latest.binanceError:'Incomplete')+'.':'');
+}
+async function refreshPilot(){
+ try{
+  const r=await fetch('https://glassbox-latency.paulfrydryk.workers.dev/pilot',{signal:AbortSignal.timeout(9000)});
+  if(!r.ok)throw Error();
+  renderPilot(await r.json());
+ }catch{$('#jointNote').textContent='Pilot coverage unavailable · retrying in one minute';}
+}
 async function refresh(){
  try{
   const r=await fetch('https://glassbox-latency.paulfrydryk.workers.dev/timings',{signal:AbortSignal.timeout(9000)});
@@ -129,4 +159,5 @@ async function refresh(){
  }catch{$('#state').textContent='Feed unavailable · retrying';}
 }
 refresh();setInterval(refresh,60000);
+refreshPilot();setInterval(refreshPilot,60000);
 </script>

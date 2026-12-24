@@ -1,5 +1,11 @@
 # Glassbox timing monitor
 
+## MKR5 overlap pilot
+
+From the Dec 24 2026 17:00 UTC opening to Jan 16 2027 exclusive, the existing cron stores a separate veto record. First insert wins. Binance BTCUSDT uses the public market-data-only klines endpoint with rollover confirmation. Reuse Coinbase streaming and Kraken REST decision inputs and the same Kalshi candles. Decision offsets are measured against minute six. Require all three by 3,000 ms. Never interpret missing data as abstention. No extra Kalshi, Coinbase or Kraken requests.
+
+`/pilot` reports timing coverage only until Jan 16 at 01:00 UTC, then includes the pilot decisions for subsequent offline matching by slot and ticker against the private MKR1 books and tape. No automatic P&L scoring. Use the locked MKR5 execution rules and keep the overlapping sample separate from the formal 60-day registration. The pilot uses the timing replica's approximate Gaussian CDF. The Binance decision is unavailable if the public endpoint rejects the request. No alternate exchange is substituted.
+
 Starting Dec 24 at 02:06 UTC the three-way comparison includes Coinbase Advanced Trade BTC-USD. Connect to its public market_trades WebSocket 78s before the checkpoint. Require a snapshot before the final minute, contiguous sequence numbers, at least one in-minute trade and a following trade proving rollover. Never include the latter price. Fetch 16 previous closed candles separately in advance. Any failed leg leaves this path incomplete. The timing endpoint reports status and elapsed times only. This measures availability, not exact historical candle equivalence. All three paths share the Kalshi candle check and separately fetch the next book.
 
 Starting 2026-12-24 at 01:36 UTC, Kraken XBTUSD runs beside Coinbase. Each uses its own 17 completed bars and must see the next minute before evaluating. The shared Kalshi request is independent of both BTC polls. Neither source waits on the other to request a fresh book. The original Coinbase series remains intact. The comparison is purely diagnostic and never substitutes prices for the official K1 study.

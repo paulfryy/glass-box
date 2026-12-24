@@ -43,14 +43,38 @@ globalThis.fetch=async(url,init)=>{
   assert.match(init.headers['User-Agent'],/^GlassboxResearch/)
   now+=50
   let body
-  if(url.includes('coinbase.com'))body=rows
+  if(url.includes('data-api.binance.vision'))body=klines
+  else if(url.includes('coinbase.com'))body=rows
   else if(url.includes('kraken.com'))body=krakenData
   else if(url.includes('candlesticks'))body=data
   else if(url.includes('orderbook'))body={orderbook_fp:{yes_dollars:[[.1,1]],no_dollars:[[.89,2]]}}
   else body={markets:[{ticker:'T',open_time:new Date(slot).toISOString()}]}
   return Response.json(body)
 }
+import {binanceBars,pilotStart,pilotEnd,status,observation} from './veto.mjs'
+const klines=rows.map(([t,l,h,o,c])=>[t*1000,o,h,l,c,0,t*1000+59999])
+assert.deepEqual(binanceBars(klines,end),bars)
+assert.equal(binanceBars(klines.slice(1),end),null)
+assert.equal(binanceBars(klines.slice(0,-1),end),null)
 const result=await probe(slot)
+assert.equal(result.privatePilot,undefined)
+now=end-20000
+const check=await liveProbe(slot,async()=>bars,true)
+const pilot=observation(pilotStart,check.privatePilot)
+assert.equal(pilot.kept,'YES')
+const yes={side:'YES',ms:3000},no={side:'NO',ms:3000},neutral={side:null,ms:3000}
+for(const b of [yes,no,neutral])for(const c of [yes,no,neutral])for(const k of [yes,no,neutral]){
+  const r=observation(pilotStart,{ticker:'T',binance:b,coinbase:c,kraken:k})
+  assert.equal(r.eligible,true)
+  assert.equal(r.kept,[c,k].some(v=>v.side&&v.side!==b.side)?null:b.side)
+}
+assert.equal(observation(pilotStart,{...pilot,kraken:undefined}).eligible,false)
+assert.equal(observation(pilotStart,{...pilot,kraken:{...no,ms:3001}}).eligible,false)
+const sealed=status([pilot],pilotStart+1400000)
+assert.equal(sealed.due,2)
+assert.equal(sealed.onTime,1)
+assert.ok(!JSON.stringify(sealed).includes('YES'))
+assert.equal(status([pilot],pilotEnd+3600000).records.length,1)
 import {report,start,end as cutoff,timely} from './forward.mjs'
 assert.equal(result.privateDecision.side,'YES')
 const sample={...result,slot:start,wsReady:3000,wsDecision:100}

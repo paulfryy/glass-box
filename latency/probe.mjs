@@ -1,4 +1,5 @@
 import {stream} from './stream.mjs'
+import {endpoint,binanceBars,pilotStart,pilotEnd} from './veto.mjs'
 const api='https://external-api.kalshi.com/trade-api/v2/markets'
 const btc='https://api.exchange.coinbase.com/products/BTC-USD/candles'
 const kraken='https://api.kraken.com/0/public/OHLC'
@@ -84,7 +85,7 @@ function bookOk(b){
   return ['yes_dollars','no_dollars'].every(k=>b.orderbook_fp?.[k]?.length>0)
 }
 const reason=e=>/^HTTP \d+$/.test(e.message)?e.message:'request failed'
-export async function probe(slot,source=stream){
+export async function probe(slot,source=stream,pilot=slot>=pilotStart&&slot<pilotEnd){
   const start=slot/1000, target=slot+360000
   const row={slot,feed:'Coinbase BTC/USD',btc:null,kalshi:null,decision:null,ready:null,pre:false}
   const ms=()=>Date.now()-target
@@ -96,6 +97,7 @@ export async function probe(slot,source=stream){
     ticker=list.markets.find(m=>Date.parse(m.open_time)===slot)?.ticker
   }catch(e){row.error=reason(e)}
   if(!ticker)return {...row,error:'market '+(row.error||'missing')}
+  const votes=pilot?{ticker}:null
   const book=()=>get(api+'/'+encodeURIComponent(ticker)+'/orderbook',{depth:1})
   await sleep(target-950)
   const pre=book().then(b=>{row.pre=ms()>=-1000&&ms()<0&&bookOk(b)}).catch(()=>{})
@@ -132,17 +134,39 @@ export async function probe(slot,source=stream){
     const side=direction(bars,q)
     if(ready==='wsReady')row.privateDecision={ticker,side:side||null}
     row[decision]=ms()
+    if(votes&&decision!=='decision'){
+      votes[decision==='wsDecision'?'coinbase':'kraken']={side:side||null,ms:row[decision]}
+    }
     try{
       if(bookOk(await book()))row[ready]=ms()
       else row[error]='empty quote'
     }catch(e){row[error]='quote '+reason(e)}
+  }
+  async function binance(){
+    if(!votes)return
+    // Independent public-data check. Never wait on this in the original arms.
+    for(const offset of [100,850,1850]){
+      await sleep(target+offset)
+      if(ms()>3000)break
+      try{
+        const bars=binanceBars(await get(endpoint,{symbol:'BTCUSDT',interval:'1m',limit:19}),target)
+        if(!bars)continue
+        const q=await quote
+        if(!q)return
+        votes.binance={side:direction(bars,q)||null,ms:ms()}
+        return
+      }catch(e){votes.binanceError=reason(e);return}
+    }
+    votes.binanceError='rollover unavailable'
   }
   await Promise.all([
     measure(streamed,'wsDecision','wsReady','wsBookError'),
     measure(poll('btc',async()=>candles(await get(btc,{granularity:60,start:new Date(target-17*60000).toISOString(),
       end:new Date(target+60000).toISOString()}),target)),'decision','ready','error'),
     measure(poll('kraken',async()=>krakenBars(await get(kraken,{pair:'XBTUSD',interval:1,
-      since:target/1000-1080}),target)),'krakenDecision','krakenReady','krakenBookError')
+      since:target/1000-1080}),target)),'krakenDecision','krakenReady','krakenBookError'),
+    binance()
   ])
+  if(votes)row.privatePilot=votes
   return row
 }

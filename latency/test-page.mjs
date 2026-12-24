@@ -29,4 +29,11 @@ assert.equal(el['#rate'].textContent,'0.0%')
 apply(second+400000,[{slot:second,feed:first.feed,pre:true,wsReady:505,ws:100}])
 assert.match(el['#stream'].textContent,/0.100s/)
 assert.match(el['#comparison'].textContent,/1 of 1/)
+const pilot={due:4,recorded:3,onTime:2,feeds:{binance:2,kraken:3,coinbase:3},
+ latest:{slot,binanceError:'HTTP 403'}}
+vm.runInNewContext(code+'renderPilot(pilot)',{pilot,document:{
+ querySelector:s=>el[s]??=node(),createElement:node}})
+assert.equal(el['#joint'].textContent,'50.0%')
+assert.equal(el['#coinbaseVote'].textContent,'75.0%')
+assert.match(el['#jointNote'].textContent,/Binance HTTP 403/)
 console.log('Timing dashboard checks passed')
