@@ -56,8 +56,13 @@ export function aggregator(end){
 }
 
 async function listen(end,row){
-  const response=await fetch(url,{headers:{Upgrade:'websocket','User-Agent':'GlassboxResearch/1.0'},
-    signal:AbortSignal.timeout(8000),redirect:'manual'})
+  const controller=new AbortController()
+  const timeout=setTimeout(()=>controller.abort(),8000)
+  let response
+  try{
+    response=await fetch(url,{headers:{Upgrade:'websocket','User-Agent':'GlassboxResearch/1.0'},
+      signal:controller.signal,redirect:'manual'})
+  }finally{clearTimeout(timeout)}
   const ws=response.webSocket
   if(!ws)throw Error('WS HTTP '+response.status)
   row.wsUpgrade=true
@@ -80,9 +85,13 @@ async function listen(end,row){
       }catch(err){finish(err.message)}
     })
     ws.addEventListener('error',()=>finish('stream error'))
-    ws.addEventListener('close',()=>finish('early disconnect'))
+    ws.addEventListener('close',e=>{
+      if(!finished){row.wsClose=e.code;row.wsClosedAt=Date.now()-end}
+      finish('early disconnect')
+    })
     ws.accept()
     ws.send(JSON.stringify({type:'subscribe',product_ids:[product],channel:'market_trades'}))
+    ws.send(JSON.stringify({type:'subscribe',channel:'heartbeats'}))
   })
 }
 
