@@ -110,6 +110,10 @@
       "first_seen_utc": "2026-12-24T09:01:35+00:00",
       "last_modified_utc": "2026-12-24T08:51:40+00:00"
     },
+    "MEMEUSDT": {
+      "first_seen_utc": "2026-12-24T09:11:18+00:00",
+      "last_modified_utc": "2026-12-24T09:02:34+00:00"
+    },
     "MEWUSDT": {
       "first_seen_utc": "2026-12-24T08:21:22+00:00",
       "last_modified_utc": "2026-12-24T08:20:12+00:00"
@@ -195,7 +199,7 @@
       "last_modified_utc": "2026-12-24T08:47:58+00:00"
     }
   },
-  "last_poll_utc": "2026-12-24T09:01:34+00:00",
+  "last_poll_utc": "2026-12-24T09:11:18+00:00",
   "reference_day": "2026-12-22",
   "required": [
     "1000000MOGUSDT",
