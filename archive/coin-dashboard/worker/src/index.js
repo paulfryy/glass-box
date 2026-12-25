@@ -210,7 +210,7 @@ async function triggerRebuild(env, workflow = "update.yml") {
 
 // Momentum lab: Binance's archive publishes each day's candle around 08:20 UTC the next day;
 // check at 09:20, with a 21:20 retry in case it's late.
-const LAB_CRON = "20 9,21 * * *";
+const DASHBOARD_CRON = "*/10 * * * *";
 
 // ---------- Momentum lab: live prices (GET /prices) ----------
 // Indicative only: the lab's official results use Binance daily closes, but Binance's live API
@@ -262,7 +262,13 @@ const json = (obj, status, origin, extra = {}) => new Response(JSON.stringify(ob
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(triggerRebuild(env, event.cron === LAB_CRON ? "lab.yml" : "update.yml"));
+    // Ignore any retired lab-only events during cron propagation.
+    if (event.cron !== DASHBOARD_CRON) return;
+    const tick = new Date(event.scheduledTime);
+    ctx.waitUntil(triggerRebuild(env, "update.yml"));
+    if (tick.getUTCMinutes() === 20 && [9, 21].includes(tick.getUTCHours())) {
+      ctx.waitUntil(triggerRebuild(env, "lab.yml"));
+    }
   },
 
   async fetch(request, env, ctx) {
