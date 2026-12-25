@@ -186,6 +186,10 @@
       "first_seen_utc": "2026-12-25T09:01:30+00:00",
       "last_modified_utc": "2026-12-25T08:56:57+00:00"
     },
+    "TSTUSDT": {
+      "first_seen_utc": "2026-12-25T09:51:17+00:00",
+      "last_modified_utc": "2026-12-25T09:42:06+00:00"
+    },
     "TURBOUSDT": {
       "first_seen_utc": "2026-12-25T09:41:20+00:00",
       "last_modified_utc": "2026-12-25T09:38:42+00:00"
@@ -211,7 +215,7 @@
       "last_modified_utc": "2026-12-25T09:38:51+00:00"
     }
   },
-  "last_poll_utc": "2026-12-25T09:41:20+00:00",
+  "last_poll_utc": "2026-12-25T09:51:17+00:00",
   "reference_day": "2026-12-23",
   "required": [
     "1000000MOGUSDT",
