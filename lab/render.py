@@ -12,7 +12,8 @@ import json
 import os
 import shutil
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime, timezone
+from decimal import Decimal
 from math import isfinite
 from statistics import mean, stdev
 
@@ -244,12 +245,40 @@ def exposure_comparisons(positions, closes):
     return accounts, replay
 
 
+def settled_history(rows, start, through, initial, final):
+    """Group settled results by UTC entry day, preserving flat days."""
+    day, end = date.fromisoformat(str(start)), date.fromisoformat(str(through))
+    closing = {}
+    balance = Decimal(str(initial))
+    for row in sorted(rows, key=lambda t: t.get("entry_ts", t.get("ts"))):
+        opened = datetime.fromtimestamp(row.get("entry_ts", row.get("ts")), timezone.utc).date()
+        if not day <= opened <= end:
+            raise ValueError("Trade outside published period")
+        if "balance" in row:
+            balance = Decimal(str(row["balance"]))
+        else:
+            balance += Decimal(str(row["unit"])) * row["qty"]
+        closing[opened] = float(balance)
+    if abs(float(balance)-final) > .00001:
+        raise ValueError("Chart and published balance disagree")
+    points = [["Start", initial]]
+    while day <= end:
+        points.append([day.isoformat(), closing.get(day, points[-1][1])])
+        day += timedelta(days=1)
+    return points
+
+
 def write(template, data, *out, title=None):
     css = open(os.path.join(HERE, "common.css"), encoding="utf-8").read()
     tpl = open(os.path.join(HERE, template), encoding="utf-8").read().replace("__CSS__", css)
     if title:
         tpl = tpl.replace("__TITLE__", html.escape(title))
     head, body = tpl.split("</style>", 1)
+    if data.get("curves"):
+        with open(os.path.join(HERE, "kalshi-chart.js"), encoding="utf-8") as script:
+            body += "<script>\n"+script.read()+"\n</script>"
+        with open(os.path.join(HERE, "kalshi-chart.css"), encoding="utf-8") as style:
+            head += "\n"+style.read()
     active = "/kalshi/" if template in ("k1.html","shadow.html","latency.html","coinbase.html") else "/"
     tabs = '<nav class="wrap categories" aria-label="Strategy categories"><div class="tabs">'
     for href, label in [("/", "Crypto"), ("/kalshi/", "Kalshi")]:
@@ -378,10 +407,15 @@ def main():
     paper = k1.accounts(BANKROLL)
     categories = [{"id": "kalshi", "label": "Overview", "href": "/kalshi/"}]
     board_k = []
+    curves = []
     for key, label, title, rule in KALSHI:
         item = dict(id=key, label=label, href=f"/{key}/", title=title, rule=rule)
         categories.append(item)
         account = paper[key]
+        if account["through"]:
+            curves.append(dict(label=label, index=len(curves),
+                **{name: settled_history(book["trades"], k1.START, account["through"], BANKROLL, book["balance"])
+                   for name, book in [("hybrid",account),("single",account["single"])]}))
         fields = ("balance", "drawdown", "count", "wins")
         board_k.append(dict(**item, **{field: account[field] for field in fields},
                             single={field: account["single"][field] for field in fields}))
@@ -390,20 +424,27 @@ def main():
                                dict(id="latency", label="Latency", href="/latency/")]
     result = os.path.join(HERE, "coinbase.json")
     pilot = None
+    pilot_curves = []
     if os.path.exists(result):
         with open(result) as f:
             pilot = json.load(f)
-            pilot.pop("rows")
-    write("coinbase.html",dict(nav=kalshi_nav,result=pilot),"coinbase",title="Coinbase MKR2")
+            pilot_curves.append(dict(label="50-contract cap", index=0,
+                hybrid=settled_history(pilot.pop("rows"),"2026-12-25","2027-01-15",5000,pilot["balance"])))
+    write("coinbase.html",dict(nav=kalshi_nav,result=pilot,curves=pilot_curves),"coinbase",title="Coinbase MKR2")
     write("latency.html",dict(nav=kalshi_nav), "latency", title="Latency")
     snapshot = shadow.read()
+    shadow_curves = []
+    if snapshot["released"]:
+        shadow_curves.append(dict(label="MKR2 · 50", index=0,
+            hybrid=settled_history(snapshot["rows"],shadow.START,snapshot["through"],shadow.INITIAL,snapshot["balance"])))
     write("shadow.html",dict(nav=kalshi_nav, bankroll=shadow.INITIAL, size=shadow.SIZE,
-                             **snapshot), "mkr2", title="MKR2")
+                             curves=shadow_curves, **snapshot), "mkr2", title="MKR2")
     write("k1.html", dict(nav=kalshi_nav, bankroll=BANKROLL, id="kalshi", board=board_k, shadow=snapshot,
-                          through=paper["k1"]["through"]), "kalshi", title="Kalshi")
+                          curves=curves,through=paper["k1"]["through"]), "kalshi", title="Kalshi")
     for item in categories[1:]:
         key = item["id"]
-        write("k1.html", dict(nav=kalshi_nav, bankroll=BANKROLL, **item, **paper[key]), key, title=item["label"])
+        write("k1.html", dict(nav=kalshi_nav, bankroll=BANKROLL,
+              curves=[c for c in curves if c["label"]==item["label"]], **item, **paper[key]), key, title=item["label"])
     write("overview.html", {"start": M1_START, "bankroll": BANKROLL, "repo": REPO, "board": board,
                             "replay": exposure_replay, "liveMarks": marks})
     shutil.copyfile(os.path.join(HERE, "live-marks.js"), os.path.join(ROOT, "public", "live-marks.js"))

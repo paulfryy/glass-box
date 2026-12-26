@@ -1,0 +1,21 @@
+#equity{min-width:0;gap:14px}
+#equity .eq-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#equity .eq-switch{display:flex;gap:3px;padding:3px;background:var(--bg);border-radius:9px}
+#equity button{font:600 14px var(--body);cursor:pointer;color:var(--muted);border:0;background:none;padding:8px 13px;border-radius:6px}
+#equity button[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px #132b2422}
+#equity :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#equity .eq-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}
+#equity .eq-name{display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px}
+#equity strong{font:600 clamp(18px,2.3vw,24px)/1.5 var(--mono);letter-spacing:-.035em}
+#equity small{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+#equity .eq-plot{position:relative;min-width:0;cursor:crosshair;touch-action:pan-y}
+#equity .eq-plot svg{display:block;overflow:visible;width:100%;font:12px var(--body);font-variant-numeric:tabular-nums}
+#equity .eq-date{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;border-radius:5px;background:var(--ink);color:var(--surface);padding:3px 8px;font:600 12px/18px var(--body);pointer-events:none}
+#equity .eq-note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:560px){
+  #equity{padding:14px 12px}
+  #equity .eq-values:not(.solo){grid-template-columns:repeat(2,minmax(0,1fr))}
+  #equity .eq-plot svg{font-size:11px}
+  #equity .eq-switch{width:100%}
+  #equity button{flex:1}
+}
