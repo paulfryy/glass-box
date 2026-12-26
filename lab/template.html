@@ -150,7 +150,7 @@ __CSS__
     if (!rows.length) return '<p class="empty">None this week.</p>';
     return `<div class="tbl"><table><thead><tr><th>Coin</th><th class="r">Size</th><th class="r hide-sm">Entry</th><th class="r hide-sm">Last close</th><th class="r">Price move</th><th class="r">P&amp;L</th></tr></thead><tbody>
       ${rows.map(p => { const mv = p.now == null ? null : p.now / p.entry - 1; const v = pnlWeek(p);
-        return `<tr><td>${coinLink(p.coin)}</td><td class="num">${usd0(Math.abs(p.weight) * weekBase)}</td>
+        return `<tr><td>${coinLink(p.coin)}${p.inactive ? '<br><small>Inactive</small>' : ''}${p.zeroVolume ? '<br><small>No entry volume</small>' : ''}</td><td class="num">${usd0(Math.abs(p.weight) * weekBase)}</td>
           <td class="num hide-sm">${price(p.entry)}</td>
           <td class="num hide-sm">${price(p.now)}</td>
           <td class="num">${mv == null ? '–' : pct(mv)}</td><td class="num pl ${cls(v)}">${mv == null ? '–' : sgn$(v)}</td></tr>`; }).join('')}
@@ -207,7 +207,7 @@ __CSS__
 
   <section style="display:grid;gap:12px" aria-label="This week's positions">
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
-      <h2>This week's positions${wk ? ' · week of ' + fmtDate(wk) : ''}</h2>
+      <h2>Published targets${wk ? ' · week of ' + fmtDate(wk) : ''}</h2>
       ${D.book.length ? `<span class="muted" style="font-size:13px">Published ${esc(localTime(utcStamp(D.book[0].published)))} · ${proofBadge(wk)} · <a href="#proof">how to check</a></span>` : ''}
     </div>
     ${signal ? `<div class="panel" role="status"><b>${fmtDate(signal.week)} rebalance · ${esc(signalStatus[signal.state])}</b>
@@ -215,6 +215,8 @@ __CSS__
         ${signal.state.startsWith('waiting') || signal.state === 'skipped' ? 'The paper account carries its preceding book while a new rebalance is unavailable.' : ''}</p>
       ${signal.state === 'awaiting_close' ? '' : Object.entries(signal.missing).filter(([, symbols]) => symbols.length).map(([day, symbols]) =>
         `<p class="muted">${fmtDate(day)} missing ${symbols.length === signal.expected.length ? 'the full candle set' : esc(symbols.join(', '))}.</p>`).join('')}</div>` : ''}
+    ${D.liveMark ? `<p>Live estimates use ${D.liveMark.holdings.length} active positions. The tables track the original Monday targets through the latest close, including any that have since dropped out.</p>` : ''}
+    ${D.book.some(p => p.zeroVolume) ? '<p><b>Execution warning</b> Binance reported zero volume on entry day for the marked targets. The paper account includes modeled costs, but a fill at that price is unverified.</p>' : ''}
     ${D.book.length ? `<div class="movers" id="movers" aria-live="polite">${movers()}</div>` : ''}
     <div class="book">
       <div class="panel"><div class="sidehead"><h3><span class="side long">${term('Long', TIP.long)}</span> · bets these keep rising</h3><span class="sidesum" id="sumLong">${sideSum('long')}</span></div><div id="bookLong">${side('long')}</div></div>

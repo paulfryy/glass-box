@@ -18,6 +18,8 @@ from math import isfinite
 from statistics import mean, stdev
 
 import m1_exposure as exposure
+import m1
+import yaml
 import m1_execution as execution
 import m1_readiness as readiness
 import k1
@@ -224,7 +226,39 @@ def exposure_accounts(folder, start):
     return accounts
 
 
-def exposure_comparisons(positions, closes):
+def current_books(day):
+    """Replay saved M1 weights through the official close, without fetching new data."""
+    with open(os.path.join(HERE, "universe.yaml"), encoding="utf-8") as f:
+        symbols = yaml.safe_load(f)["perps"]
+    prices, volumes = (m1.load(name).loc[:day, symbols] for name in ("closes", "volumes"))
+    if prices.index[-1].date().isoformat() != day:
+        raise ValueError("Missing official close for live marks")
+    eligible = m1.live_eligible(prices, volumes)
+    books = {}
+    for key, rule in [("momentum", m1.weights), ("basket", m1.basket), ("longonly", m1.long_only)]:
+        folder = HERE if key == "momentum" else os.path.join(HERE, "controls", key)
+        path = os.path.join(folder, "positions.csv")
+        # At the live edge tomorrow's price cannot be required for a published holding.
+        available = prices.notna() & prices.shift(-1).notna()
+        available.iloc[-1] = prices.iloc[-1].notna()
+        weights = m1.honor_published(rule(prices, eligible), available, path, key)
+        books[key] = readiness.hold_unpublished(weights, path)
+    return books, volumes
+
+
+def active_book(weights, day):
+    current = weights.loc[day]
+    return [dict(symbol=s, weight=float(w)) for s, w in current.items() if abs(w) > 1e-9]
+
+
+def annotate_targets(book, weights, volumes, week, day):
+    for item in book:
+        symbol = item["coin"] + "USDT"
+        item["inactive"] = bool(abs(weights.loc[day, symbol]) <= 1e-9)
+        item["zeroVolume"] = bool(volumes.loc[week, symbol] == 0)
+
+
+def exposure_comparisons(weights, closes):
     log = rows(exposure.LOG)
     start = log[0]["week"] if log else exposure.START
     accounts = exposure_accounts(exposure.FOLDER, start)
@@ -238,7 +272,7 @@ def exposure_comparisons(positions, closes):
         monday = (day - timedelta(days=day.weekday())).isoformat()
         sizes = dict(zip(exposure.ACCOUNTS, (1, exposure.FIXED, scales.get(monday, 0))))
         size = sizes[account["id"]] if monday in scales else 0
-        holdings = futures_holdings(weekly_book(positions, last["d"]), close_on(closes, last["d"]), size)
+        holdings = futures_holdings(active_book(weights, last["d"]), close_on(closes, last["d"]), size)
         account["liveMark"] = live_mark(last, holdings)
     write("exposure.html", {"accounts": accounts, "start": start, "schedule": exposure.START, "bankroll": BANKROLL,
                             "scales": log[::-1], "replay": replay, "nav": NAV, "repo": REPO}, exposure.FOLDER)
@@ -325,11 +359,15 @@ def main():
     signal = json.load(open(readiness_path, encoding="utf-8")) if os.path.exists(readiness_path) else None
     m1_points = equity_points(eq)
     m1_closes = rows("data/closes.csv")
+    books, volumes = current_books(st["data_through"])
     marks = {}
     if m1_points:
         last = m1_points[-1]
         closes = close_on(m1_closes, last["d"])
-        marks["momentum"] = live_mark(last, futures_holdings(weekly_book(positions, last["d"]), closes))
+        active = active_book(books["momentum"], last["d"])
+        if book:
+            annotate_targets(book, books["momentum"], volumes, weeks[-1], last["d"])
+        marks["momentum"] = live_mark(last, futures_holdings(active, closes))
         marks["btc"] = live_mark({**last, "e": last["b"]}, [["BTCUSDT", 1, reference_price(closes.get("BTCUSDT"))]])
     write("template.html", {
         "status": st, "bankroll": BANKROLL, "weeks": weeks, "book": book, "history": weekly_history(eq),
@@ -347,7 +385,10 @@ def main():
         mark = None
         if pts:
             day = pts[-1]["d"]
-            holdings = futures_holdings(weekly_book(cpositions, day), close_on(m1_closes, day))
+            weights = books[c["id"]]
+            if cbook:
+                annotate_targets(cbook, weights, volumes, cweeks[-1], day)
+            holdings = futures_holdings(active_book(weights, day), close_on(m1_closes, day))
             marks[c["id"]] = mark = live_mark(pts[-1], holdings)
         controls.append({**c, "equity": pts, "book": cbook, "weeks": cweeks, "liveMark": mark,
                          "history": weekly_history(ceq), **summary(pts)})
@@ -363,7 +404,7 @@ def main():
               "bar": "Positive net return at week 26", **summary(m1_points)}]
     board += [{"id": c["id"], "name": c["name"], "kind": "control", "href": "/controls/", "what": c["what"],
                "equity": c["equity"], "status": st, **summary(c["equity"])} for c in controls]
-    accounts, exposure_replay = exposure_comparisons(positions, m1_closes)
+    accounts, exposure_replay = exposure_comparisons(books["momentum"], m1_closes)
     marks.update({a["id"]: a["liveMark"] for a in accounts if a.get("liveMark")})
     board += accounts
     board.append({"id": "btc", "name": "Hold BTC", "kind": "benchmark", "href": None,

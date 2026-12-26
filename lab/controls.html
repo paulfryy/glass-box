@@ -70,7 +70,7 @@ details.hold summary{cursor:pointer;font-family:var(--display);font-weight:600;f
     const rows = c.book.slice().sort((a, b) => pnl(c, b) - pnl(c, a));
     return `<div class="tbl"><table><thead><tr><th>Coin</th><th class="r">Size</th><th class="r hide-sm">Entry</th><th class="r">Price move</th><th class="r">P&amp;L</th></tr></thead><tbody>
       ${rows.map(p => { const mv = p.now == null ? null : p.now / p.entry - 1; const v = pnl(c, p);
-        return `<tr><td>${coinLink(p.coin)}</td><td class="num">${usd0(p.weight * weekBase(c))}</td><td class="num hide-sm">${price(p.entry)}</td>
+      return `<tr><td>${coinLink(p.coin)}${p.inactive ? '<br><small>Inactive</small>' : ''}${p.zeroVolume ? '<br><small>No entry volume</small>' : ''}</td><td class="num">${usd0(p.weight * weekBase(c))}</td><td class="num hide-sm">${price(p.entry)}</td>
           <td class="num">${mv == null ? '–' : pct(mv)}</td><td class="num pl ${cls(v)}">${mv == null ? '–' : sgn$(v)}</td></tr>`; }).join('')}
     </tbody></table></div>`;
   }
@@ -120,6 +120,7 @@ details.hold summary{cursor:pointer;font-family:var(--display);font-weight:600;f
     <p class="muted" style="margin:0;font-size:13px">Prices through ${D.status.data_through ? fmtDate(D.status.data_through) : 'pending'}.</p>
     ${D.controls.map(c => `<details class="hold panel" ${c.id === 'longonly' ? 'open' : ''}>
       <summary>${esc(c.name)} · ${c.book.length} coins · this week <span class="mono">${sgn$(c.book.reduce((t, p) => t + pnl(c, p), 0))}</span></summary>
+      <p>These are Monday’s targets. Live estimates use the active holdings at the latest close. Zero entry volume means a paper fill is unverified.</p>
       <div id="hold-${c.id}" style="margin-top:10px">${holdings(c)}</div></details>`).join('')}
     <p class="muted" style="margin:0;font-size:13px">Entry is the Monday daily close. P&amp;L is before costs. Positions reset each Monday and rebalance to their targets at each daily close.</p>
   </section>
