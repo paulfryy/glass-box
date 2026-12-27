@@ -206,6 +206,10 @@
       "first_seen_utc": "2026-12-27T08:01:22+00:00",
       "last_modified_utc": "2026-12-27T07:57:09+00:00"
     },
+    "WIFUSDT": {
+      "first_seen_utc": "2026-12-27T08:41:19+00:00",
+      "last_modified_utc": "2026-12-27T08:35:11+00:00"
+    },
     "WLFIUSDT": {
       "first_seen_utc": "2026-12-27T08:21:23+00:00",
       "last_modified_utc": "2026-12-27T08:21:20+00:00"
@@ -215,7 +219,7 @@
       "last_modified_utc": "2026-12-27T08:11:16+00:00"
     }
   },
-  "last_poll_utc": "2026-12-27T08:31:19+00:00",
+  "last_poll_utc": "2026-12-27T08:41:19+00:00",
   "reference_day": "2026-12-25",
   "required": [
     "1000000MOGUSDT",
