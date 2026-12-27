@@ -1,0 +1,136 @@
+{
+  "day": "2026-12-26",
+  "markets": 96,
+  "trades": [
+    {
+      "ticker": "KXBTC15M-26DEC252245-45",
+      "entry_ts": 1798256160,
+      "side": "YES",
+      "signal": 0.8654237,
+      "forecast": 0.8020951,
+      "signal_price": 0.75,
+      "price": 0.72,
+      "fee": 0.02,
+      "win": 1,
+      "net": 0.26,
+      "stress": 0.25,
+      "delayed": 0.14
+    },
+    {
+      "ticker": "KXBTC15M-26DEC260545-45",
+      "entry_ts": 1798281360,
+      "side": "NO",
+      "signal": 0.1579968,
+      "forecast": 0.19261,
+      "signal_price": 0.067,
+      "price": 0.089,
+      "fee": 0.01,
+      "win": 0,
+      "net": -0.099,
+      "stress": -0.109,
+      "delayed": -0.14
+    },
+    {
+      "ticker": "KXBTC15M-26DEC260600-00",
+      "entry_ts": 1798282260,
+      "side": "YES",
+      "signal": 0.8337535,
+      "forecast": 0.9227354,
+      "signal_price": 0.76,
+      "price": 0.85,
+      "fee": 0.01,
+      "win": 1,
+      "net": 0.14,
+      "stress": 0.13,
+      "delayed": 0.05
+    },
+    {
+      "ticker": "KXBTC15M-26DEC260930-30",
+      "entry_ts": 1798294860,
+      "side": "NO",
+      "signal": 0.7973272,
+      "forecast": 0.9329735,
+      "signal_price": 0.7,
+      "price": 0.79,
+      "fee": 0.02,
+      "win": 1,
+      "net": 0.19,
+      "stress": 0.18,
+      "delayed": 0.19
+    }
+  ],
+  "rallies": [
+    {
+      "ticker": "KXBTC15M-26DEC260315-15",
+      "entry_ts": 1798272360,
+      "side": "NO",
+      "rally": 0.0051907,
+      "price": 0.77,
+      "fee": 0.02,
+      "win": 0,
+      "net": -0.79,
+      "stress": -0.8,
+      "delayed": -0.75
+    },
+    {
+      "ticker": "KXBTC15M-26DEC260330-30",
+      "entry_ts": 1798273260,
+      "side": "NO",
+      "rally": 0.00518733,
+      "price": 0.76,
+      "fee": 0.02,
+      "win": 1,
+      "net": 0.22,
+      "stress": 0.21,
+      "delayed": 0.21
+    },
+    {
+      "ticker": "KXBTC15M-26DEC260615-15",
+      "entry_ts": 1798283160,
+      "side": "NO",
+      "rally": 0.01106553,
+      "price": 0.42,
+      "fee": 0.02,
+      "win": 1,
+      "net": 0.56,
+      "stress": 0.55,
+      "delayed": 0.51
+    },
+    {
+      "ticker": "KXBTC15M-26DEC260630-30",
+      "entry_ts": 1798284060,
+      "side": "NO",
+      "rally": 0.00913243,
+      "price": 0.81,
+      "fee": 0.02,
+      "win": 1,
+      "net": 0.17,
+      "stress": 0.16,
+      "delayed": 0.15
+    },
+    {
+      "ticker": "KXBTC15M-26DEC260645-45",
+      "entry_ts": 1798284960,
+      "side": "NO",
+      "rally": 0.00687002,
+      "price": 0.55,
+      "fee": 0.02,
+      "win": 1,
+      "net": 0.43,
+      "stress": 0.42,
+      "delayed": 0.3
+    },
+    {
+      "ticker": "KXBTC15M-26DEC261400-00",
+      "entry_ts": 1798311060,
+      "side": "NO",
+      "rally": 0.00528381,
+      "price": 0.77,
+      "fee": 0.02,
+      "win": 1,
+      "net": 0.21,
+      "stress": 0.2,
+      "delayed": 0.17
+    }
+  ]
+}
