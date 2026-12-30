@@ -1,0 +1,102 @@
+{
+  "commit": "bb60223e83d1f51c275f453da1fb38f29d2226b7",
+  "orders": {
+    "1000000MOGUSDT": {
+      "quantity": 9038.355353973575,
+      "reference_close": 0.05071,
+      "weight_change": 0.091667
+    },
+    "1000FLOKIUSDT": {
+      "quantity": -8532.423208191127,
+      "reference_close": 0.01465,
+      "weight_change": -0.025
+    },
+    "1000PEPEUSDT": {
+      "quantity": -88853.7918166067,
+      "reference_close": 0.0037515,
+      "weight_change": -0.066667
+    },
+    "1000SHIBUSDT": {
+      "quantity": -108155.41855937704,
+      "reference_close": 0.003082,
+      "weight_change": -0.066667
+    },
+    "ACTUSDT": {
+      "quantity": 48825.985059323284,
+      "reference_close": 0.006827,
+      "weight_change": 0.066667
+    },
+    "BANUSDT": {
+      "quantity": 5068.886861313869,
+      "reference_close": 0.06576,
+      "weight_change": 0.066666
+    },
+    "CHILLGUYUSDT": {
+      "quantity": -18890.7359830739,
+      "reference_close": 0.006617,
+      "weight_change": -0.025
+    },
+    "DOGEUSDT": {
+      "quantity": -5264.266161297115,
+      "reference_close": 0.04749,
+      "weight_change": -0.05
+    },
+    "FARTCOINUSDT": {
+      "quantity": 1832.038692657189,
+      "reference_close": 0.06823,
+      "weight_change": 0.025
+    },
+    "MEMEUSDT": {
+      "quantity": 333333.3333333333,
+      "reference_close": 0.000375,
+      "weight_change": 0.025
+    },
+    "MUBARAKUSDT": {
+      "quantity": -27344.954881050046,
+      "reference_close": 0.02438,
+      "weight_change": -0.133334
+    },
+    "NOTUSDT": {
+      "quantity": 463477.93845012976,
+      "reference_close": 0.0002697,
+      "weight_change": 0.025
+    },
+    "ORDIUSDT": {
+      "quantity": -57.630244352236055,
+      "reference_close": 2.169,
+      "weight_change": -0.025
+    },
+    "PENGUUSDT": {
+      "quantity": -65762.31060606061,
+      "reference_close": 0.003168,
+      "weight_change": -0.041667
+    },
+    "PIPPINUSDT": {
+      "quantity": 34223.30595482547,
+      "reference_close": 0.00974,
+      "weight_change": 0.066667
+    },
+    "PNUTUSDT": {
+      "quantity": 74238.86414253898,
+      "reference_close": 0.00898,
+      "weight_change": 0.133333
+    },
+    "PUMPUSDT": {
+      "quantity": 59625.071551230685,
+      "reference_close": 0.003494,
+      "weight_change": 0.041666
+    },
+    "WIFUSDT": {
+      "quantity": -1904.3418647166363,
+      "reference_close": 0.1094,
+      "weight_change": -0.041667
+    },
+    "WLFIUSDT": {
+      "quantity": -52443.36060415357,
+      "reference_close": 0.006356,
+      "weight_change": -0.066666
+    }
+  },
+  "public_by_utc": "2026-12-30T21:22:50.858+00:00",
+  "week": "2026-12-28"
+}
