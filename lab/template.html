@@ -205,6 +205,25 @@ __CSS__
     <p class="normal"><b>What's normal:</b> in the backtest, a typical day moved the account about ±1.4% and a typical week about ±4%. Half of all weeks lost money. Even if the rule is as good as its test, the shaded range after 26 weeks runs from about −36% to +129%, and roughly 3 in 10 simulated paths are still down. A single day or week tells you very little, so judge it at the checkpoints below.</p>
   </section>
 
+  <section class="panel" id="week-13-review" aria-labelledby="week-13-title">
+    <h2 id="week-13-title">Week 13 review</h2>
+    <p class="muted">September 28 to December 28, 2026 UTC</p>
+    <p>M1 closed its first 13 weeks at <b>$4,405.89</b>, a paper loss of <b>$594.11 (11.88%)</b> after modeled trading costs and available funding. It lost less than each same-start benchmark and had a smaller drawdown.</p>
+    <p class="normal"><b>Funding is provisional.</b> The review includes funding through November 30, 2026. Missing funding can revise these results.</p>
+    <div class="tbl"><table aria-label="Week 13 paper results">
+      <thead><tr><th scope="col">Account</th><th scope="col" class="r">Balance</th><th scope="col" class="r">Net return</th><th scope="col" class="r">Max drawdown</th></tr></thead>
+      <tbody>
+        <tr><td><b>M1 long/short</b></td><td class="num">$4,405.89</td><td class="num down">−11.88%</td><td class="num">−21.67%</td></tr>
+        <tr><td>Hold BTC</td><td class="num">$2,935.30</td><td class="num down">−41.29%</td><td class="num">−50.21%</td></tr>
+        <tr><td>Equal-weight memecoins</td><td class="num">$2,246.94</td><td class="num down">−55.06%</td><td class="num">−60.65%</td></tr>
+        <tr><td>Long-only M1</td><td class="num">$2,030.78</td><td class="num down">−59.38%</td><td class="num">−66.76%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">All accounts start at $5,000. Drawdown uses daily closes. <a href="/controls/">See the comparison accounts</a>.</p>
+    <p>M1 gained in six of 13 weeks. Its worst week ended November 30 at −11.88%, and it gained 1.96% in the final week. The smaller losses are evidence of relative downside protection in this sample. A positive return after costs still needs to be demonstrated.</p>
+    <p>The paper test continues under the same rules to the <b>March 29, 2027</b> checkpoint.</p>
+  </section>
+
   <section style="display:grid;gap:12px" aria-label="This week's positions">
     <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
       <h2>Published targets${wk ? ' · week of ' + fmtDate(wk) : ''}</h2>
@@ -268,7 +287,7 @@ __CSS__
   <section style="display:grid;gap:12px" aria-label="Checkpoints">
     <h2>When we'll judge it</h2>
     <div class="checkpoints">
-      <div class="cp"><span class="when">Week ${cps[0].n} · ${fmtDate(cps[0].d)}</span><span>First write-up here, win or lose. Too early to conclude anything, but big surprises either way will show.</span></div>
+      <div class="cp"><span class="when">Week ${cps[0].n} · ${fmtDate(cps[0].d)}</span><span><a href="#week-13-review">Read the week 13 review</a></span></div>
       <div class="cp"><span class="when">Week ${cps[1].n} · ${fmtDate(cps[1].d)}</span><span>Main checkpoint. We'll only call the rule "still alive" if the paper account is up after costs. Given the failed altcoin test, even that would be modest evidence.</span></div>
     </div>
   </section>
