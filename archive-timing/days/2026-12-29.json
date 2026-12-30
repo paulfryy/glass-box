@@ -162,9 +162,17 @@
       "first_seen_utc": "2026-12-30T08:31:22+00:00",
       "last_modified_utc": "2026-12-30T08:28:18+00:00"
     },
+    "SPXUSDT": {
+      "first_seen_utc": "2026-12-30T09:01:18+00:00",
+      "last_modified_utc": "2026-12-30T08:58:22+00:00"
+    },
     "TSTUSDT": {
       "first_seen_utc": "2026-12-30T08:31:22+00:00",
       "last_modified_utc": "2026-12-30T08:28:26+00:00"
+    },
+    "TURBOUSDT": {
+      "first_seen_utc": "2026-12-30T09:01:18+00:00",
+      "last_modified_utc": "2026-12-30T08:58:31+00:00"
     },
     "USELESSUSDT": {
       "first_seen_utc": "2026-12-30T08:31:22+00:00",
@@ -174,12 +182,20 @@
       "first_seen_utc": "2026-12-30T08:31:22+00:00",
       "last_modified_utc": "2026-12-30T08:28:28+00:00"
     },
+    "WENUSDT": {
+      "first_seen_utc": "2026-12-30T09:01:18+00:00",
+      "last_modified_utc": "2026-12-30T08:58:37+00:00"
+    },
+    "WIFUSDT": {
+      "first_seen_utc": "2026-12-30T09:01:18+00:00",
+      "last_modified_utc": "2026-12-30T08:58:37+00:00"
+    },
     "ZEREBROUSDT": {
       "first_seen_utc": "2026-12-30T08:41:32+00:00",
       "last_modified_utc": "2026-12-30T08:40:57+00:00"
     }
   },
-  "last_poll_utc": "2026-12-30T08:51:34+00:00",
+  "last_poll_utc": "2026-12-30T09:01:18+00:00",
   "reference_day": "2026-12-28",
   "required": [
     "1000000MOGUSDT",
