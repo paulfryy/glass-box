@@ -77,9 +77,73 @@
     "CHILLGUYUSDT": {
       "first_seen_utc": "2026-12-31T08:01:16+00:00",
       "last_modified_utc": "2026-12-31T08:01:16+00:00"
+    },
+    "DEGENUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:33+00:00",
+      "last_modified_utc": "2026-12-31T08:01:24+00:00"
+    },
+    "DOGEUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:33+00:00",
+      "last_modified_utc": "2026-12-31T08:01:26+00:00"
+    },
+    "DOGSUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:33+00:00",
+      "last_modified_utc": "2026-12-31T08:01:26+00:00"
+    },
+    "FARTCOINUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:33+00:00",
+      "last_modified_utc": "2026-12-31T08:01:33+00:00"
+    },
+    "GOATUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:33+00:00",
+      "last_modified_utc": "2026-12-31T08:01:38+00:00"
+    },
+    "GRIFFAINUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:33+00:00",
+      "last_modified_utc": "2026-12-31T08:01:39+00:00"
+    },
+    "KOMAUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:33+00:00",
+      "last_modified_utc": "2026-12-31T08:01:51+00:00"
+    },
+    "MEMEUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:34+00:00",
+      "last_modified_utc": "2026-12-31T08:01:56+00:00"
+    },
+    "MEWUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:34+00:00",
+      "last_modified_utc": "2026-12-31T08:01:57+00:00"
+    },
+    "MOODENGUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:33+00:00",
+      "last_modified_utc": "2026-12-31T08:01:58+00:00"
+    },
+    "MYROUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:34+00:00",
+      "last_modified_utc": "2026-12-31T08:02:00+00:00"
+    },
+    "NEIROUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:33+00:00",
+      "last_modified_utc": "2026-12-31T08:02:00+00:00"
+    },
+    "NOTUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:33+00:00",
+      "last_modified_utc": "2026-12-31T08:02:01+00:00"
+    },
+    "PENGUUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:34+00:00",
+      "last_modified_utc": "2026-12-31T08:02:04+00:00"
+    },
+    "PNUTUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:34+00:00",
+      "last_modified_utc": "2026-12-31T08:02:05+00:00"
+    },
+    "POPCATUSDT": {
+      "first_seen_utc": "2026-12-31T08:11:34+00:00",
+      "last_modified_utc": "2026-12-31T08:02:05+00:00"
     }
   },
-  "last_poll_utc": "2026-12-31T08:01:15+00:00",
+  "last_poll_utc": "2026-12-31T08:11:33+00:00",
   "reference_day": "2026-12-29",
   "required": [
     "1000000MOGUSDT",
