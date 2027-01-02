@@ -65,9 +65,145 @@
     "BRETTUSDT": {
       "first_seen_utc": "2027-01-02T07:41:22+00:00",
       "last_modified_utc": "2027-01-02T07:41:22+00:00"
+    },
+    "BTCUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:46:19+00:00"
+    },
+    "CATUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:46:22+00:00"
+    },
+    "CHILLGUYUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:46:23+00:00"
+    },
+    "DEGENUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:46:31+00:00"
+    },
+    "DOGEUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:46:32+00:00"
+    },
+    "DOGSUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:46:32+00:00"
+    },
+    "FARTCOINUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:46:39+00:00"
+    },
+    "GOATUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:46:45+00:00"
+    },
+    "GRIFFAINUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:46:46+00:00"
+    },
+    "HMSTRUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:46:50+00:00"
+    },
+    "KOMAUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:46:59+00:00"
+    },
+    "MEMEUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:47:06+00:00"
+    },
+    "MEWUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:47:07+00:00"
+    },
+    "MOODENGUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:47:09+00:00"
+    },
+    "MUBARAKUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:47:10+00:00"
+    },
+    "MYROUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:12+00:00",
+      "last_modified_utc": "2027-01-02T07:47:11+00:00"
+    },
+    "NEIROUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:12+00:00"
+    },
+    "NOTUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:14+00:00"
+    },
+    "ORDIUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:19+00:00"
+    },
+    "PENGUUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:21+00:00"
+    },
+    "PEOPLEUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:21+00:00"
+    },
+    "PIPPINUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:22+00:00"
+    },
+    "PNUTUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:23+00:00"
+    },
+    "PONKEUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:23+00:00"
+    },
+    "POPCATUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:24+00:00"
+    },
+    "PUMPUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:26+00:00"
+    },
+    "SLERFUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:35+00:00"
+    },
+    "SPXUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:40+00:00"
+    },
+    "SWARMSUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:43+00:00"
+    },
+    "TRUMPUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:48+00:00"
+    },
+    "TURBOUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:49+00:00"
+    },
+    "USELESSUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:52+00:00"
+    },
+    "WIFUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:55+00:00"
+    },
+    "WLFIUSDT": {
+      "first_seen_utc": "2027-01-02T07:51:13+00:00",
+      "last_modified_utc": "2027-01-02T07:47:55+00:00"
     }
   },
-  "last_poll_utc": "2027-01-02T07:41:22+00:00",
+  "last_poll_utc": "2027-01-02T07:51:12+00:00",
   "reference_day": "2026-12-31",
   "required": [
     "1000000MOGUSDT",
