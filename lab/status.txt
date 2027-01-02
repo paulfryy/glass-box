@@ -1,4 +1,4 @@
 data_through=2027-01-01
 funding_through=2026-12-21
 funding_missing_contract_days=16
-updated_utc=2027-01-02 08:02
+updated_utc=2027-01-02 09:22
